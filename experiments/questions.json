@@ -1,0 +1,62 @@
+{
+  "budget_tokens": 1800,
+  "note": "Gold set for graph-vs-vector retrieval on the waft repo. Questions are phrased as INTENT (how an agent would ask), not as code identifiers, so retrieval must bridge from concept to code. 'why_note' is the design note/doc that explains the reasoning; null means no note explains it (a control case where the graph gets no note-reach advantage). Categories: 'why' = answer needs the rationale note; 'structural' = answer spans files connected by relationship; 'lookup' = keyword-friendly, vector should do fine.",
+  "questions": [
+    {
+      "id": "why-both-attended",
+      "category": "why",
+      "question": "Why can two people only form a connection when they have both attended the same event?",
+      "gold_files": ["packages/api/src/services/graph.ts", "packages/api/src/routes/connections.ts"],
+      "why_note": "docs/architecture-review-2026-07.md"
+    },
+    {
+      "id": "qr-generation",
+      "category": "why",
+      "question": "How are the branded QR codes for the demo produced, and why were they introduced?",
+      "gold_files": ["demo-assets/generate-qr.mjs"],
+      "why_note": "HANDOFF.md"
+    },
+    {
+      "id": "connect-flow",
+      "category": "structural",
+      "question": "Walk me through what happens end to end when two attendees connect at an event.",
+      "gold_files": ["packages/api/src/routes/connections.ts", "packages/api/src/services/graph.ts"],
+      "why_note": "docs/architecture-review-2026-07.md"
+    },
+    {
+      "id": "event-graph-viz",
+      "category": "structural",
+      "question": "How is the interactive event relationship visualization drawn on the web app?",
+      "gold_files": ["apps/web/src/components/EventGraph.tsx"],
+      "why_note": "docs/architecture-review-2026-07.md"
+    },
+    {
+      "id": "api-auth",
+      "category": "lookup",
+      "question": "How does the backend verify that an incoming API request is from an authenticated user?",
+      "gold_files": ["packages/api/src/lib/auth.ts"],
+      "why_note": null
+    },
+    {
+      "id": "icebreakers",
+      "category": "lookup",
+      "question": "How does the backend produce icebreaker prompts for a new connection?",
+      "gold_files": ["packages/api/src/services/icebreakers.ts"],
+      "why_note": null
+    },
+    {
+      "id": "skill-search-rank",
+      "category": "lookup",
+      "question": "How does the design-skill search score and rank matching results?",
+      "gold_files": [".claude/skills/ui-ux-pro-max/scripts/core.py", ".claude/skills/ui-ux-pro-max/scripts/search.py"],
+      "why_note": null
+    },
+    {
+      "id": "mobile-api",
+      "category": "lookup",
+      "question": "How does the mobile client send authenticated requests to the backend?",
+      "gold_files": ["apps/mobile/src/api.ts"],
+      "why_note": null
+    }
+  ]
+}
