@@ -15,17 +15,18 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadGraph, corpusFiles } from './corpus.mjs';
-import { vectorRetrieve } from './vector-retrieve.mjs';
-import { graphRetrieve } from './graph-retrieve.mjs';
+// Benchmark the SHIPPED retrieval core (src/retrieve.mjs), not a fork — the thing we
+// measure here is exactly the thing `grove context` / the MCP server run.
+import { loadContext, vectorRetrieve, graphRetrieve } from '../src/retrieve.mjs';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const spec = JSON.parse(fs.readFileSync(path.join(HERE, 'questions.json'), 'utf8'));
 const bIdx = process.argv.indexOf('--budget');
 const BUDGET = bIdx >= 0 ? parseInt(process.argv[bIdx + 1], 10) : spec.budget_tokens;
 
-const graph = loadGraph();
-const files = corpusFiles(graph);
+const GRAPH = process.env.GROVE_GRAPH || '/Users/bsahith/Documents/waft/graphify-out/grove-graph.json';
+const ctx = loadContext({ graphPath: GRAPH });
+const files = ctx.files;
 const inCorpus = new Set(files);
 
 // ---- validate gold labels are actually retrievable by SOMEONE (fair test) ----
@@ -56,8 +57,8 @@ function score(r, q) {
 
 const rows = [];
 for (const q of spec.questions) {
-  const v = vectorRetrieve(q.question, files, BUDGET);
-  const g = graphRetrieve(q.question, graph, files, BUDGET);
+  const v = vectorRetrieve(ctx, q.question, BUDGET);
+  const g = graphRetrieve(ctx, q.question, BUDGET);
   rows.push({ q, v: { r: v, s: score(v, q) }, g: { r: g, s: score(g, q) } });
 }
 

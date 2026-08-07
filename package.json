@@ -7,13 +7,17 @@
     "grove-link": "src/link.mjs",
     "grove-merge": "src/merge.mjs",
     "grove-explain": "src/explain.mjs",
-    "grove-query": "src/grove-query.mjs"
+    "grove-query": "src/grove-query.mjs",
+    "grove-context": "src/context.mjs",
+    "grove-mcp": "src/mcp.mjs"
   },
   "scripts": {
     "link": "node src/link.mjs",
     "merge": "node src/merge.mjs",
     "explain": "node src/explain.mjs",
     "query": "node src/grove-query.mjs",
+    "context": "node src/context.mjs",
+    "mcp": "node src/mcp.mjs",
     "bench": "node experiments/bench.mjs"
   },
   "engines": { "node": ">=18" }

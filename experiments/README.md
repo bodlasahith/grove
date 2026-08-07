@@ -67,8 +67,9 @@ Concrete example — *"Why can two people only connect if they both attended the
 
 ## Files
 
-- `corpus.mjs` — shared loader/chunker/tokenizer (both sides sit on this)
-- `vector-retrieve.mjs` — TF-IDF cosine baseline + shared `scoredChunks`
-- `graph-retrieve.mjs` — cosine seed → grove-edge traversal
 - `questions.json` — 8 intent-phrased questions with hand-labeled gold + why-notes
-- `bench.mjs` — runs both, scores against gold, writes `RESULTS.md`
+- `bench.mjs` — runs both retrievers, scores against gold, writes `RESULTS.md`
+- `RESULTS.md` — generated per-question breakdown of what each side surfaced
+
+Both retrievers live in **`../src/retrieve.mjs`** — the same core the `grove context` CLI
+and MCP server use, so this benchmark measures exactly what ships, not a fork.

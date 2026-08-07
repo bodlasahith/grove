@@ -62,6 +62,35 @@ node src/grove-query.mjs search connection
 Installed as bins (`npm link` or global install): `grove-link`, `grove-merge`,
 `grove-explain`, `grove-query`.
 
+## Phase 2 — using grove in an agent workflow
+
+Phase 1 builds the graph; Phase 2 makes an agent actually *use* it. The winning
+retrieval from the experiment (seed by lexical relevance → traverse grove's edges →
+return code **plus** the notes that explain it) ships as one reusable core
+(`src/retrieve.mjs`) behind two front doors.
+
+**CLI — `grove context`:** assembled, budget-bounded context for a question.
+
+```bash
+node src/context.mjs "Why do connections require both people to have attended?"
+node src/context.mjs "how are QR codes generated" --budget 1200 --json
+#   --graph <grove-graph.json>  (default $GROVE_GRAPH)   --repo <dir>   --vector (baseline)
+```
+
+Output is markdown: a **Code** section (the answer) and a **Why — notes & rationale**
+section (the design notes reached via grove's `mentions` edges).
+
+**MCP server — `grove_context` tool:** so an agent calls grove live, mid-session.
+
+```bash
+claude mcp add grove -- node /Users/bsahith/Documents/grove/src/mcp.mjs
+#   set GROVE_GRAPH, or pass `graph` in the tool call, to target a repo
+```
+
+Zero dependencies — a minimal newline-delimited JSON-RPC loop (the MCP stdio transport).
+The tool takes `{ question, budget?, graph?, repo?, method? }` and returns the same
+assembled context the CLI prints.
+
 ## Does the graph actually help? (the experiment)
 
 `experiments/` holds a fair, reproducible benchmark: **graph traversal vs. vector-space
@@ -79,5 +108,9 @@ node experiments/bench.mjs        # writes experiments/RESULTS.md
 
 ## Status
 
-Phase 1 (deterministic note↔code linker + merge + queries) is complete and validated on
-waft. No runtime dependencies — plain Node ≥ 18.
+- **Phase 1** — deterministic note↔code linker + merge + queries. Complete, validated on waft.
+- **Phase 2** — `grove context` CLI + `grove_context` MCP tool over a shared retrieval core
+  (`src/retrieve.mjs`); the experiment benchmarks that same core, so what we measure is
+  what ships. Complete.
+
+No runtime dependencies — plain Node ≥ 18.

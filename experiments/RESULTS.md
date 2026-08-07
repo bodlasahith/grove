@@ -36,11 +36,11 @@
 gold: `packages/api/src/services/graph.ts`, `packages/api/src/routes/connections.ts` · why-note: `docs/architecture-review-2026-07.md`
 
 **vector top:**
-  - `packages/api/src/services/graph.ts`:265-309 ⭐
-  - `packages/api/src/services/graph.ts`:298-342 ⭐
-  - `packages/api/src/routes/connections.ts`:67-111 ⭐
-  - `packages/api/src/routes/groups.ts`:67-111
-  - `packages/api/test/connection-event-guard.test.ts`:100-127
+  - `packages/api/src/services/graph.ts`:265-309 _(code)_ ⭐
+  - `packages/api/src/services/graph.ts`:298-342 _(code)_ ⭐
+  - `packages/api/src/routes/connections.ts`:67-111 _(code)_ ⭐
+  - `packages/api/src/routes/groups.ts`:67-111 _(code)_
+  - `packages/api/test/connection-event-guard.test.ts`:100-127 _(code)_
 
 **graph top:**
   - `packages/api/src/services/graph.ts`:1-45 _(code)_ ⭐
@@ -53,12 +53,12 @@ gold: `packages/api/src/services/graph.ts`, `packages/api/src/routes/connections
 gold: `demo-assets/generate-qr.mjs` · why-note: `HANDOFF.md`
 
 **vector top:**
-  - `docs/GPT_ANALYSIS.md`:496-540
-  - `demo-assets/generate-qr.mjs`:1-45 ⭐
-  - `docs/GPT_ANALYSIS.md`:529-564
-  - `docs/GPT_VISION.md`:34-78
-  - `apps/mobile/src/config.ts`:1-9
-  - `docs/architecture-review-2026-07.md`:1-45
+  - `docs/GPT_ANALYSIS.md`:496-540 _(code)_
+  - `demo-assets/generate-qr.mjs`:1-45 _(code)_ ⭐
+  - `docs/GPT_ANALYSIS.md`:529-564 _(code)_
+  - `docs/GPT_VISION.md`:34-78 _(code)_
+  - `apps/mobile/src/config.ts`:1-9 _(code)_
+  - `docs/architecture-review-2026-07.md`:1-45 _(code)_
 
 **graph top:**
   - `demo-assets/generate-qr.mjs`:1-45 _(code)_ ⭐
@@ -72,12 +72,12 @@ gold: `demo-assets/generate-qr.mjs` · why-note: `HANDOFF.md`
 gold: `packages/api/src/routes/connections.ts`, `packages/api/src/services/graph.ts` · why-note: `docs/architecture-review-2026-07.md`
 
 **vector top:**
-  - `docs/customer-discovery.md`:34-78
-  - `apps/mobile/src/screens/EventsScreen.tsx`:331-375
-  - `packages/api/src/services/graph.ts`:166-210 ⭐
-  - `apps/mobile/src/screens/EventsScreen.tsx`:397-441
-  - `apps/mobile/src/components/qr/AnimatedGradient.tsx`:34-54
-  - `packages/api/src/index.ts`:100-144
+  - `docs/customer-discovery.md`:34-78 _(code)_
+  - `apps/mobile/src/screens/EventsScreen.tsx`:331-375 _(code)_
+  - `packages/api/src/services/graph.ts`:166-210 _(code)_ ⭐
+  - `apps/mobile/src/screens/EventsScreen.tsx`:397-441 _(code)_
+  - `apps/mobile/src/components/qr/AnimatedGradient.tsx`:34-54 _(code)_
+  - `packages/api/src/index.ts`:100-144 _(code)_
 
 **graph top:**
   - `apps/mobile/src/screens/EventsScreen.tsx`:1-45 _(code)_
@@ -90,12 +90,12 @@ gold: `packages/api/src/routes/connections.ts`, `packages/api/src/services/graph
 gold: `apps/web/src/components/EventGraph.tsx` · why-note: `docs/architecture-review-2026-07.md`
 
 **vector top:**
-  - `demo-assets/generate-qr.mjs`:67-111
-  - `README.md`:34-78
-  - `docs/GPT_VISION.md`:100-144
-  - `docs/GPT_ANALYSIS.md`:298-342
-  - `docs/GPT_VISION.md`:166-210
-  - `README.md`:100-144
+  - `demo-assets/generate-qr.mjs`:67-111 _(code)_
+  - `README.md`:34-78 _(code)_
+  - `docs/GPT_VISION.md`:100-144 _(code)_
+  - `docs/GPT_ANALYSIS.md`:298-342 _(code)_
+  - `docs/GPT_VISION.md`:166-210 _(code)_
+  - `README.md`:100-144 _(code)_
 
 **graph top:**
   - `demo-assets/generate-qr.mjs`:1-45 _(code)_
@@ -108,12 +108,12 @@ gold: `apps/web/src/components/EventGraph.tsx` · why-note: `docs/architecture-r
 gold: `packages/api/src/lib/auth.ts` · (no explaining note — control)
 
 **vector top:**
-  - `packages/api/src/lib/auth.ts`:1-45 ⭐
-  - `packages/api/src/lib/auth.ts`:34-60 ⭐
-  - `apps/mobile/src/api.ts`:67-111
-  - `apps/mobile/src/api.ts`:34-78
-  - `apps/mobile/src/api.ts`:100-144
-  - `apps/mobile/src/api.ts`:133-162
+  - `packages/api/src/lib/auth.ts`:1-45 _(code)_ ⭐
+  - `packages/api/src/lib/auth.ts`:34-60 _(code)_ ⭐
+  - `apps/mobile/src/api.ts`:67-111 _(code)_
+  - `apps/mobile/src/api.ts`:34-78 _(code)_
+  - `apps/mobile/src/api.ts`:100-144 _(code)_
+  - `apps/mobile/src/api.ts`:133-162 _(code)_
 
 **graph top:**
   - `packages/api/src/lib/auth.ts`:1-45 _(code)_ ⭐
@@ -126,12 +126,12 @@ gold: `packages/api/src/lib/auth.ts` · (no explaining note — control)
 gold: `packages/api/src/services/icebreakers.ts` · (no explaining note — control)
 
 **vector top:**
-  - `apps/mobile/src/components/scan/ProfilePreview.tsx`:100-144
-  - `.claude/skills/ui-ux-pro-max/scripts/core.py`:1-45
-  - `apps/mobile/src/api.ts`:133-162
-  - `README.md`:133-177
-  - `apps/mobile/src/api.ts`:100-144
-  - `apps/mobile/src/screens/ScanScreen.tsx`:67-111
+  - `apps/mobile/src/components/scan/ProfilePreview.tsx`:100-144 _(code)_
+  - `.claude/skills/ui-ux-pro-max/scripts/core.py`:1-45 _(code)_
+  - `apps/mobile/src/api.ts`:133-162 _(code)_
+  - `README.md`:133-177 _(code)_
+  - `apps/mobile/src/api.ts`:100-144 _(code)_
+  - `apps/mobile/src/screens/ScanScreen.tsx`:67-111 _(code)_
 
 **graph top:**
   - `apps/mobile/src/components/scan/ProfilePreview.tsx`:1-45 _(code)_
@@ -145,11 +145,11 @@ gold: `packages/api/src/services/icebreakers.ts` · (no explaining note — cont
 gold: `.claude/skills/ui-ux-pro-max/scripts/core.py`, `.claude/skills/ui-ux-pro-max/scripts/search.py` · (no explaining note — control)
 
 **vector top:**
-  - `.claude/skills/ui-ux-pro-max/scripts/design_system.py`:166-210
-  - `packages/shared/src/analytics.ts`:34-78
-  - `.claude/skills/ui-ux-pro-max/scripts/core.py`:397-441 ⭐
-  - `.claude/skills/ui-ux-pro-max/scripts/design_system.py`:232-276
-  - `.claude/skills/ui-ux-pro-max/scripts/core.py`:265-309 ⭐
+  - `.claude/skills/ui-ux-pro-max/scripts/design_system.py`:166-210 _(code)_
+  - `packages/shared/src/analytics.ts`:34-78 _(code)_
+  - `.claude/skills/ui-ux-pro-max/scripts/core.py`:397-441 _(code)_ ⭐
+  - `.claude/skills/ui-ux-pro-max/scripts/design_system.py`:232-276 _(code)_
+  - `.claude/skills/ui-ux-pro-max/scripts/core.py`:265-309 _(code)_ ⭐
 
 **graph top:**
   - `.claude/skills/ui-ux-pro-max/scripts/design_system.py`:1-45 _(code)_
@@ -162,11 +162,11 @@ gold: `.claude/skills/ui-ux-pro-max/scripts/core.py`, `.claude/skills/ui-ux-pro-
 gold: `apps/mobile/src/api.ts` · (no explaining note — control)
 
 **vector top:**
-  - `packages/api/src/lib/auth.ts`:1-45
-  - `packages/api/src/index.ts`:1-45
-  - `packages/api/src/lib/auth.ts`:34-60
-  - `packages/api/src/routes/events.ts`:34-78
-  - `packages/api/src/index.ts`:34-78
+  - `packages/api/src/lib/auth.ts`:1-45 _(code)_
+  - `packages/api/src/index.ts`:1-45 _(code)_
+  - `packages/api/src/lib/auth.ts`:34-60 _(code)_
+  - `packages/api/src/routes/events.ts`:34-78 _(code)_
+  - `packages/api/src/index.ts`:34-78 _(code)_
 
 **graph top:**
   - `packages/api/src/lib/auth.ts`:1-45 _(code)_
