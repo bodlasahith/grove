@@ -65,6 +65,21 @@ Concrete example — *"Why can two people only connect if they both attended the
 - **If the code isn't found, its note isn't reached.** `event-graph-viz` misses for both
   methods, so graph can't reach that note either — the note-reach rides on the seed.
 
+## Reproducibility caveat (found while hardening)
+
+These numbers were computed against waft's **working tree as of the graph snapshot
+(2026-07-28)**. The retrievers read *live file contents* from disk (correct for a
+context tool — you want current code), but the graph is a point-in-time snapshot. waft
+is a live repo, so once its files drift from the snapshot, the corpus text and the graph
+structure no longer line up and the exact figures move (e.g. a later run over a drifted
+waft gave 44%/44% recall, 0%/50% why-note). **The qualitative result is robust** — graph
+still reaches the why-note where vector never does — but the precise numbers are only
+reproducible against the snapshot they were built on.
+
+To reproduce exactly: rebuild the graph from the current tree (`graphify <repo>` →
+`grove-link` → `grove-merge`) so graph and files are coherent, then re-run. A stable
+regression harness would pin a frozen corpus alongside the graph; not yet done.
+
 ## Files
 
 - `questions.json` — 8 intent-phrased questions with hand-labeled gold + why-notes

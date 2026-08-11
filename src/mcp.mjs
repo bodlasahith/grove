@@ -7,14 +7,14 @@
 // Register (Claude Code):  claude mcp add grove -- node /Users/bsahith/Documents/grove/src/mcp.mjs
 // Point it at a graph with the GROVE_GRAPH env var (or the tool's `graph` argument).
 
-import { loadContext, graphRetrieve, vectorRetrieve, assemble } from './retrieve.mjs';
+import { loadContext, resolveGraphPath, graphRetrieve, vectorRetrieve, assemble } from './retrieve.mjs';
 
-const DEFAULT_GRAPH = process.env.GROVE_GRAPH || '/Users/bsahith/Documents/waft/graphify-out/grove-graph.json';
 const PROTOCOL = '2024-11-05';
 
 // cache loaded repo contexts by graph path — the graph is large, parse once
 const _ctx = new Map();
-function ctxFor(graphPath, repoRoot) {
+function ctxFor(graph, repoRoot) {
+  const graphPath = resolveGraphPath(graph); // explicit arg, else cwd graph, else $GROVE_GRAPH
   const key = graphPath + '::' + (repoRoot || '');
   if (!_ctx.has(key)) _ctx.set(key, loadContext({ graphPath, repoRoot }));
   return _ctx.get(key);
@@ -31,7 +31,7 @@ const TOOL = {
     properties: {
       question: { type: 'string', description: 'A natural-language question about the codebase.' },
       budget: { type: 'number', description: 'Approx token budget for the returned context (default 1800).' },
-      graph: { type: 'string', description: 'Path to a grove-graph.json (default: $GROVE_GRAPH).' },
+      graph: { type: 'string', description: 'Path to a grove-graph.json (default: ./graphify-out/grove-graph.json, else $GROVE_GRAPH).' },
       repo: { type: 'string', description: 'Repo root (default: inferred as parent of graphify-out/).' },
       method: { type: 'string', enum: ['graph', 'vector'], description: 'Retrieval method (default graph).' },
     },
@@ -42,7 +42,7 @@ const TOOL = {
 function callTool(args) {
   const question = (args.question || '').trim();
   if (!question) throw new Error('question is required');
-  const ctx = ctxFor(args.graph || DEFAULT_GRAPH, args.repo);
+  const ctx = ctxFor(args.graph, args.repo);
   const budget = Number(args.budget) || 1800;
   const result = args.method === 'vector'
     ? vectorRetrieve(ctx, question, budget)

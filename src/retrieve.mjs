@@ -37,6 +37,20 @@ export const estTokens = (s) => Math.ceil(s.length / 4);
 const MAX_CHUNK_TOKENS = 320;
 const capText = (t) => (t.length > MAX_CHUNK_TOKENS * 4 ? t.slice(0, MAX_CHUNK_TOKENS * 4) : t);
 
+// ---------- default graph resolution ----------
+// A tool for *any* repo should target the repo you're in, not a baked-in path. Prefer
+// an explicit path, then the current repo's graphify-out, then $GROVE_GRAPH. No silent
+// fallback to some other project's graph.
+export function resolveGraphPath(explicit) {
+  if (explicit) return path.resolve(explicit);
+  const local = path.resolve('graphify-out/grove-graph.json');
+  if (fs.existsSync(local)) return local;
+  if (process.env.GROVE_GRAPH) return path.resolve(process.env.GROVE_GRAPH);
+  throw new Error('no grove graph found. Pass --graph <grove-graph.json>, set $GROVE_GRAPH, '
+    + 'or run from a repo with graphify-out/grove-graph.json (build it: graphify . --code-only '
+    + '&& grove-link . graphify-out/graph.json && grove-merge graphify-out/graph.json graphify-out/grove.json).');
+}
+
 // ---------- repo context: load graph + corpus once, cache derived structures ----------
 export function loadContext({ graphPath, repoRoot } = {}) {
   if (!graphPath) throw new Error('loadContext: graphPath is required');

@@ -9,10 +9,10 @@
 // Usage:
 //   node src/context.mjs "<question>" [--graph <grove-graph.json>] [--repo <dir>] [--budget N] [--json] [--vector]
 //
-// Defaults: --graph = $GROVE_GRAPH or waft's grove-graph.json; --repo inferred from the
-// graph path (the parent of graphify-out/).
+// Default graph: ./graphify-out/grove-graph.json in the current repo, else $GROVE_GRAPH.
+// --repo is inferred from the graph path (the parent of graphify-out/).
 
-import { loadContext, graphRetrieve, vectorRetrieve, assemble } from './retrieve.mjs';
+import { loadContext, resolveGraphPath, graphRetrieve, vectorRetrieve, assemble } from './retrieve.mjs';
 
 // parse: value flags take the next arg; boolean flags stand alone; everything else is
 // part of the question (so an unquoted multi-word question still works).
@@ -31,10 +31,13 @@ if (!question) {
   process.exit(1);
 }
 
-const graphPath = opts.graph || process.env.GROVE_GRAPH || '/Users/bsahith/Documents/waft/graphify-out/grove-graph.json';
 const repoRoot = opts.repo;
 const budget = parseInt(opts.budget || '1800', 10);
 const has = (name) => opts[name];
+
+let graphPath;
+try { graphPath = resolveGraphPath(opts.graph); }
+catch (e) { console.error(e.message); process.exit(1); }
 
 const ctx = loadContext({ graphPath, repoRoot });
 const result = has('vector')
