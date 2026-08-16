@@ -1,0 +1,6 @@
+[
+  {
+    "note_id": "note::Readme.md",
+    "question": "How do I set up a minimal web server application to handle an incoming request and send back a simple text reply?"
+  }
+]

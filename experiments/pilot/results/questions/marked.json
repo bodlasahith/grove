@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::README.md","question":"How can I turn a markdown string into HTML from a command line tool, and where does that program start running?"},
+  {"note_id":"note::docs/INDEX.md","question":"How does the tool read markdown piped in through standard input and write the resulting HTML back out?"},
+  {"note_id":"note::docs/USING_ADVANCED.md","question":"How can I set parsing options that stay isolated to my own code without changing the shared global configuration everyone else uses?"},
+  {"note_id":"note::docs/USING_PRO.md","question":"How do I plug in custom behavior that runs before and after the conversion, so I can extend the parser with my own logic?"},
+  {"note_id":"note::man/marked.1.md","question":"What command line flags and switches control the parser's behavior when invoking it from a terminal?"},
+  {"note_id":"note::test/specs/original/markdown_documentation_syntax.md","question":"How are the various markdown block and inline elements like headers, lists, and emphasis converted into their corresponding HTML output?"},
+  {"note_id":"note::docs/broken.md","question":"How does the parser decide how to nest list items when one bulleted list appears indented inside another?"},
+  {"note_id":"note::docs/demo/quickref.md","question":"How does simple text styling like bold, italic, block quotes, and links get transformed into the final rendered markup?"}
+]

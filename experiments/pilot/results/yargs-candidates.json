@@ -1,0 +1,93 @@
+[
+  {
+    "repo": "yargs",
+    "note_id": "note::README.md",
+    "note_path": "README.md",
+    "note_title": "README.md",
+    "gold_files": [
+      "lib/yargs-factory.ts",
+      "lib/usage.ts",
+      "deno.ts",
+      "deno-types.ts"
+    ],
+    "excerpt": "<p align=\"center\">\n  <img width=\"250\" src=\"https://raw.githubusercontent.com/yargs/yargs/main/yargs-logo.png\">\n</p>\n<h1 align=\"center\"> Yargs </h1>\n<p align=\"center\">\n  <b >Yargs be a node.js library fer hearties tryin' ter parse optstrings</b>\n</p>\n\n<br>\n\n![ci](https://github.com/yargs/yargs/workflows/ci/badge.svg)\n[![NPM version][npm-image]][npm-url]\n[![js-standard-style][standard-image]][standard-url]\n[![Coverage][coverage-image]][coverage-url]\n[![Conventional Commits][conventional-commits-image]][conventional-commits-url]\n\n## Description\nYargs helps you build interactive command line tools, by parsing arguments and generating an elegant user interface.\n\nIt gives you:\n\n* commands and (grouped) options (`my-program.js serve --port=5000`).\n* a dynamically generated help menu based on your arguments:\n\n```\nmocha [spec..]\n\nRun tests with Mocha\n\nCommands\n  mocha inspect [spec..]  Run tests with Mocha                         [default]\n  mocha init <path>       create a client-side Mocha setup at <path>\n\nRules & Behavior\n  --allow-uncaught           Allow uncaught errors to propagate        [boolean]\n  --async-only, -A           Require all tests to use a callback (async) or\n                             return a Promise                          [boolean]\n```\n\n* generate completion scripts for Bash and Zsh for your command\n* and [tons more](/docs/api.md).\n\n## Installation\n\nStable version:\n```bash\nnpm i yargs\n```\n\nBleeding edge version with the most recent features:\n```bash\nnpm i yargs@next\n```\n\n## Usage\n\n### Simple Example\n\n```javascript\n#!/usr/bin/env node"
+  },
+  {
+    "repo": "yargs",
+    "note_id": "note::docs/advanced.md",
+    "note_path": "docs/advanced.md",
+    "note_title": "Advanced Topics",
+    "gold_files": [
+      "lib/yargs-factory.ts",
+      "example/cmds/init.mjs",
+      "example/cmds/remote.mjs",
+      "example/cmds/remote_cmds/add.mjs"
+    ],
+    "excerpt": "# Advanced Topics\n\n<a name=\"commands\"></a>\n## Commands\n\nYargs provides a powerful set of tools for composing modular command-driven-applications.\nIn this section we cover some of the advanced features available in this API:\n\n### Default Commands\n\nTo specify a default command use the string `*` or `$0`. A default command\nwill be run if the positional arguments provided match no known\ncommands. tldr; default commands allow you to define the entry point to your\napplication using a similar API to subcommands.\n\n```js\nimport yargs from 'yargs';\nimport { hideBin } from 'yargs/helpers';\nconst argv = yargs(hideBin(process.argv))\n  .command('$0', 'the default command', () => {}, (argv) => {\n    console.log('this command will be run by default')\n  })\n  .parse();\n```\n\nThe command defined above will be executed if the program\nis run with `./my-cli.js --x=22`.\n\nDefault commands can also be used as a command alias, like so:\n\n```js\nimport yargs from 'yargs';\nimport { hideBin } from 'yargs/helpers';\nconst argv = yargs(hideBin(process.argv))\n  .command(['serve', '$0'], 'the serve command', () => {}, (argv) => {\n    console.log('this command will be run by default')\n  })\n  .parse();\n```\n\nThe command defined above will be executed if the program\nis run with `./my-cli.js --x=22`, or with `./my-cli.js serve --x=22`.\n\n### Positional Arguments\n\nCommands can accept _optional_ and _required_ positional arguments. Required\npositional arguments take the form `<foo>`, and optional arguments\ntake the form `[bar]`. The parsed positional arguments will be populated in\n`argv`:\n\n```js\nimport yargs from 'yargs';\nimport { hideBin } from 'yargs/helpers';\nyargs().command('get <source> [proxy]', 'make a get HTTP request')\n  .help()\n  .parse(hideBin(process.argv));\n```\n\n#### Positional Argument Aliases\n"
+  },
+  {
+    "repo": "yargs",
+    "note_id": "note::docs/api.md",
+    "note_path": "docs/api.md",
+    "note_title": "api.md",
+    "gold_files": [
+      "lib/yargs-factory.ts",
+      "lib/usage.ts",
+      "lib/validation.ts",
+      "lib/completion.ts"
+    ],
+    "excerpt": "Additional documentation\n===\n\nFor more details refer to the official [API reference](https://yargs.js.org/docs/#api-reference)\ndocument on the yargs.js.org website.\n\nThis document is the Yargs API reference. There are more documentation files in\n[`docs` in the Yargs source tree](https://github.com/yargs/yargs/tree/main/docs):\n\n- [Examples](https://github.com/yargs/yargs/blob/main/docs/examples.md)\n- [Advanced Topics](https://github.com/yargs/yargs/blob/main/docs/advanced.md)\n- [TypeScript usage examples](https://github.com/yargs/yargs/blob/main/docs/typescript.md)\n- [Browser usage example](https://github.com/yargs/yargs/blob/main/docs/browser.md)\n- [Parsing Tricks](https://github.com/yargs/yargs/blob/main/docs/tricks.md)\n\n\nAPI reference\n===\n\nYou can pass Yargs the `process.argv` without any additional configuration\nand it will do its best to parse it into an object:\n\n```javascript\nimport yargs from 'yargs';\nyargs(process.argv.slice(2)).parse()\n```\n\nYou can also pass in an arbitrary array of arguments:\n\n```javascript\nimport yargs from 'yargs';\nyargs([ '-x', '1', '-y', '2' ]).parse()\n```\n\nor pass the arguments to `.parse()` to do the same thing:\n\n```javascript\nimport yargs from 'yargs';\nyargs().parse([ '-x', '1', '-y', '2' ])\n```\n\nWhen passing in the arguments yourself, note that Yargs expects the passed array\nto contain only the arguments after the program name, while `process.argv`\nusually starts with extra elements. For example, [Node’s\n`process.argv`](https://nodejs.org/api/process.html#process_process_argv) array\nstarts with two extra elements:`process.execPath` and the path to the JavaScript\nfile being executed. So if you’re getting your arguments from `process.argv` in\nNode, pass `process.argv.slice(2)` to Yargs.\n\n***Note:*** Yargs exposes the helper `hideBin`, which handles the\n`process.argv.slice` logic for you.\n\n```javascript\nimport yargs from 'yargs'\nimport { hideBin } from 'yargs/helpers'\nconst argv = yargs(hideBin(process.argv)).parse()\n```\n\nThe rest of these methods below come in just before the terminating\nterminating `.parse()`."
+  },
+  {
+    "repo": "yargs",
+    "note_id": "note::docs/browser.md",
+    "note_path": "docs/browser.md",
+    "note_title": "Running yargs in the browser",
+    "gold_files": [
+      "lib/yargs-factory.ts",
+      "lib/platform-shims/browser.mjs",
+      "lib/usage.ts",
+      "browser.mjs"
+    ],
+    "excerpt": "# Running yargs in the browser\n\nNewer versions of yargs have a `./browser.mjs` entry point, which can be used\nthrough a CDN like [unpkg.com](https://unpkg.com/) to load yargs directly in\nthe browser:\n\n```html\n<script type=\"module\">\n  import Yargs from 'https://unpkg.com/yargs@18.0.0-browser.2/browser.mjs';\n  const yargs = Yargs()\n    .scriptName('>')\n    .command('clear', 'clear the output window', () => {}, () => {\n      // ...\n    })\n    .command('alert <message...>', 'display an alert', () => {}, (argv) => {\n      alert(argv.message.join(' '))\n    })\n    .wrap(null)\n    .strict()\n    .demandCommand(1)\n    .version('v1.0.0');\n</script>\n```\n\nA full example can be found in [example/yargs.html](/example/yargs.html), or\non [jsfiddle](https://jsfiddle.net/juL5zonp/).\n"
+  },
+  {
+    "repo": "yargs",
+    "note_id": "note::docs/examples.md",
+    "note_path": "docs/examples.md",
+    "note_title": "Examples",
+    "gold_files": [
+      "lib/yargs-factory.ts",
+      "lib/usage.ts",
+      "example/short.mjs",
+      "example/nonopt.mjs"
+    ],
+    "excerpt": "# Examples\n\nSee the [Example Folder](/example) for more demonstrations of\nYargs in the wild. We would love fixes to old examples and pull\nrequests for fancy new examples, [help contribute!](https://github.com/yargs/yargs/blob/main/contributing.md).\n\n## With yargs, the options be just a hash!\n\nplunder.js:\n\n```javascript\n#!/usr/bin/env node\nimport yargs from 'yargs';\nconst argv = yargs(process.argv.slice(2)).parse();\n\nif (argv.ships > 3 && argv.distance < 53.5) {\n  console.log('Plunder more riffiwobbles!');\n} else {\n  console.log('Retreat from the xupptumblers!');\n}\n```\n\n---\n\n    $ ./plunder.js --ships=4 --distance=22\n    Plunder more riffiwobbles!\n\n    $ ./plunder.js --ships 12 --distance 98.7\n    Retreat from the xupptumblers!\n\n## But don't walk the plank just yet! There be more! You can do short options:\n\nshort.mjs:\n\n```javascript\n#!/usr/bin/env node\nimport yargs from 'yargs';\nconst argv = yargs(process.argv.slice(2)).parse();\nconsole.log('(%d,%d)', argv.x, argv.y);\n```\n\n---\n\n    $ ./short.mjs -x 10 -y 21\n    (10,21)\n\n## And booleans, both long, short, and even grouped:\n\nbool.cjs:\n\n```javascript\n#!/usr/bin/env node\nimport yargs from 'yargs';\nconst argv = yargs(process.argv.slice(2)).parse();\n\nif (argv.s) {\n  process.stdout.write(argv.fr ? 'Le perroquet dit: ' : 'The parrot says: ');\n}\nconsole.log((argv.fr ? 'couac' : 'squawk') + (argv.p ? '!' : ''));\n```"
+  },
+  {
+    "repo": "yargs",
+    "note_id": "note::docs/tricks.md",
+    "note_path": "docs/tricks.md",
+    "note_title": "Parsing Tricks",
+    "gold_files": [
+      "lib/yargs-factory.ts",
+      "example/bool.cjs",
+      "example/boolean_double.cjs",
+      "example/boolean_single.cjs"
+    ],
+    "excerpt": "# Parsing Tricks\n\n<a name=\"stop\"></a>\nStop Parsing\n------------\n\nUse `--` to stop parsing flags and stuff the remainder into `argv._`.\n\n    $ node examples/reflect.js -a 1 -b 2 -- -c 3 -d 4\n    { _: [ '-c', '3', '-d', '4' ],\n      a: 1,\n      b: 2,\n      '$0': 'examples/reflect.js' }\n\n<a name=\"negate\"></a>\nNegating Boolean Arguments\n-------------\n\nIf you want to explicitly set a field to false instead of just leaving it\nundefined or to override a default you can do `--no-key`.\n\n    $ node examples/reflect.js -a --no-b\n    { _: [], a: true, b: false, '$0': 'examples/reflect.js' }\n\n<a name=\"numbers\"></a>\nNumbers\n-------\n\nEvery argument that looks like a number (`!isNaN(Number(arg))`) is converted to\none. This way you can just `net.createConnection(argv.port)` and you can add\nnumbers out of `argv` with `+` without having that mean concatenation,\nwhich is super frustrating.\n\nYou can change this behavior by calling [`parserConfiguration()`](/docs/api.md#parserConfiguration)\nor by explicitly specifying [`string`](/docs/api.md/#string) for your flags.\n\n<a name=\"arrays\"></a>\nArrays\n----------\n\nIf you specify a flag multiple times it will get turned into an array containing\nall the values in order.\n\n    $ node examples/reflect.js -x 5 -x 8 -x 0\n    { _: [], x: [ 5, 8, 0 ], '$0': 'examples/reflect.js' }\n\nYou can also configure an option as the [type `array`](/docs/api.md#array), to\nsupport arrays of the form `-x 5 6 7 8`.\n\n<a name=\"objects\"></a>\nObjects\n------------\n\nWhen you use dots (`.`s) in argument names, an implicit object path is assumed.\nThis lets you organize arguments into nested objects.\n\n    $ node examples/reflect.js --foo.bar.baz=33 --foo.quux=5\n    { _: [],\n      foo: { bar: { baz: 33 }, quux: 5 },\n      '$0': 'examples/reflect.js' }"
+  },
+  {
+    "repo": "yargs",
+    "note_id": "note::docs/typescript.md",
+    "note_path": "docs/typescript.md",
+    "note_title": "Config",
+    "gold_files": [
+      "lib/yargs-factory.ts",
+      "lib/typings/yargs-parser-types.ts",
+      "lib/usage.ts",
+      "example/bool.cjs"
+    ],
+    "excerpt": "# Config\n\nThe following examples assumes a config of the following:\n\n```json\n{\n  \"compilerOptions\": {\n    \"target\": \"ES2015\",\n    \"module\": \"CommonJS\",\n    \"strict\": true,\n    \"esModuleInterop\": true,\n    \"moduleResolution\": \"node\"\n  },\n  \"include\": [\"cli.ts\"]\n}\n```\n\nSome of the code may be different depending on your config.\n\n# TypeScript usage examples\n\nThe TypeScript definitions take into account yargs' `type` key and the presence of\n`demandOption`/`default`.\n\nThe following `.options()` definition:\n\n```typescript\n#!/usr/bin/env node\nimport yargs from 'yargs';\n\nconst argv = yargs(process.argv.slice(2)).options({\n  a: { type: 'boolean', default: false },\n  b: { type: 'string', demandOption: true },\n  c: { type: 'number', alias: 'chill' },\n  d: { type: 'array' },\n  e: { type: 'count' },\n  f: { choices: ['1', '2', '3'] }\n}).parse();\n```\n\nWill result in an `argv` that's typed like so:\n\n```typescript\n{\n  [x: string]: unknown;\n  a: boolean;\n  b: string;\n  c: number | undefined;\n  d: (string | number)[] | undefined;\n  e: number;\n  f: string | undefined;\n  _: string[];\n  $0: string;\n} | Promise<{\n  [x: string]: unknown;\n  a: boolean;\n  b: string;\n  c: number | undefined;\n  d: (string | number)[] | undefined;\n  e: number;"
+  }
+]

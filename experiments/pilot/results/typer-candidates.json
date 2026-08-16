@@ -1,0 +1,106 @@
+[
+  {
+    "repo": "typer",
+    "note_id": "note::README.md",
+    "note_path": "README.md",
+    "note_title": "README.md",
+    "gold_files": [
+      "tests/assets/completion_no_types.py",
+      "tests/assets/completion_no_types_order.py",
+      "typer/_click/shell_completion.py",
+      "tests/assets/cli/extended_app_cli.py"
+    ],
+    "excerpt": "<p align=\"center\">\n  <a href=\"https://typer.tiangolo.com\"><img src=\"https://typer.tiangolo.com/img/logo-margin/logo-margin-vector.svg#only-light\" alt=\"Typer\"></a>\n\n</p>\n<p align=\"center\">\n    <em>Typer, build great CLIs. Easy to code. Based on Python type hints.</em>\n</p>\n<p align=\"center\">\n<a href=\"https://github.com/fastapi/typer/actions?query=workflow%3ATest+event%3Apush+branch%3Amaster\">\n    <img src=\"https://github.com/fastapi/typer/actions/workflows/test.yml/badge.svg?event=push&branch=master\" alt=\"Test\">\n</a>\n<a href=\"https://coverage-badge.samuelcolvin.workers.dev/redirect/fastapi/typer\">\n    <img src=\"https://coverage-badge.samuelcolvin.workers.dev/fastapi/typer.svg\" alt=\"Coverage\">\n<a href=\"https://pypi.org/project/typer\">\n    <img src=\"https://img.shields.io/pypi/v/typer?color=%2334D058&label=pypi%20package\" alt=\"Package version\">\n</a>\n</p>\n\n---\n\n**Documentation**: [https://typer.tiangolo.com](https://typer.tiangolo.com)\n\n**Source Code**: [https://github.com/fastapi/typer](https://github.com/fastapi/typer)\n\n---\n\nTyper is a library for building <abbr title=\"command line interface, programs executed from a terminal\">CLI</abbr> applications that users will **love using** and developers will **love creating**. Based on Python type hints.\n\nIt's also a command line tool to run scripts, automatically converting them to CLI applications.\n\nThe key features are:\n\n* **Intuitive to write**: Great editor support. <abbr title=\"also known as auto-complete, autocompletion, IntelliSense\">Completion</abbr> everywhere. Less time debugging. Designed to be easy to use and learn. Less time reading docs.\n* **Easy to use**: It's easy to use for the final users. Automatic help, and automatic completion for all shells.\n* **Short**: Minimize code duplication. Multiple features from each parameter declaration. Fewer bugs.\n* **Start simple**: The simplest example adds only 2 lines of code to your app: **1 import, 1 function call**.\n* **Grow large**: Grow in complexity as much as you want, create arbitrarily complex trees of commands and groups of subcommands, with options and arguments.\n* **Run scripts**: Typer includes a `typer` command/program that you can use to run scripts, automatically converting them to CLIs, even if they don't use Typer internally.\n\n## FastAPI of CLIs\n\n**Typer** is [FastAPI](https://fastapi.tiangolo.com)'s little sibling, it's the FastAPI of CLIs.\n\n##"
+  },
+  {
+    "repo": "typer",
+    "note_id": "note::docs/alternatives.md",
+    "note_path": "docs/alternatives.md",
+    "note_title": "Alternatives, Inspiration and Comparisons",
+    "gold_files": [
+      "tests/assets/cli/func_other_name.py",
+      "tests/assets/completion_no_types.py",
+      "tests/assets/completion_no_types_order.py",
+      "typer/_click/shell_completion.py"
+    ],
+    "excerpt": "# Alternatives, Inspiration and Comparisons\n\nWhat inspired **Typer**, how it compares to other alternatives and what it learned from them.\n\n## Intro\n\n**Typer** wouldn't exist if not for the previous work of others.\n\nThere have been many tools created before that have helped inspire its creation.\n\n## Previous tools\n\n### [`argparse`](https://docs.python.org/3/library/argparse.html)\n\n`argparse` is the Python standard library's module to write CLIs.\n\nIt provides a better alternative than reading the *CLI Parameters* as a `list` of `str` and parsing everything by hand.\n\n/// tip | Inspired **Typer** to\n\nProvide a better development experience than just reading *CLI Parameters* by hand.\n\n///\n\n### [Hug](https://hugapi.github.io/hug/)\n\nHug is a library to create APIs and CLIs, it uses parameters in functions to declare the required data.\n\nIt inspired a lot of the ideas in **FastAPI** and **Typer**.\n\n/// tip | Inspired **Typer** to\n\nUse function parameters to declare *CLI arguments* and *CLI options* as it simplifies a lot the development experience.\n\n///\n\n### [Plac](https://plac.readthedocs.io/en/latest/)\n\nPlac is another library to create CLIs using parameters in functions, similar to Hug.\n\n/// tip | Inspired **Typer** to\n\nProvide a simple way to use a function as a command line app, without having to create a complete app, with `typer.run(some_function)`.\n\n///\n\n### [Pydantic](https://pydantic-docs.helpmanual.io/)\n\nPydantic is a library to handle data validation using standard modern Python type annotations.\n\nIt powers **FastAPI** underneath.\n\nIt is not used by **Typer**, but it inspired a lot of the design (through **FastAPI**).\n\n/// tip | Inspired **Typer** to\n\nUse standard Python type annotations to declare types instead of library-specific types or classes and use them for data validation and documentation.\n\n///\n"
+  },
+  {
+    "repo": "typer",
+    "note_id": "note::docs/features.md",
+    "note_path": "docs/features.md",
+    "note_title": "Features",
+    "gold_files": [
+      "typer/_click/formatting.py",
+      "pyproject.toml",
+      "typer/main.py",
+      "typer/_completion_shared.py"
+    ],
+    "excerpt": "# Features\n\n## Design based on **FastAPI**\n\n<a href=\"https://fastapi.tiangolo.com\"><img src=\"https://fastapi.tiangolo.com/img/logo-margin/logo-teal.png\" style=\"width: 20%;\"></a>\n\n**Typer** is [FastAPI](https://fastapi.tiangolo.com)'s little sibling.\n\nIt follows the same design and ideas. If you know **FastAPI**, you already know **Typer**... more or less.\n\n## Just Modern Python\n\nIt's all based on standard **Python type** declarations. No new syntax to learn. Just standard modern Python.\n\nIf you need a 2 minute refresher of how to use Python types (even if you don't use FastAPI or Typer), check the FastAPI tutorial section: [Python types intro](https://fastapi.tiangolo.com/python-types/).\n\nYou will also see a 20 seconds refresher on the section [Tutorial - User Guide: First Steps](tutorial/first-steps.md).\n\n## Editor support\n\n**Typer** was designed to be easy and intuitive to use, to ensure the best development experience. With autocompletion everywhere.\n\nYou will rarely need to come back to the docs.\n\nHere's how your editor might help you:\n\n* in [Visual Studio Code](https://code.visualstudio.com/):\n\n![editor support](img/vscode-completion.png)\n\n* in [PyCharm](https://www.jetbrains.com/pycharm/):\n\n![editor support](img/pycharm-completion.png)\n\nYou will get completion for everything. That's something no other CLI library provides right now.\n\nNo more guessing what type was that variable, if it could be `None`, etc.\n\n### Short\n\nIt has sensible **defaults** for everything, with optional configurations everywhere. All the parameters can be fine-tuned to do what you need, customize the help, callbacks per parameter, make them required or not, etc.\n\nBut by default, it all **\"just works\"**.\n\n## User friendly CLI apps\n\nThe resulting CLI apps created with **Typer** have the nice features of many \"pro\" command line programs you probably already love.\n\n* Automatic help options for the main CLI program and all its subcommands.\n* Automatic command and subcommand structure handling (you will see more about subcommands in the Tutorial - User Guide).\n* Automatic completion for the CLI app in all operating systems, in all the shells (Bash, Zsh, Fish, PowerShell), so that the final user of your app can just hit <kbd>TAB</kbd> and get the available options or subcommands. *\n\n/// note | * Auto completion\n\nAuto completion works when you create a package (installable with `pip`). O"
+  },
+  {
+    "repo": "typer",
+    "note_id": "note::docs/index.md",
+    "note_path": "docs/index.md",
+    "note_title": "<style>",
+    "gold_files": [
+      "tests/assets/completion_no_types.py",
+      "tests/assets/completion_no_types_order.py",
+      "typer/_click/shell_completion.py",
+      "tests/assets/cli/extended_app_cli.py"
+    ],
+    "excerpt": "#\n\n<style>\n.md-content .md-typeset h1 { display: none; }\n</style>\n\n<p align=\"center\">\n  <a href=\"https://typer.tiangolo.com\"><img src=\"https://typer.tiangolo.com/img/logo-margin/logo-margin-vector.svg#only-light\" alt=\"Typer\"></a>\n<!-- only-mkdocs -->\n  <a href=\"https://typer.tiangolo.com\"><img src=\"img/logo-margin/logo-margin-white-vector.svg#only-dark\" alt=\"Typer\"></a>\n<!-- /only-mkdocs -->\n</p>\n<p align=\"center\">\n    <em>Typer, build great CLIs. Easy to code. Based on Python type hints.</em>\n</p>\n<p align=\"center\">\n<a href=\"https://github.com/fastapi/typer/actions?query=workflow%3ATest+event%3Apush+branch%3Amaster\">\n    <img src=\"https://github.com/fastapi/typer/actions/workflows/test.yml/badge.svg?event=push&branch=master\" alt=\"Test\">\n</a>\n<a href=\"https://coverage-badge.samuelcolvin.workers.dev/redirect/fastapi/typer\">\n    <img src=\"https://coverage-badge.samuelcolvin.workers.dev/fastapi/typer.svg\" alt=\"Coverage\">\n<a href=\"https://pypi.org/project/typer\">\n    <img src=\"https://img.shields.io/pypi/v/typer?color=%2334D058&label=pypi%20package\" alt=\"Package version\">\n</a>\n</p>\n\n---\n\n**Documentation**: [https://typer.tiangolo.com](https://typer.tiangolo.com)\n\n**Source Code**: [https://github.com/fastapi/typer](https://github.com/fastapi/typer)\n\n---\n\nTyper is a library for building <abbr title=\"command line interface, programs executed from a terminal\">CLI</abbr> applications that users will **love using** and developers will **love creating**. Based on Python type hints.\n\nIt's also a command line tool to run scripts, automatically converting them to CLI applications.\n\nThe key features are:\n\n* **Intuitive to write**: Great editor support. <abbr title=\"also known as auto-complete, autocompletion, IntelliSense\">Completion</abbr> everywhere. Less time debugging. Designed to be easy to use and learn. Less time reading docs.\n* **Easy to use**: It's easy to use for the final users. Automatic help, and automatic completion for all shells.\n* **Short**: Minimize code duplication. Multiple features from each parameter declaration. Fewer bugs.\n* **Start simple**: The simplest example adds only 2 lines of code to your app: **1 import, 1 function call**.\n* **Grow large**: Grow in complexity as much as you want, create arbitrarily complex trees of commands and groups of subcommands, with options and arguments.\n* **Run scripts**: Typer includes a `typer` command/program tha"
+  },
+  {
+    "repo": "typer",
+    "note_id": "note::docs/reference/context.md",
+    "note_path": "docs/reference/context.md",
+    "note_title": "Context",
+    "gold_files": [
+      "docs_src/options/callback/tutorial001_py310.py",
+      "docs_src/options/callback/tutorial001_an_py310.py",
+      "docs_src/options/callback/tutorial002_an_py310.py",
+      "typer/_click/exceptions.py"
+    ],
+    "excerpt": "# Context\n\nEvery app has a special internal object that keeps track of state relevant to the script's execution.\nFor some advanced use-cases, you may want to access it directly.\nThis can be done by declaring a function parameter of type `typer.Context`.\n\nSimilarly, you can also declare a function parameter with type `typer.CallbackParam` in case a callback could be used\nby several CLI parameters, and you need to figure out which one it was.\n\n\n```python\nfrom typing import Annotated\n\nimport typer\n\napp = typer.Typer()\n\n\ndef name_callback(ctx: typer.Context, param: typer.CallbackParam, value: str):\n    if ctx.resilient_parsing:\n        return\n    print(f\"Validating param: {param.name}\")\n    if value != \"Rick\":\n        raise typer.BadParameter(\"Only Rick is allowed\")\n    return value\n\n\n@app.command()\ndef main(name: Annotated[str | None, typer.Option(callback=name_callback)] = None):\n    print(f\"Hello {name}\")\n\n\nif __name__ == \"__main__\":\n    app()\n```\n\n::: typer.Context\n\n::: typer.CallbackParam\n"
+  },
+  {
+    "repo": "typer",
+    "note_id": "note::docs/reference/file_objects.md",
+    "note_path": "docs/reference/file_objects.md",
+    "note_title": "File objects",
+    "gold_files": [
+      "typer/models.py",
+      "pyproject.toml",
+      "typer/main.py",
+      "typer/_click/core.py"
+    ],
+    "excerpt": "# File objects\n\nWhen you want to declare some types of files, you can use `Path`.\nHowever, in some cases you may need to have access to a file-like object, and then you can use these [special File types](https://typer.tiangolo.com/tutorial/parameter-types/file/).\n\nThese objects can be imported from `typer` directly:\n\n```python\nfrom typer import FileBinaryRead, FileBinaryWrite, FileText, FileTextWrite\n```\n\n::: typer.FileText\n\n::: typer.FileTextWrite\n\n::: typer.FileBinaryRead\n\n::: typer.FileBinaryWrite\n"
+  },
+  {
+    "repo": "typer",
+    "note_id": "note::docs/reference/typer.md",
+    "note_path": "docs/reference/typer.md",
+    "note_title": "`Typer` class",
+    "gold_files": [
+      "typer/main.py",
+      "docs_src/commands/callback/tutorial003_py310.py",
+      "pyproject.toml",
+      "docs_src/commands/callback/tutorial002_py310.py"
+    ],
+    "excerpt": "# `Typer` class\n\nHere's the reference information for the `Typer` class, with all its parameters, attributes and methods.\n\nYou can import the `Typer` class directly from `typer`:\n\n```python\nfrom typer import Typer\n```\n\n::: typer.Typer\n    options:\n        members:\n            - callback\n            - command\n            - add_typer\n"
+  },
+  {
+    "repo": "typer",
+    "note_id": "note::docs/release-notes.md",
+    "note_path": "docs/release-notes.md",
+    "note_title": "Release Notes",
+    "gold_files": [
+      "docs/js/custom.js",
+      "scripts/test.sh",
+      "typer/_click/exceptions.py",
+      "typer/core.py"
+    ],
+    "excerpt": "# Release Notes\n\n## Latest Changes\n\n### Docs\n\n* 🐛 Fix showing `fast` button as external link in animated terminals in docs. PR [#1912](https://github.com/fastapi/typer/pull/1912) by [@phalberg](https://github.com/phalberg).\n\n### Internal\n\n* 👷 Migrate automatic labels to Latest Changes. PR [#1931](https://github.com/fastapi/typer/pull/1931) by [@tiangolo](https://github.com/tiangolo).\n* 👷 Remove legacy label check. PR [#1930](https://github.com/fastapi/typer/pull/1930) by [@tiangolo](https://github.com/tiangolo).\n* 🔐 Use PR Submit for pull requests. PR [#1928](https://github.com/fastapi/typer/pull/1928) by [@tiangolo](https://github.com/tiangolo).\n* 👷 Use GitHub CLI for Git authentication. PR [#1927](https://github.com/fastapi/typer/pull/1927) by [@tiangolo](https://github.com/tiangolo).\n* 👷 Use PR Push commit identity. PR [#1926](https://github.com/fastapi/typer/pull/1926) by [@tiangolo](https://github.com/tiangolo).\n* 🔒 Replace pre-commit PAT with PR Push. PR [#1923](https://github.com/fastapi/typer/pull/1923) by [@tiangolo](https://github.com/tiangolo).\n* 👷 Remove Zensical docs cache. PR [#1922](https://github.com/fastapi/typer/pull/1922) by [@tiangolo](https://github.com/tiangolo).\n* 🔥 Remove the old Latest Changes workflow. PR [#1921](https://github.com/fastapi/typer/pull/1921) by [@tiangolo](https://github.com/tiangolo).\n* ⬆ Bump the python-packages group with 6 updates. PR [#1917](https://github.com/fastapi/typer/pull/1917) by [@dependabot[bot]](https://github.com/apps/dependabot).\n* ⬆ Bump pymdown-extensions from 10.21.3 to 11.0. PR [#1910](https://github.com/fastapi/typer/pull/1910) by [@dependabot[bot]](https://github.com/apps/dependabot).\n* ⬆ Bump the github-actions group with 5 updates. PR [#1916](https://github.com/fastapi/typer/pull/1916) by [@dependabot[bot]](https://github.com/apps/dependabot).\n\n## 0.27.1 (2026-08-03)\n\n### Features\n\n* ✨ Make `epilog` formatting consistent with other parts of the help string. PR [#1405](https://github.com/fastapi/typer/pull/1405) by [@svlandeg](https://github.com/svlandeg).\n\n### Docs\n\n* 📝 Add Library Skills documentation. PR [#1906](https://github.com/fastapi/typer/pull/1906) by [@tiangolo](https://github.com/tiangolo).\n* 🐛 Prevent scroll-to-top on restart/fast buttons in the documentation. PR [#1904](https://github.com/fastapi/typer/pull/1904) by [@phalberg](https://github.com/phalberg).\n* 📝 Recomm"
+  }
+]

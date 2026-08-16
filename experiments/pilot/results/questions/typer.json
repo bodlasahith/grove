@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::README.md","question":"How does the tool automatically generate tab completion in the shell for a command line app's commands and options?"},
+  {"note_id":"note::docs/alternatives.md","question":"How can a command be registered under a name that differs from the name of its underlying Python function?"},
+  {"note_id":"note::docs/features.md","question":"Where is the automatic help text laid out and formatted for display in the terminal?"},
+  {"note_id":"note::docs/index.md","question":"Where is interactive tab-key autocompletion across the various supported shells actually implemented?"},
+  {"note_id":"note::docs/reference/context.md","question":"How can a parameter's validation callback read the running command's state and reject an invalid value?"},
+  {"note_id":"note::docs/reference/file_objects.md","question":"How are file-like input and output parameters declared so a command receives an already-opened file handle?"},
+  {"note_id":"note::docs/reference/typer.md","question":"How does the main application object let you attach commands, a shared callback, and nested groups of subcommands?"},
+  {"note_id":"note::docs/release-notes.md","question":"How is the trailing epilog text in a command's help output formatted to stay consistent with the rest of the help?"}
+]

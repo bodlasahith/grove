@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::README.md","question":"How do I send a simple GET request with this Python HTTP client and read back the status code, headers, and body text?"},
+  {"note_id":"note::docs/advanced/authentication.md","question":"How does the client attach basic, digest, or netrc credentials to outgoing requests?"},
+  {"note_id":"note::docs/advanced/clients.md","question":"Why is reusing a single client object more efficient than making one-off top-level requests, and how does its connection pooling work?"},
+  {"note_id":"note::docs/advanced/event-hooks.md","question":"How can I register callbacks that fire every time a request is prepared or a response comes back so I can add logging or tracing?"},
+  {"note_id":"note::docs/advanced/extensions.md","question":"How does the library carry extra untyped metadata, like tracing callbacks or per-request timeouts, through the whole request and response flow?"},
+  {"note_id":"note::docs/advanced/proxies.md","question":"How do I route outgoing traffic through an intermediary server, including choosing different ones per URL scheme and supplying proxy credentials?"},
+  {"note_id":"note::docs/advanced/ssl.md","question":"How does the client verify HTTPS certificates, and how can I customize the trust store or turn verification off?"},
+  {"note_id":"note::docs/advanced/text-encodings.md","question":"How does the library decide which character encoding to use when turning response bytes into readable text?"}
+]

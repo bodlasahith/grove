@@ -1,0 +1,9 @@
+[
+  {"note_id":"note::README.md","question":"How does this library turn parsed command line arguments into an elegant auto-generated help interface and completion scripts?"},
+  {"note_id":"note::docs/advanced.md","question":"How do I set up a default entry-point command and required or optional positional arguments for a modular subcommand-driven CLI?"},
+  {"note_id":"note::docs/api.md","question":"Where is the behavior for validating options and reporting invalid input documented, and how do the top-level configuration methods chain before the terminating call that reads the input?"},
+  {"note_id":"note::docs/browser.md","question":"How can I load and run this argument parser directly inside a web page without a Node runtime?"},
+  {"note_id":"note::docs/examples.md","question":"Where can I find small runnable demos showing short flags, booleans, and plain hash-style options in action?"},
+  {"note_id":"note::docs/tricks.md","question":"How does the parser handle stopping flag parsing with a double dash, negating booleans, coercing number-like values, and building nested objects from dotted names?"},
+  {"note_id":"note::docs/typescript.md","question":"How are the resulting argument types inferred from the declared option kinds and whether a value is required or has a default when using static typing?"}
+]

@@ -2,16 +2,16 @@
   "budget": 1800,
   "overall": {
     "vector": {
-      "n": 24,
-      "recall": 0.1875,
-      "why": 0.5416666666666666,
-      "density": 0.27115826496100054
+      "n": 125,
+      "recall": 0.132,
+      "why": 0.528,
+      "density": 0.24711902229004645
     },
     "graph": {
-      "n": 24,
-      "recall": 0.22916666666666666,
-      "why": 0.5833333333333334,
-      "density": 0.2560143770670524
+      "n": 125,
+      "recall": 0.168,
+      "why": 0.52,
+      "density": 0.20674979903264823
     }
   },
   "perRepo": {
@@ -26,7 +26,7 @@
         "n": 8,
         "recall": 0.15625,
         "why": 0.25,
-        "density": 0.13779418577387903
+        "density": 0.13811533151483418
       }
     },
     "chalk": {
@@ -43,6 +43,20 @@
         "density": 0.1909307875894988
       }
     },
+    "clap": {
+      "vector": {
+        "n": 8,
+        "recall": 0.03125,
+        "why": 0.5,
+        "density": 0.08246349334799488
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.03125,
+        "why": 0.625,
+        "density": 0.10045605829544074
+      }
+    },
     "click": {
       "vector": {
         "n": 8,
@@ -57,18 +71,186 @@
         "density": 0.31003607092036867
       }
     },
+    "cobra": {
+      "vector": {
+        "n": 7,
+        "recall": 0.35714285714285715,
+        "why": 1,
+        "density": 0.6022697188869524
+      },
+      "graph": {
+        "n": 7,
+        "recall": 0.4642857142857143,
+        "why": 1,
+        "density": 0.4257251534962145
+      }
+    },
     "commander": {
       "vector": {
         "n": 6,
-        "recall": 0.24999999999999997,
+        "recall": 0.20833333333333334,
         "why": 0.6666666666666666,
         "density": 0.2552246673368656
       },
       "graph": {
         "n": 6,
-        "recall": 0.24999999999999997,
+        "recall": 0.20833333333333334,
         "why": 0.6666666666666666,
         "density": 0.2807552606126517
+      }
+    },
+    "execa": {
+      "vector": {
+        "n": 8,
+        "recall": 0,
+        "why": 0.375,
+        "density": 0.07515082220158321
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.03125,
+        "why": 0.25,
+        "density": 0.054319370504965866
+      }
+    },
+    "express": {
+      "vector": {
+        "n": 1,
+        "recall": 0,
+        "why": 0,
+        "density": 0
+      },
+      "graph": {
+        "n": 1,
+        "recall": 0,
+        "why": 0,
+        "density": 0
+      }
+    },
+    "fastify": {
+      "vector": {
+        "n": 8,
+        "recall": 0,
+        "why": 0.625,
+        "density": 0.17833866158786074
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.03125,
+        "why": 0.5,
+        "density": 0.12272477510807693
+      }
+    },
+    "flask": {
+      "vector": {
+        "n": 1,
+        "recall": 0,
+        "why": 0,
+        "density": 0
+      },
+      "graph": {
+        "n": 1,
+        "recall": 0,
+        "why": 0,
+        "density": 0
+      }
+    },
+    "gin": {
+      "vector": {
+        "n": 3,
+        "recall": 0.25,
+        "why": 0.3333333333333333,
+        "density": 0.3278151869718485
+      },
+      "graph": {
+        "n": 3,
+        "recall": 0.3333333333333333,
+        "why": 0.3333333333333333,
+        "density": 0.27676457724591885
+      }
+    },
+    "got": {
+      "vector": {
+        "n": 8,
+        "recall": 0.1875,
+        "why": 0.5,
+        "density": 0.35818540945839944
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.15625,
+        "why": 0.75,
+        "density": 0.25651984310809417
+      }
+    },
+    "httpx": {
+      "vector": {
+        "n": 8,
+        "recall": 0.19791666666666666,
+        "why": 0.75,
+        "density": 0.43794614677458865
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.26041666666666663,
+        "why": 0.75,
+        "density": 0.31365276171251455
+      }
+    },
+    "ky": {
+      "vector": {
+        "n": 1,
+        "recall": 0.25,
+        "why": 1,
+        "density": 0.6414294367050273
+      },
+      "graph": {
+        "n": 1,
+        "recall": 0.25,
+        "why": 1,
+        "density": 0.38517538054268696
+      }
+    },
+    "loguru": {
+      "vector": {
+        "n": 1,
+        "recall": 0.25,
+        "why": 1,
+        "density": 0.614596670934699
+      },
+      "graph": {
+        "n": 1,
+        "recall": 0.25,
+        "why": 1,
+        "density": 0.3659233847913093
+      }
+    },
+    "marked": {
+      "vector": {
+        "n": 8,
+        "recall": 0.03125,
+        "why": 0.75,
+        "density": 0.2257593419903002
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.09375,
+        "why": 0.5,
+        "density": 0.20765537121304667
+      }
+    },
+    "pydantic": {
+      "vector": {
+        "n": 8,
+        "recall": 0.1875,
+        "why": 0.125,
+        "density": 0.15417089831551736
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.1875,
+        "why": 0,
+        "density": 0.11311751701731175
       }
     },
     "requests": {
@@ -83,6 +265,62 @@
         "recall": 0.75,
         "why": 1,
         "density": 0.6862406447898676
+      }
+    },
+    "rich": {
+      "vector": {
+        "n": 8,
+        "recall": 0.15625,
+        "why": 0.25,
+        "density": 0.19176236166074723
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.28125,
+        "why": 0.25,
+        "density": 0.2246171513128581
+      }
+    },
+    "typer": {
+      "vector": {
+        "n": 8,
+        "recall": 0.08333333333333333,
+        "why": 0.125,
+        "density": 0.07008391591420636
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.08333333333333333,
+        "why": 0.375,
+        "density": 0.10675073237866994
+      }
+    },
+    "yargs": {
+      "vector": {
+        "n": 7,
+        "recall": 0.14285714285714285,
+        "why": 0.7142857142857143,
+        "density": 0.26198832435283487
+      },
+      "graph": {
+        "n": 7,
+        "recall": 0.17857142857142858,
+        "why": 0.5714285714285714,
+        "density": 0.25102357820250354
+      }
+    },
+    "zod": {
+      "vector": {
+        "n": 8,
+        "recall": 0.0625,
+        "why": 0.75,
+        "density": 0.23773913074355296
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.0625,
+        "why": 0.625,
+        "density": 0.17245854992169157
       }
     }
   },
@@ -182,7 +420,7 @@
       "g": {
         "recall": 0.25,
         "whyHit": 0,
-        "density": 0.18380241240666284
+        "density": 0.186371578334304
       }
     },
     {
@@ -211,6 +449,118 @@
         "recall": 0,
         "whyHit": 1,
         "density": 0.1909307875894988
+      }
+    },
+    {
+      "repo": "clap",
+      "note": "clap_complete_nushell/README.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.1735781990521327
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.1902497027348395
+      }
+    },
+    {
+      "repo": "clap",
+      "note": "clap_mangen/README.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "clap",
+      "note": "examples/README.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.13568166992824526
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.12023121387283237
+      }
+    },
+    {
+      "repo": "clap",
+      "note": "examples/cargo-example-derive.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.1489600899381675
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.17230169050715213
+      }
+    },
+    {
+      "repo": "clap",
+      "note": "examples/cargo-example.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.13740022805017105
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.13740022805017105
+      }
+    },
+    {
+      "repo": "clap",
+      "note": "examples/demo.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.06408775981524249
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.06755934266585514
+      }
+    },
+    {
+      "repo": "clap",
+      "note": "examples/derive_ref/interop_tests.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.1159062885326757
+      }
+    },
+    {
+      "repo": "clap",
+      "note": "examples/escaped-positional-derive.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
       }
     },
     {
@@ -326,6 +676,104 @@
       }
     },
     {
+      "repo": "cobra",
+      "note": "site/content/completions/_index.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.8268733850129198
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.6011271133375078
+      }
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/completions/zsh.md",
+      "v": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.6
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.6056782334384858
+      }
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/user_guide.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.8079231692677071
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.3853564547206166
+      }
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/active_help.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.4118404118404118
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.20711974110032363
+      }
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/docgen/md.md",
+      "v": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.599388379204893
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.41881765195670273
+      }
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/docgen/rest.md",
+      "v": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.5243516761543326
+      },
+      "g": {
+        "recall": 1,
+        "whyHit": 1,
+        "density": 0.4757834757834758
+      }
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/docgen/yaml.md",
+      "v": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.44551101072840205
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.28619340413638905
+      }
+    },
+    {
       "repo": "commander",
       "note": "docs/deprecated.md",
       "v": {
@@ -357,12 +805,12 @@
       "repo": "commander",
       "note": "docs/options-in-depth.md",
       "v": {
-        "recall": 0.6666666666666666,
+        "recall": 0.5,
         "whyHit": 0,
         "density": 0.35709739019732656
       },
       "g": {
-        "recall": 0.6666666666666666,
+        "recall": 0.5,
         "whyHit": 0,
         "density": 0.364441819255759
       }
@@ -371,12 +819,12 @@
       "repo": "commander",
       "note": "docs/parsing-and-hooks.md",
       "v": {
-        "recall": 0.3333333333333333,
+        "recall": 0.25,
         "whyHit": 1,
         "density": 0.28653295128939826
       },
       "g": {
-        "recall": 0.3333333333333333,
+        "recall": 0.25,
         "whyHit": 1,
         "density": 0.36042638241172553
       }
@@ -410,6 +858,776 @@
       }
     },
     {
+      "repo": "execa",
+      "note": "docs/bash.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "execa",
+      "note": "docs/binary.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.04082840236686391
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.1932367149758454
+      }
+    },
+    {
+      "repo": "execa",
+      "note": "docs/debugging.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "execa",
+      "note": "docs/errors.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "execa",
+      "note": "docs/execution.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "execa",
+      "note": "docs/input.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.3688760806916426
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.054729327781082686
+      }
+    },
+    {
+      "repo": "execa",
+      "note": "docs/ipc.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "execa",
+      "note": "docs/lines.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.19150209455415917
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.18658892128279883
+      }
+    },
+    {
+      "repo": "express",
+      "note": "Readme.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "fastify",
+      "note": "EXPENSE_POLICY.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "fastify",
+      "note": "PROJECT_CHARTER.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "fastify",
+      "note": "README.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.12468513853904283
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.19173157579388855
+      }
+    },
+    {
+      "repo": "fastify",
+      "note": "docs/Guides/Benchmarking.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "fastify",
+      "note": "docs/Guides/Database.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.3406466512702079
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.18612922347362182
+      }
+    },
+    {
+      "repo": "fastify",
+      "note": "docs/Guides/Delay-Accepting-Requests.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.553314121037464
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.1951219512195122
+      }
+    },
+    {
+      "repo": "fastify",
+      "note": "docs/Guides/Detecting-When-Clients-Abort.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.202275600505689
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.20460358056265984
+      }
+    },
+    {
+      "repo": "fastify",
+      "note": "docs/Guides/Ecosystem.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.2057877813504823
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.204211869814933
+      }
+    },
+    {
+      "repo": "flask",
+      "note": "README.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "gin",
+      "note": "README.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.15494636471990464
+      }
+    },
+    {
+      "repo": "gin",
+      "note": "docs/doc.md",
+      "v": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.795788130185067
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.5137563166760247
+      }
+    },
+    {
+      "repo": "gin",
+      "note": "ginS/README.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.18765743073047858
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.16159105034182722
+      }
+    },
+    {
+      "repo": "got",
+      "note": "documentation/1-promise.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.18048505358150027
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.19127316198445907
+      }
+    },
+    {
+      "repo": "got",
+      "note": "documentation/10-instances.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.4863481228668942
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.1704745166959578
+      }
+    },
+    {
+      "repo": "got",
+      "note": "documentation/2-options.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.186371578334304
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.20330368487928843
+      }
+    },
+    {
+      "repo": "got",
+      "note": "documentation/3-streams.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.20382165605095542
+      }
+    },
+    {
+      "repo": "got",
+      "note": "documentation/4-pagination.md",
+      "v": {
+        "recall": 0.5,
+        "whyHit": 0,
+        "density": 0.8289554062309102
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.5545927209705372
+      }
+    },
+    {
+      "repo": "got",
+      "note": "documentation/5-https.md",
+      "v": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 1
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.5959595959595959
+      }
+    },
+    {
+      "repo": "got",
+      "note": "documentation/6-timeout.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.1327334083239595
+      }
+    },
+    {
+      "repo": "got",
+      "note": "documentation/7-retry.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.18332311465358675
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "httpx",
+      "note": "README.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/authentication.md",
+      "v": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.9389671361502347
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.5345238095238095
+      }
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/clients.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.18089315997738836
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.3883495145631068
+      }
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/event-hooks.md",
+      "v": {
+        "recall": 0.3333333333333333,
+        "whyHit": 1,
+        "density": 0.5034602076124568
+      },
+      "g": {
+        "recall": 0.3333333333333333,
+        "whyHit": 1,
+        "density": 0.3327625570776256
+      }
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/extensions.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.6748571428571428
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.39213197969543145
+      }
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/proxies.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.20539152759948653
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.39622641509433965
+      }
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/ssl.md",
+      "v": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 1
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.46522781774580335
+      }
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/text-encodings.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "ky",
+      "note": "readme.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.6414294367050273
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.38517538054268696
+      }
+    },
+    {
+      "repo": "loguru",
+      "note": "README.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.614596670934699
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.3659233847913093
+      }
+    },
+    {
+      "repo": "marked",
+      "note": "README.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "marked",
+      "note": "docs/INDEX.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.1855072463768116
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.2
+      }
+    },
+    {
+      "repo": "marked",
+      "note": "docs/USING_ADVANCED.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.2035623409669211
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.23357664233576642
+      }
+    },
+    {
+      "repo": "marked",
+      "note": "docs/USING_PRO.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.5985037406483791
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.380499405469679
+      }
+    },
+    {
+      "repo": "marked",
+      "note": "man/marked.1.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "marked",
+      "note": "test/specs/original/markdown_documentation_syntax.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.5369127516778524
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.4
+      }
+    },
+    {
+      "repo": "marked",
+      "note": "docs/broken.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.07854297097324986
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.44716692189892804
+      }
+    },
+    {
+      "repo": "marked",
+      "note": "docs/demo/quickref.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.20304568527918782
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "pydantic",
+      "note": ".agents/skills/pydantic/SKILL.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.1807909604519774
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "pydantic",
+      "note": "README.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/base_model.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.2
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.14396887159533073
+      }
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/config.md",
+      "v": {
+        "recall": 0.3333333333333333,
+        "whyHit": 0,
+        "density": 0.20304568527918782
+      },
+      "g": {
+        "recall": 0.3333333333333333,
+        "whyHit": 0,
+        "density": 0.20738820479585224
+      }
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/experimental.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.17937219730941703
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.1968019680196802
+      }
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/fields.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/json_schema.md",
+      "v": {
+        "recall": 0.6666666666666666,
+        "whyHit": 0,
+        "density": 0.4701583434835566
+      },
+      "g": {
+        "recall": 0.6666666666666666,
+        "whyHit": 0,
+        "density": 0.35678109172763084
+      }
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/pydantic_core.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
       "repo": "requests",
       "note": "README.md",
       "v": {
@@ -421,6 +1639,440 @@
         "recall": 0.75,
         "whyHit": 1,
         "density": 0.6862406447898676
+      }
+    },
+    {
+      "repo": "rich",
+      "note": "FAQ.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.56173200702165
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.47581552305961755
+      }
+    },
+    {
+      "repo": "rich",
+      "note": "README.cn.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "rich",
+      "note": "README.de-ch.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "rich",
+      "note": "README.de.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.20163831127914303
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.15160703456640387
+      }
+    },
+    {
+      "repo": "rich",
+      "note": "README.es.md",
+      "v": {
+        "recall": 0.5,
+        "whyHit": 0,
+        "density": 0.3843843843843844
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 0,
+        "density": 0.31752232142857145
+      }
+    },
+    {
+      "repo": "rich",
+      "note": "README.fa.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.19595835884874463
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.3582652419861722
+      }
+    },
+    {
+      "repo": "rich",
+      "note": "README.fr.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.19038583175205567
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.16339869281045752
+      }
+    },
+    {
+      "repo": "rich",
+      "note": "README.hi.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 0,
+        "density": 0.330328396651642
+      }
+    },
+    {
+      "repo": "typer",
+      "note": "README.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.20846905537459284
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.203432930705658
+      }
+    },
+    {
+      "repo": "typer",
+      "note": "docs/alternatives.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "typer",
+      "note": "docs/features.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "typer",
+      "note": "docs/index.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "typer",
+      "note": "docs/reference/context.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.14780058651026393
+      }
+    },
+    {
+      "repo": "typer",
+      "note": "docs/reference/file_objects.md",
+      "v": {
+        "recall": 0.3333333333333333,
+        "whyHit": 0,
+        "density": 0.136568848758465
+      },
+      "g": {
+        "recall": 0.3333333333333333,
+        "whyHit": 0,
+        "density": 0.16829745596868884
+      }
+    },
+    {
+      "repo": "typer",
+      "note": "docs/reference/typer.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "typer",
+      "note": "docs/release-notes.md",
+      "v": {
+        "recall": 0.3333333333333333,
+        "whyHit": 0,
+        "density": 0.215633423180593
+      },
+      "g": {
+        "recall": 0.3333333333333333,
+        "whyHit": 1,
+        "density": 0.3344748858447489
+      }
+    },
+    {
+      "repo": "yargs",
+      "note": "README.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.2677777777777778
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.37606837606837606
+      }
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/advanced.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.35674470457079155
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.20163831127914303
+      }
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/api.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.1797752808988764
+      }
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/browser.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.2852193995381062
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.19133807369101485
+      }
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/examples.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.11638418079096045
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/tricks.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.6
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.39086294416243655
+      }
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/typescript.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.2077922077922078
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 0,
+        "density": 0.41748206131767773
+      }
+    },
+    {
+      "repo": "zod",
+      "note": ".claude/skills/triage/SKILL.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.6
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.21262458471760798
+      }
+    },
+    {
+      "repo": "zod",
+      "note": "AGENTS.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.1902497027348395
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.20278833967046894
+      }
+    },
+    {
+      "repo": "zod",
+      "note": "CLAUDE.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.20075282308657466
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.21290751829673984
+      }
+    },
+    {
+      "repo": "zod",
+      "note": "README.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.12826899128268993
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.21136063408190225
+      }
+    },
+    {
+      "repo": "zod",
+      "note": "packages/docs-v3/ERROR_HANDLING.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.21505376344086022
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.2
+      }
+    },
+    {
+      "repo": "zod",
+      "note": "packages/docs-v3/MIGRATION.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.17141162514827996
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.19242706393544382
+      }
+    },
+    {
+      "repo": "zod",
+      "note": "packages/docs-v3/blog/clerk-fellowship.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.19441069258809235
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "zod",
+      "note": "packages/resolution/README.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.201765447667087
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.1475602586713698
       }
     }
   ]

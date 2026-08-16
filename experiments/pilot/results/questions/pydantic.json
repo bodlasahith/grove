@@ -1,0 +1,34 @@
+[
+  {
+    "note_id": "note::.agents/skills/pydantic/SKILL.md",
+    "question": "How does the library apply runtime validation and constraints to data based on Python type hints, including handling union types and reporting where an error occurred?"
+  },
+  {
+    "note_id": "note::README.md",
+    "question": "How are different kinds of input values, such as universally unique identifiers and function call arguments, validated at runtime?"
+  },
+  {
+    "note_id": "note::docs/api/base_model.md",
+    "question": "Where is the core class that developers subclass to declare typed attributes and get built-in methods for constructing, copying, dumping, and validating instances?"
+  },
+  {
+    "note_id": "note::docs/api/config.md",
+    "question": "How can you configure a model's overall behavior and automatically generate field name aliases like camel case?"
+  },
+  {
+    "note_id": "note::docs/api/experimental.md",
+    "question": "What experimental features are available for chaining transformation and validation steps or generating a schema from a function's parameters?"
+  },
+  {
+    "note_id": "note::docs/api/fields.md",
+    "question": "How do you attach metadata, defaults, private attributes, and computed values to individual model attributes?"
+  },
+  {
+    "note_id": "note::docs/api/json_schema.md",
+    "question": "How does the library produce a JSON schema description from a model or an adapted type?"
+  },
+  {
+    "note_id": "note::docs/api/pydantic_core.md",
+    "question": "Where are the low-level compiled validator, serializer, URL types, and error classes that power the higher-level Python API exposed?"
+  }
+]

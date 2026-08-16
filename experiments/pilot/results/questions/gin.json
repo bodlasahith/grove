@@ -1,0 +1,14 @@
+[
+  {
+    "note_id": "note::README.md",
+    "question": "How does this web framework take an incoming HTTP request and populate a typed struct while validating its fields?"
+  },
+  {
+    "note_id": "note::docs/doc.md",
+    "question": "How do you register handlers for different HTTP methods and organize related endpoints under a shared path prefix with common middleware?"
+  },
+  {
+    "note_id": "note::ginS/README.md",
+    "question": "How can you define endpoints and start listening for requests using a package-level default instance without manually constructing the engine?"
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "repo": "clap",
+    "note_id": "note::clap_complete_nushell/README.md",
+    "note_path": "clap_complete_nushell/README.md",
+    "note_title": "clap_complete_nushell",
+    "gold_files": [
+      "clap_builder/src/builder/arg.rs",
+      "clap_builder/src/builder/command.rs",
+      "clap_builder/src/builder/value_parser.rs",
+      "clap_complete/src/engine/custom.rs"
+    ],
+    "excerpt": "# clap_complete_nushell\n\nGenerates [Nushell](https://github.com/nushell/nushell) completions for [`clap`](https://github.com/clap-rs/clap) based CLIs\n\n[![Crates.io](https://img.shields.io/crates/v/clap_complete_nushell)](https://crates.io/crates/clap_complete_nushell)\n[![Crates.io](https://img.shields.io/crates/d/clap_complete_nushell)](https://crates.io/crates/clap_complete_nushell)\n[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE-APACHE)\n[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE-MIT)\n[![docs.rs](https://img.shields.io/docsrs/clap_complete_nushell)](https://docs.rs/clap_complete_nushell)\n\n- [Questions & Discussions](https://github.com/clap-rs/clap/discussions)\n- [CONTRIBUTING](../CONTRIBUTING.md)\n\n## Examples\n\n### myapp.rs\n\n```rust\nuse clap::{builder::PossibleValue, Arg, ArgAction, Command, ValueHint};\nuse clap_complete::generate;\nuse clap_complete_nushell::Nushell;\nuse std::io;\n\nfn main() {\n    let mut cmd = Command::new(\"myapp\")\n        .version(\"3.0\")\n        .propagate_version(true)\n        .about(\"Tests completions\")\n        .arg(\n            Arg::new(\"file\")\n                .value_hint(ValueHint::FilePath)\n                .help(\"some input file\"),\n        )\n        .arg(\n            Arg::new(\"config\")\n                .action(ArgAction::Count)\n                .help(\"some config file\")\n                .short('c')\n                .visible_short_alias('C')\n                .long(\"config\")\n                .visible_alias(\"conf\"),\n        )\n        .arg(Arg::new(\"choice\").value_parser([\"first\", \"second\"]))\n        .subcommand(\n            Command::new(\"test\").about(\"tests things\").arg(\n                Arg::new(\"case\")\n                    .long(\"case\")\n                    .action(ArgAction::Set)\n                    .help(\"the case to test\"),\n            ),\n        )\n        .subcommand(\n            Command::new(\"some_cmd\")\n                .about(\"top level subcommand\")\n                .subcommand(\n                    Command::new(\"sub_cmd\").about(\"sub-subcommand\").arg(\n                        Arg::new(\"config\")\n                            .long(\"config\")\n                            .action(ArgAction::Set)\n                            .value_parser([PossibleValue::new(\"Lest quotes aren't escaped.\")])"
+  },
+  {
+    "repo": "clap",
+    "note_id": "note::clap_mangen/README.md",
+    "note_path": "clap_mangen/README.md",
+    "note_title": "`clap_mangen`",
+    "gold_files": [
+      "clap_builder/src/error/kind.rs",
+      "clap_complete/src/aot/generator/mod.rs",
+      "clap_complete/src/aot/shells/bash.rs",
+      "clap_complete/src/aot/shells/elvish.rs"
+    ],
+    "excerpt": "<!-- omit in TOC -->\n# `clap_mangen`\n\n> **Manpage generation for `clap`**\n\n[![Crates.io](https://img.shields.io/crates/v/clap_mangen?style=flat-square)](https://crates.io/crates/clap_mangen)\n[![Crates.io](https://img.shields.io/crates/d/clap_mangen?style=flat-square)](https://crates.io/crates/clap_mangen)\n[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/clap-rs/clap/blob/clap_mangen-v0.3.3/LICENSE-APACHE)\n[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/clap-rs/clap/blob/clap_mangen-v0.3.3/LICENSE-MIT)\n\nDual-licensed under [Apache 2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT).\n\n1. [About](#about)\n2. [API Reference](https://docs.rs/clap_mangen)\n3. [Questions & Discussions](https://github.com/clap-rs/clap/discussions)\n4. [CONTRIBUTING](https://github.com/clap-rs/clap/blob/clap_mangen-v0.3.3/clap_mangen/CONTRIBUTING.md)\n5. [Sponsors](https://github.com/clap-rs/clap/blob/clap_mangen-v0.3.3/README.md#sponsors)\n\n## About\n\nGenerate [ROFF](https://en.wikipedia.org/wiki/Roff_(software)) from a `clap::Command`.\n\n### Example\n\nWe're going to assume you want to generate your man page as part of your\ndevelopment rather than your shipped program having a flag to generate it.\n\nRun\n```console\n$ cargo add --build clap_mangen\n```\n\nIn your `build.rs`:\n```rust,no_run\nfn main() -> std::io::Result<()> {\n    let out_dir = std::path::PathBuf::from(std::env::var_os(\"OUT_DIR\").ok_or(std::io::ErrorKind::NotFound)?);\n\n    let cmd = clap::Command::new(\"mybin\")\n        .arg(clap::arg!(-n --name <NAME>))\n        .arg(clap::arg!(-c --count <NUM>));\n\n    let man = clap_mangen::Man::new(cmd);\n    let mut buffer: Vec<u8> = Default::default();\n    man.render(&mut buffer)?;\n\n    std::fs::write(out_dir.join(\"mybin.1\"), buffer)?;\n\n    Ok(())\n}\n```\n\nTip: Consider a [cargo xtask](https://github.com/matklad/cargo-xtask) instead of a `build.rs` to reduce build costs.\n"
+  },
+  {
+    "repo": "clap",
+    "note_id": "note::examples/README.md",
+    "note_path": "examples/README.md",
+    "note_title": "Examples",
+    "gold_files": [
+      "clap_builder/src/mkeymap.rs",
+      "clap_builder/src/util/flat_set.rs",
+      "clap_builder/src/output/usage.rs",
+      "clap_builder/src/parser/arg_matcher.rs"
+    ],
+    "excerpt": "# Examples\n\nWe try to focus our documentation on the [four types of\ndocumentation](https://documentation.divio.com/).  Examples fit into this by\nproviding:\n- [Cookbook / How-To Guides](https://docs.rs/clap/latest/clap/_cookbook/index.html)\n- Tutorials ([derive](https://docs.rs/clap/latest/clap/_derive/_tutorial/index.html), [builder](https://docs.rs/clap/latest/clap/_tutorial/index.html))\n\nThis directory contains the source for the above.\n\n## Contributing\n\nNew examples should fit within the above structure and support their narrative\n- Add the example to [Cargo.toml](../Cargo.toml) for any `required-features`\n- Document how the example works with a `.md` file which will be verified using [trycmd](https://docs.rs/trycmd)\n- Pull the `.rs` and `.md` file into the appropriate module doc comment to be accessible on docs.rs\n"
+  },
+  {
+    "repo": "clap",
+    "note_id": "note::examples/cargo-example-derive.md",
+    "note_path": "examples/cargo-example-derive.md",
+    "note_title": "cargo-example-derive.md",
+    "gold_files": [
+      "clap_builder/src/builder/command.rs",
+      "clap_mangen/src/render.rs",
+      "tests/derive/utf8.rs",
+      "clap_complete/src/aot/generator/utils.rs"
+    ],
+    "excerpt": "For more on creating a custom subcommand, see [the cargo\nbook](https://doc.rust-lang.org/cargo/reference/external-tools.html#custom-subcommands).\nThe crate [`clap-cargo`](https://github.com/crate-ci/clap-cargo) can help in\nmimicking cargo's interface.\n\nThe help looks like:\n```console\n$ cargo-example-derive --help\nUsage: cargo <COMMAND>\n\nCommands:\n  example-derive  A simple to use, efficient, and full-featured Command Line Argument Parser\n  help            Print this message or the help of the given subcommand(s)\n\nOptions:\n  -h, --help  Print help\n\n$ cargo-example-derive example-derive --help\nA simple to use, efficient, and full-featured Command Line Argument Parser\n\nUsage: cargo example-derive [OPTIONS]\n\nOptions:\n      --manifest-path <MANIFEST_PATH>  \n  -h, --help                           Print help\n  -V, --version                        Print version\n\n```\n\nThen to directly invoke the command, run:\n```console\n$ cargo-example-derive example-derive\nNone\n\n$ cargo-example-derive example-derive --manifest-path Cargo.toml\nSome(\"Cargo.toml\")\n\n```\n"
+  },
+  {
+    "repo": "clap",
+    "note_id": "note::examples/cargo-example.md",
+    "note_path": "examples/cargo-example.md",
+    "note_title": "cargo-example.md",
+    "gold_files": [
+      "clap_builder/src/builder/command.rs",
+      "clap_mangen/src/render.rs",
+      "tests/derive/utf8.rs",
+      "clap_complete/src/aot/generator/utils.rs"
+    ],
+    "excerpt": "For more on creating a custom subcommand, see [the cargo\nbook](https://doc.rust-lang.org/cargo/reference/external-tools.html#custom-subcommands).\nThe crate [`clap-cargo`](https://github.com/crate-ci/clap-cargo) can help in\nmimicking cargo's interface.\n\nThe help looks like:\n```console\n$ cargo-example --help\nUsage: cargo <COMMAND>\n\nCommands:\n  example  A simple to use, efficient, and full-featured Command Line Argument Parser\n  help     Print this message or the help of the given subcommand(s)\n\nOptions:\n  -h, --help  Print help\n\n$ cargo-example example --help\nA simple to use, efficient, and full-featured Command Line Argument Parser\n\nUsage: cargo example [OPTIONS]\n\nOptions:\n      --manifest-path <PATH>  \n  -h, --help                  Print help\n  -V, --version               Print version\n\n```\n\nThen to directly invoke the command, run:\n```console\n$ cargo-example example\nNone\n\n$ cargo-example example --manifest-path Cargo.toml\nSome(\"Cargo.toml\")\n\n```\n"
+  },
+  {
+    "repo": "clap",
+    "note_id": "note::examples/demo.md",
+    "note_path": "examples/demo.md",
+    "note_title": "demo.md",
+    "gold_files": [
+      "clap_builder/src/builder/ext.rs",
+      "clap_mangen/src/render.rs",
+      "clap_builder/src/builder/command.rs",
+      "tests/derive/privacy.rs"
+    ],
+    "excerpt": "```console\n$ demo --help\nA simple to use, efficient, and full-featured Command Line Argument Parser\n\nUsage: demo[EXE] [OPTIONS] --name <NAME>\n\nOptions:\n  -n, --name <NAME>    Name of the person to greet\n  -c, --count <COUNT>  Number of times to greet [default: 1]\n  -h, --help           Print help\n  -V, --version        Print version\n\n$ demo --name Me\nHello Me!\n\n```\n*(version number and `.exe` extension on windows replaced by placeholders)*\n"
+  },
+  {
+    "repo": "clap",
+    "note_id": "note::examples/derive_ref/interop_tests.md",
+    "note_path": "examples/derive_ref/interop_tests.md",
+    "note_title": "interop_tests.md",
+    "gold_files": [
+      "examples/derive_ref/hand_subcommand.rs",
+      "examples/derive_ref/augment_args.rs",
+      "examples/tutorial_derive/03_04_subcommands_alt.rs",
+      "examples/derive_ref/flatten_hand_args.rs"
+    ],
+    "excerpt": "Following are tests for the interop examples in this directory.\n\n## Augment Args\n\n```console\n$ interop_augment_args\nValue of built: false\nValue of derived via ArgMatches: false\nValue of derived: DerivedArgs {\n    derived: false,\n}\n\n```\n\n```console\n$ interop_augment_args -b --derived\nValue of built: true\nValue of derived via ArgMatches: true\nValue of derived: DerivedArgs {\n    derived: true,\n}\n\n```\n\n```console\n$ interop_augment_args -d --built\nValue of built: true\nValue of derived via ArgMatches: true\nValue of derived: DerivedArgs {\n    derived: true,\n}\n\n```\n\n```console\n$ interop_augment_args --unknown\n? failed\nerror: unexpected argument '--unknown' found\n\nUsage: interop_augment_args[EXE] [OPTIONS]\n\nFor more information, try '--help'.\n\n```\n\n## Augment Subcommands\n\n```console\n$ interop_augment_subcommands\n? failed\nerror: a subcommand is required but one was not provided\n```\n\n```console\n$ interop_augment_subcommands derived\nDerived subcommands: Derived {\n    derived_flag: false,\n}\n\n```"
+  },
+  {
+    "repo": "clap",
+    "note_id": "note::examples/escaped-positional-derive.md",
+    "note_path": "examples/escaped-positional-derive.md",
+    "note_title": "escaped-positional-derive.md",
+    "gold_files": [
+      "clap_mangen/src/render.rs",
+      "tests/builder/multiple_values.rs",
+      "tests/builder/positionals.rs",
+      "tests/derive/utf8.rs"
+    ],
+    "excerpt": "**This requires enabling the [`derive` feature flag][crate::_features].**\n\nYou can use `--` to escape further arguments.\n\nLet's see what this looks like in the help:\n```console\n$ escaped-positional-derive --help\nA simple to use, efficient, and full-featured Command Line Argument Parser\n\nUsage: escaped-positional-derive[EXE] [OPTIONS] [-- <SLOP>...]\n\nArguments:\n  [SLOP]...  \n\nOptions:\n  -f             \n  -p <PEAR>      \n  -h, --help     Print help\n  -V, --version  Print version\n\n```\n\nHere is a baseline without any arguments:\n```console\n$ escaped-positional-derive\n-f used: false\n-p's value: None\n'slops' values: []\n\n```\n\nNotice that we can't pass positional arguments before `--`:\n```console\n$ escaped-positional-derive foo bar\n? failed\nerror: unexpected argument 'foo' found\n\nUsage: escaped-positional-derive[EXE] [OPTIONS] [-- <SLOP>...]\n\nFor more information, try '--help'.\n\n```\n\nBut you can after:\n```console\n$ escaped-positional-derive -f -p=bob -- sloppy slop slop\n-f used: true\n-p's value: Some(\"bob\")\n'slops' values: [\"sloppy\", \"slop\", \"slop\"]\n\n```\n\nAs mentioned, the parser will directly pass everything through:\n```console\n$ escaped-positional-derive -- -f -p=bob sloppy slop slop\n-f used: false\n-p's value: None\n'slops' values: [\"-f\", \"-p=bob\", \"sloppy\", \"slop\", \"slop\"]\n\n```"
+  }
+]

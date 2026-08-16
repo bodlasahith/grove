@@ -1,0 +1,34 @@
+[
+  {
+    "note_id": "note::documentation/1-promise.md",
+    "question": "How does the main request call return a promise, and what shortcut methods let me get the response body directly as JSON, plain text, or raw bytes?"
+  },
+  {
+    "note_id": "note::documentation/10-instances.md",
+    "question": "How can I create a reusable customized client that shares default settings like a base URL and common headers across many requests?"
+  },
+  {
+    "note_id": "note::documentation/2-options.md",
+    "question": "How are request configuration values stored, normalized, and validated, and what happens when the same setting is provided more than once?"
+  },
+  {
+    "note_id": "note::documentation/3-streams.md",
+    "question": "How do I stream a response to a file or pipe an upload, and why does a streamed upload request hang until a body is supplied?"
+  },
+  {
+    "note_id": "note::documentation/4-pagination.md",
+    "question": "How does the library automatically walk through multiple pages of results by following the next-page reference in the response headers?"
+  },
+  {
+    "note_id": "note::documentation/5-https.md",
+    "question": "How can I customize secure connection behavior such as certificate verification, server name indication, and certificate pinning?"
+  },
+  {
+    "note_id": "note::documentation/6-timeout.md",
+    "question": "How can I set separate time limits on the individual phases of a request like name resolution, connecting, and waiting for a response?"
+  },
+  {
+    "note_id": "note::documentation/7-retry.md",
+    "question": "How does automatic retrying of failed requests work, and which response codes and error conditions trigger a retry by default?"
+  }
+]

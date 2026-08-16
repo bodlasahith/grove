@@ -1,0 +1,9 @@
+[
+  {"note_id":"note::site/content/completions/_index.md","question":"How does the library automatically produce tab-completion scripts for different command-line shells like bash, zsh, fish, and PowerShell?"},
+  {"note_id":"note::site/content/completions/zsh.md","question":"How is tab completion handled specifically for the Z shell, and what behavior changed away from the older per-position argument helpers?"},
+  {"note_id":"note::site/content/user_guide.md","question":"How do you define a top-level command, attach subcommands and flags, and validate the positional arguments a user passes?"},
+  {"note_id":"note::site/content/active_help.md","question":"How can a program show contextual hints and guidance messages to users at the moment they trigger completion?"},
+  {"note_id":"note::site/content/docgen/md.md","question":"How can you automatically turn a command and its whole tree into Markdown documentation pages?"},
+  {"note_id":"note::site/content/docgen/rest.md","question":"How do you generate reStructuredText documentation from your command definitions?"},
+  {"note_id":"note::site/content/docgen/yaml.md","question":"How can you emit YAML-formatted documentation files for each command in your program?"}
+]

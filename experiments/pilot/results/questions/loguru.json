@@ -1,0 +1,3 @@
+[
+  {"note_id":"note::README.md","question":"How does the logger produce detailed exception tracebacks that display the runtime values of variables, and why can that behavior expose sensitive information when enabled in production?"}
+]

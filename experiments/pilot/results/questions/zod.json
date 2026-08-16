@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::.claude/skills/triage/SKILL.md","question":"How should someone investigate a reported bug report or contributor change and record a durable maintainer verdict on disk?"},
+  {"note_id":"note::AGENTS.md","question":"What build, test, and formatting commands plus coding conventions should an assistant follow when working in this project?"},
+  {"note_id":"note::CLAUDE.md","question":"Where are the rules that require test coverage for every new feature and forbid log statements in committed code?"},
+  {"note_id":"note::README.md","question":"What does this library do and how do you define a shape and validate untrusted input against it to get a typed result?"},
+  {"note_id":"note::packages/docs-v3/ERROR_HANDLING.md","question":"How are validation failures represented as a list of problems and how can you customize the messages they produce?"},
+  {"note_id":"note::packages/docs-v3/MIGRATION.md","question":"What behavior changed between the older major versions and how do you upgrade existing schemas to the newer one?"},
+  {"note_id":"note::packages/docs-v3/blog/clerk-fellowship.md","question":"Why was full-time work on the next major version funded and what structural rewrites were planned for it?"},
+  {"note_id":"note::packages/resolution/README.md","question":"How can you generate random schemas and benchmark the type checker's performance against this library?"}
+]

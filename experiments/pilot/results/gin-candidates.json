@@ -1,0 +1,41 @@
+[
+  {
+    "repo": "gin",
+    "note_id": "note::README.md",
+    "note_path": "README.md",
+    "note_title": "Gin Web Framework",
+    "gold_files": [
+      "binding/binding.go",
+      "binding/binding_nomsgpack.go",
+      "gin.go",
+      "context.go"
+    ],
+    "excerpt": "# Gin Web Framework\n\n<img align=\"right\" width=\"159px\" src=\"https://raw.githubusercontent.com/gin-gonic/logo/master/color.png\">\n\n[![Build Status](https://github.com/gin-gonic/gin/actions/workflows/gin.yml/badge.svg?branch=master)](https://github.com/gin-gonic/gin/actions/workflows/gin.yml)\n[![Trivy Security Scan](https://github.com/gin-gonic/gin/actions/workflows/trivy-scan.yml/badge.svg)](https://github.com/gin-gonic/gin/actions/workflows/trivy-scan.yml)\n[![codecov](https://codecov.io/gh/gin-gonic/gin/branch/master/graph/badge.svg)](https://codecov.io/gh/gin-gonic/gin)\n[![Go Report Card](https://goreportcard.com/badge/github.com/gin-gonic/gin)](https://goreportcard.com/report/github.com/gin-gonic/gin)\n[![Go Reference](https://pkg.go.dev/badge/github.com/gin-gonic/gin?status.svg)](https://pkg.go.dev/github.com/gin-gonic/gin?tab=doc)\n[![Sourcegraph](https://sourcegraph.com/github.com/gin-gonic/gin/-/badge.svg)](https://sourcegraph.com/github.com/gin-gonic/gin?badge)\n[![Open Source Helpers](https://www.codetriage.com/gin-gonic/gin/badges/users.svg)](https://www.codetriage.com/gin-gonic/gin)\n[![Release](https://img.shields.io/github/release/gin-gonic/gin.svg?style=flat-square)](https://github.com/gin-gonic/gin/releases)\n\n## 📰 Gin 1.12.0 is now available!\n\nWe're excited to announce the release of **[Gin 1.12.0](https://gin-gonic.com/en/blog/news/gin-1-12-0-release-announcement/)**! This release brings new features, performance improvements, and important bug fixes. Check out the [release announcement](https://gin-gonic.com/en/blog/news/gin-1-12-0-release-announcement/) on our official blog for the full details.\n\n---\n\nGin is a high-performance HTTP web framework written in [Go](https://go.dev/). It provides a Martini-like API but with significantly better performance—up to 40 times faster—thanks to [httprouter](https://github.com/julienschmidt/httprouter). Gin is designed for building REST APIs, web applications, and microservices where speed and developer productivity are essential.\n\n**Why choose Gin?**\n\nGin combines the simplicity of Express.js-style routing with Go's performance characteristics, making it ideal for:\n\n- Building high-throughput REST APIs\n- Developing microservices that need to handle many concurrent requests\n- Creating web applications that require fast response times\n- Prototyping web services quickly with minimal boilerplate\n\n**Gin's key feat"
+  },
+  {
+    "repo": "gin",
+    "note_id": "note::docs/doc.md",
+    "note_path": "docs/doc.md",
+    "note_title": "Gin Quick Start",
+    "gold_files": [
+      "context.go",
+      "ginS/gins.go",
+      "gin.go",
+      "routergroup.go"
+    ],
+    "excerpt": "# Gin Quick Start\n\n## Contents\n\n- [Build Tags](#build-tags)\n  - [Build with json replacement](#build-with-json-replacement)\n  - [Build without MsgPack rendering feature](#build-without-msgpack-rendering-feature)\n- [Routing](#routing)\n  - [Using GET, POST, PUT, PATCH, DELETE and OPTIONS](#using-get-post-put-patch-delete-and-options)\n  - [Parameters in path](#parameters-in-path)\n  - [Querystring parameters](#querystring-parameters)\n  - [Multipart/Urlencoded Form](#multiparturlencoded-form)\n  - [Another example: query + post form](#another-example-query--post-form)\n  - [Map as querystring or postform parameters](#map-as-querystring-or-postform-parameters)\n  - [Upload files](#upload-files)\n    - [Single file](#single-file)\n    - [Multiple files](#multiple-files)\n  - [Grouping routes](#grouping-routes)\n  - [Redirects](#redirects)\n- [Middleware](#middleware)\n  - [Blank Gin without middleware by default](#blank-gin-without-middleware-by-default)\n  - [Using middleware](#using-middleware)\n  - [Custom Middleware](#custom-middleware)\n  - [Custom Recovery behavior](#custom-recovery-behavior)\n  - [Using BasicAuth() middleware](#using-basicauth-middleware)\n  - [Goroutines inside a middleware](#goroutines-inside-a-middleware)\n- [Logging](#logging)\n  - [How to write log file](#how-to-write-log-file)\n  - [Custom Log Format](#custom-log-format)\n  - [Skip logging](#skip-logging)\n  - [Controlling Log output coloring](#controlling-log-output-coloring)\n  - [Avoid logging query strings](#avoid-logging-query-strings)\n  - [Define format for the log of routes](#define-format-for-the-log-of-routes)\n- [Request Binding & Validation](#request-binding--validation)\n  - [Model binding and validation](#model-binding-and-validation)\n  - [Custom Validators](#custom-validators)\n  - [Only Bind Query String](#only-bind-query-string)\n  - [Bind Query String or Post Data](#bind-query-string-or-post-data)\n  - [Bind default value if none provided](#bind-default-value-if-none-provided)\n    - [Collection format for arrays](#collection-format-for-arrays)\n  - [Bind Uri](#bind-uri)\n  - [Bind custom unmarshaler](#bind-custom-unmarshaler)\n  - [Bind Header](#bind-header)\n  - [Bind HTML checkboxes](#bind-html-checkboxes)\n  - [Multipart/Urlencoded binding](#multiparturlencoded-binding)\n  - [Bind form-data request with custom struct](#bind-form-data-request-with-custom-struct)\n  - [Try to bind body into differen"
+  },
+  {
+    "repo": "gin",
+    "note_id": "note::ginS/README.md",
+    "note_path": "ginS/README.md",
+    "note_title": "Gin Default Server",
+    "gold_files": [
+      "binding/binding.go",
+      "binding/binding_nomsgpack.go",
+      "gin.go",
+      "context.go"
+    ],
+    "excerpt": "# Gin Default Server\n\nThis is API experiment for Gin.\n\n```go\npackage main\n\nimport (\n\t\"github.com/gin-gonic/gin\"\n\t\"github.com/gin-gonic/gin/ginS\"\n)\n\nfunc main() {\n\tginS.GET(\"/\", func(c *gin.Context) { c.String(200, \"Hello World\") })\n\tginS.Run()\n}\n```\n"
+  }
+]

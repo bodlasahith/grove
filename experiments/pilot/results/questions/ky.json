@@ -1,0 +1,6 @@
+[
+  {
+    "note_id": "note::readme.md",
+    "question": "How does this tiny HTTP client wrap the browser's native request function to add automatic retries, timeouts, and lifecycle callbacks for each request?"
+  }
+]

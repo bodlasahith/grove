@@ -1,0 +1,15 @@
+[
+  {
+    "repo": "ky",
+    "note_id": "note::readme.md",
+    "note_path": "readme.md",
+    "note_title": "readme.md",
+    "gold_files": [
+      "test/hooks.ts",
+      "source/utils/type-guards.ts",
+      "source/core/Ky.ts",
+      "source/types/options.ts"
+    ],
+    "excerpt": "<div align=\"center\">\n\t<br>\n\t<div>\n\t\t<img width=\"600\" height=\"600\" src=\"media/logo.svg\" alt=\"ky\">\n\t</div>\n\t<br>\n\t<br>\n\t<p>\n\t\t<p>\n\t\t\t<sup>\n\t\t\t\tSindre's open source work is supported by the community.<br>Special thanks to:\n\t\t\t</sup>\n\t\t</p>\n\t\t<br>\n\t\t<a href=\"https://circleback.ai?utm_source=sindresorhus&utm_medium=sponsorship&utm_campaign=awesome-list&utm_id=ky\">\n\t\t\t<div>\n\t\t\t\t<img width=\"280\" src=\"https://sindresorhus.com/assets/thanks/circleback-logo.png?x\" alt=\"Circleback logo\">\n\t\t\t</div>\n\t\t\t<b>Get the most out of every conversation.</b>\n\t\t\t<div>\n\t\t\t\t<sup>AI-powered meeting notes, automations, and search. Give AI agents the context they need to get things done.</sup>\n\t\t\t</div>\n\t\t</a>\n\t</p>\n\t<br>\n\t<br>\n\t<br>\n\t<br>\n\t<br>\n\t<br>\n\t<br>\n</div>\n\n> Ky is a tiny and elegant HTTP client based on the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch)\n\n[![Coverage Status](https://codecov.io/gh/sindresorhus/ky/branch/main/graph/badge.svg)](https://codecov.io/gh/sindresorhus/ky)\n[![](https://badgen.net/bundlephobia/minzip/ky)](https://bundlephobia.com/result?p=ky)\n\nKy targets [modern browsers](#browser-support), Node.js, Bun, and Deno.\n\nIt's just a tiny package with no dependencies.\n\n## Benefits over plain `fetch`\n\n- Simpler API\n- Method shortcuts (`ky.post()`)\n- Treats non-2xx status codes as errors (after redirects)\n- Retries failed requests\n- JSON option\n- Timeout support\n- Upload and download progress\n- Base URL option\n- Instances with custom defaults\n- Hooks\n- Response validation with [Standard Schema](https://standardschema.dev) (Zod, Valibot, etc.)\n- TypeScript niceties (e.g., `.json()` supports generics and defaults to `unknown`, not `any`)\n\n## Install\n\n```sh"
+  }
+]

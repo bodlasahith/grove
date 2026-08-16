@@ -1,0 +1,106 @@
+[
+  {
+    "repo": "got",
+    "note_id": "note::documentation/1-promise.md",
+    "note_path": "documentation/1-promise.md",
+    "note_title": "1-promise.md",
+    "gold_files": [
+      "source/core/options.ts",
+      "source/core/index.ts",
+      "source/core/utils/http2-client.ts",
+      "test/extend.types.ts"
+    ],
+    "excerpt": "[> Back to homepage](../readme.md#documentation)\n\n## Promise API\n\nSource code: [`source/as-promise/index.ts`](../source/as-promise/index.ts)\n\nThe main Got function returns a [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise).\\\nRequest aborting is supported via the [`signal` option](2-options.md#signal) and [`AbortController`](https://developer.mozilla.org/en-US/docs/Web/API/AbortController).\n\n### <code>got(url: string | URL, options?: [OptionsInit](typescript.md#optionsinit), defaults?: [Options](2-options.md))</code>\n\n**Returns: <code>Promise<[Response](response.md)></code>**\n\nThe most common way is to pass the URL as the first argument, then the options as the second.\n\n```js\nimport got from 'got';\n\nconst {headers} = await got(\n\t'https://httpbin.org/anything',\n\t{\n\t\theaders: {\n\t\t\tfoo: 'bar'\n\t\t}\n\t}\n).json();\n```\n\n### `promise.json<T>()`\n\n**Returns: `Promise<T>`**\n\nA shortcut method that gives a Promise returning a JSON object.\n\nIt is semantically the same as setting [`options.resolveBodyOnly`](2-options.md#resolvebodyonly) to `true` and [`options.responseType`](2-options.md#responsetype) to `'json'`.\n\n### `promise.buffer()`\n\n**Returns: `Promise<Uint8Array>`**\n\nA shortcut method that gives a Promise returning a [Uint8Array](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array).\n\nIt is semantically the same as setting [`options.resolveBodyOnly`](2-options.md#resolvebodyonly) to `true` and [`options.responseType`](2-options.md#responsetype) to `'buffer'`.\n\n### `promise.text()`\n\n**Returns: `Promise<string>`**\n\nA shortcut method that gives a Promise returning a string.\n\nIt is semantically the same as setting [`options.resolveBodyOnly`](2-options.md#resolvebodyonly) to `true` and [`options.responseType`](2-options.md#responsetype) to `'text'`.\n\n### `promise.on(event, handler)`\n\nThe events are the same as in [Stream API](3-streams.md#events).\n\n### `promise.once(event, handler)`\n\nRegisters a one-time listener for events from [Stream API](3-streams.md#events).\n"
+  },
+  {
+    "repo": "got",
+    "note_id": "note::documentation/10-instances.md",
+    "note_path": "documentation/10-instances.md",
+    "note_title": "10-instances.md",
+    "gold_files": [
+      "source/core/options.ts",
+      "test/redirects.ts",
+      "source/types.ts",
+      "source/create.ts"
+    ],
+    "excerpt": "[> Back to homepage](../readme.md#documentation)\n\n## Instances\n\nSource code: [`source/create.ts`](../source/create.ts)\n\n### `got.defaults`\n\n#### `options`\n\n**Type: [`Options`](2-options.md)**\n\nThe options used for this instance.\n\n#### `handlers`\n\n**Type: [`Handler[]`](typescript.md#handler)**\n\n```ts\n(options: Options, next: …) => next(options)\n```\n\nAn array of handlers. The `next` function returns a [`Promise`](1-promise.md) or a [`Request` Got stream](3-streams.md).\n\nYou execute them directly by calling `got(…)`. They are some sort of \"global hooks\" - these functions are called first. The last handler (it's invisible) is either `asPromise` or `asStream`, depending on whether `got()` or `got.stream()` was called.\n\n#### `mutableDefaults`\n\n**Type: `boolean`**\\\n**Default: `false`**\n\nDetermines whether `got.defaults.options` can be modified.\n\n### `got.extend(…options, …instances)`\n\n**Tip:**\n> - `options` can include `handlers` and `mutableDefaults`.\n\n**Note:**\n> - Properties that are not enumerable, such as `body`, `json`, and `form`, will not be merged.\n\nConfigure a new `got` instance with merged default options. The options are merged with the parent instance's `defaults.options` using [`options.merge(…)`](2-options.md#merge).\n\n```js\nimport got from 'got';\n\nconst client = got.extend({\n\tprefixUrl: 'https://httpbin.org',\n\theaders: {\n\t\t'x-foo': 'bar'\n\t}\n});\n\nconst {headers} = await client.get('headers').json();\nconsole.log(headers['x-foo']); //=> 'bar'\n\nconst jsonClient = client.extend({\n\tresponseType: 'json',\n\tresolveBodyOnly: true,\n\theaders: {"
+  },
+  {
+    "repo": "got",
+    "note_id": "note::documentation/2-options.md",
+    "note_path": "documentation/2-options.md",
+    "note_title": "2-options.md",
+    "gold_files": [
+      "source/core/options.ts",
+      "test/dns-cache-fallback.ts",
+      "test/dns-cache-integration.ts",
+      "test/hooks.ts"
+    ],
+    "excerpt": "[> Back to homepage](../readme.md#documentation)\n\n## Options\n\nSource code: [`source/core/options.ts`](../source/core/options.ts)\n\nLike `fetch` stores the options in a `Request` instance, Got does so in `Options`.\\\nIt is made of getters and setters that provide fast option normalization and validation.\n\n**By default, Got will retry on failure. To disable this option, set [`options.retry`](7-retry.md) to `{limit: 0}`.**\n\n#### Merge behavior explained\n\nWhen an option is already set, setting it again replaces it with a deep clone by default.\\\nOtherwise the merge behavior is documented in the corresponding section for the option.\n\n#### How to store options\n\nThe `Options` class is useful for storing and validating configuration for Got instances.\n\nThe constructor - `new Options(url, options, defaults)` - takes the same arguments as the `got` function.\n\nTo use an `Options` instance, create an extended Got instance:\n\n```js\nimport got, {Options} from 'got';\n\nconst options = new Options({\n\tprefixUrl: 'https://httpbin.org',\n\theaders: {\n\t\tfoo: 'foo'\n\t}\n});\n\noptions.headers.foo = 'bar';\n\n// Use got.extend() to create an instance with the Options\nconst instance = got.extend(options);\n\nconst {headers} = await instance('anything').json();\nconsole.log(headers.foo);\n//=> 'bar'\n```\n\nFor most use cases, plain objects are simpler and more convenient:\n\n```js\nimport got from 'got';\n\nconst options = {\n\tprefixUrl: 'https://httpbin.org',\n\theaders: {\n\t\tfoo: 'foo'\n\t}\n};\n\noptions.headers.foo = 'bar';\n\n// Plain objects can be passed directly as the second argument\nconst {headers} = await got('anything', options).json();"
+  },
+  {
+    "repo": "got",
+    "note_id": "note::documentation/3-streams.md",
+    "note_path": "documentation/3-streams.md",
+    "note_title": "3-streams.md",
+    "gold_files": [
+      "source/core/options.ts",
+      "source/core/index.ts",
+      "source/core/errors.ts",
+      "source/types.ts"
+    ],
+    "excerpt": "[> Back to homepage](../readme.md#documentation)\n\n## Stream API\n\nSource code: [`source/core/index.ts`](../source/core/index.ts)\n\n### `got.stream(url, options, defaults)`\n\nThe function above is exposed by the `got` main interface and returns a new instance of `Request`.\n\n### `new Request(url, options, defaults)`\n\n**Extends: [`Duplex` stream](https://nodejs.org/api/stream.html#stream_class_stream_duplex)**\n\nThis constructor takes the same arguments as the Got promise.\n\n**Note:**\n> When piping to [`ServerResponse`](https://nodejs.org/api/http.html#http_class_http_serverresponse), the headers will be automatically copied.\\\n> When `decompress` is `true` (default) and the response is compressed, the `content-encoding` and `content-length` headers are not copied, as the response is decompressed.\\\n> To filter which headers are copied, listen to the `response` event and modify `response.headers` before piping to the destination.\n\n**Note:**\n> If the `body`, `json` or `form` option is used, this stream will be read-only. Check [`stream.isReadonly`](#streamisreadonly) to detect this condition.\n\n**Note:**\n> - While `got.post('https://example.com')` resolves, `got.stream.post('https://example.com')` will hang indefinitely until a body is provided.\n> - If there's no body on purpose, remember to `stream.end()` or set the body option to an empty string.\n> - `got.stream` does not auto-end for `POST`, `PUT`, `OPTIONS`, `PATCH`, `DELETE`, or `QUERY`. Call `stream.end()` when you are not piping a body.\n\n```js\nimport stream from 'node:stream';\nimport {pipeline as streamPipeline} from 'node:stream/promises';\nimport fs from 'node:fs';\nimport got from 'got';\n\n// This example streams the GET response of a URL to a file.\nawait streamPipeline(\n\tgot.stream('https://sindresorhus.com'),\n\tfs.createWriteStream('index.html')\n);\n\n// For payload-capable shortcut methods such as POST, PUT, PATCH, DELETE, and QUERY, `got.stream` returns a `stream.Writable`.\n// This example POSTs the contents of a file to a URL.\nawait streamPipeline(\n\tfs.createReadStream('index.html'),\n\tgot.stream.post('https://sindresorhus.com'),\n\tnew stream.PassThrough()\n);\n\n// In order to send one of these methods without a request body, explicitly specify an empty body:\nawait streamPipeline(\n\tgot.stream.post('https://sindresorhus.com', { body: '' }),\n\tnew stream.PassThrough()\n)\n```\n\nPlease note that `new stream.PassThrough()`"
+  },
+  {
+    "repo": "got",
+    "note_id": "note::documentation/4-pagination.md",
+    "note_path": "documentation/4-pagination.md",
+    "note_title": "4-pagination.md",
+    "gold_files": [
+      "source/core/options.ts",
+      "test/pagination.ts",
+      "documentation/examples/pagination.js",
+      "source/core/parse-link-header.ts"
+    ],
+    "excerpt": "[> Back to homepage](../readme.md#documentation)\n\n## Pagination API\n\nSource code: [`source/create.ts`](../source/create.ts)\n\n### How does the `Link` header work?\n\nThe [RFC5988](https://datatracker.ietf.org/doc/html/rfc5988#section-5) defines how the `Link` header looks like.\n\nWhen the response has been processed, Got looks for [the reference of the `next` relation](https://datatracker.ietf.org/doc/html/rfc5988#section-6.2.2).\\\nThis way Got knows the URL it should visit afterwards. The header can look like this:\n\n```text\nLink: <https://api.github.com/repositories/18193978/commits?page=2>; rel=\"next\", <https://api.github.com/repositories/18193978/commits?page=44>; rel=\"last\"\n```\n\nBy default, Got looks only at the `next` relation. To use [other relations](https://datatracker.ietf.org/doc/html/rfc5988#section-6.2.2), you need to customize the `paginate` function below.\n\n### `got.paginate(url, options?)`\n### `got.paginate.each(url, options?)`\n\nReturns an [async iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of).\n\nThis is memory efficient, as the logic is executed immediately when new data comes in.\n\n```js\nimport got from 'got';\n\nconst countLimit = 10;\n\nconst pagination = got.paginate(\n\t'https://api.github.com/repos/sindresorhus/got/commits',\n\t{\n\t\tpagination: {countLimit}\n\t}\n);\n\nconsole.log(`Printing latest ${countLimit} Got commits (newest to oldest):`);\n\nfor await (const commitData of pagination) {\n\tconsole.log(commitData.commit.message);\n}\n```\n\n### `got.paginate.all(url, options?)`\n\n**Note:**\n> - Querying a large dataset significantly increases memory usage.\n\nReturns a Promise for an array of all results.\n\n```js\nimport got from 'got';\n\nconst countLimit = 10;\n\nconst results = await got.paginate.all('https://api.github.com/repos/sindresorhus/got/commits', {\n\tpagination: {countLimit}\n});"
+  },
+  {
+    "repo": "got",
+    "note_id": "note::documentation/5-https.md",
+    "note_path": "documentation/5-https.md",
+    "note_title": "5-https.md",
+    "gold_files": [
+      "source/core/options.ts",
+      "documentation/examples/uppercase-headers.js",
+      "test/https.ts",
+      "source/index.ts"
+    ],
+    "excerpt": "[> Back to homepage](../readme.md#documentation)\n\n## Advanced HTTPS API\n\n### `https`\n\n**Type: `object`**\n\nThis option represents the options used to make HTTPS requests.\n\n#### `alpnProtocols`\n\n**Type: `string[]`**\\\n**Default: `['http/1.1']`**\n\nAcceptable [ALPN](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation) protocols.\n\nIf the `http2` option is `true`, this defaults to `['h2', 'http/1.1']`.\n\n#### `rejectUnauthorized`\n\n**Type: `boolean`**\\\n**Default: `true`**\n\nIf `true`, it will throw on invalid certificates, such as expired or self-signed ones.\n\n#### `checkServerIdentity`\n\n**Type: `(hostname: string, certificate: DetailedPeerCertificate) => Error | undefined`**\\\n**Default: `tls.checkServerIdentity`**\n\nCustom check of the certificate. Useful for pinning certificates.\n\nThe function must return `undefined` if the check succeeded.\\\nIf it failed, an `Error` should be returned.\n\n**Note:**\n> - In order to have the function called, the certificate must not be expired, self-signed nor with an untrusted-root.\n\nCheck [Node.js docs](https://nodejs.org/api/https.html#https_https_request_url_options_callback) for an example.\n\n#### `serverName`\n\n**Type: `string`**\\\n**Default: `undefined`**\n\nServer name for the [Server Name Indication (SNI)](https://en.wikipedia.org/wiki/Server_Name_Indication) TLS extension.\n\nThis is useful when requesting to servers that don't have a proper domain name but use a certificate with a known CN/SAN.\n\n```js\nimport got from 'got';\n\n// Request to IP address with specific servername for TLS\nawait got('https://192.168.1.100', {\n\thttps: {\n\t\tserverName: 'example.com'\n\t}\n});\n```"
+  },
+  {
+    "repo": "got",
+    "note_id": "note::documentation/6-timeout.md",
+    "note_path": "documentation/6-timeout.md",
+    "note_title": "6-timeout.md",
+    "gold_files": [
+      "source/core/options.ts",
+      "test/arguments.ts",
+      "test/promise.ts",
+      "source/core/index.ts"
+    ],
+    "excerpt": "[> Back to homepage](../readme.md#documentation)\n\n## Timeout options\n\nSource code: [`source/core/timed-out.ts`](../source/core/timed-out.ts)\n\nIt is a good practice to set a timeout to prevent hanging requests.\\\nBy default, there is no timeout set.\n\nNote: The [`retry` configuration](7-retry.md) also applies to timeouts.\n\n**All numbers refer to milliseconds.**\n\n```js\nimport got from 'got';\n\nconst {timings} = await got('https://example.com', {\n\ttimeout: {\n\t\tlookup: 100,\n\t\tconnect: 50,\n\t\tsecureConnect: 50,\n\t\tsocket: 1000,\n\t\tsend: 10000,\n\t\tresponse: 1000\n\t}\n});\n\n// Alternatively:\nconst {timings} = await got('https://example.com', {\n\ttimeout: {\n\t\trequest: 10000\n\t}\n});\n\nconsole.log(timings);\n// {\n// \tstart: 1625474926602,\n// \tsocket: 1625474926605,\n// \tlookup: 1625474926610,\n// \tconnect: 1625474926617,\n// \tsecureConnect: 1625474926631,\n// \tupload: 1625474926631,\n// \tresponse: 1625474926638,\n// \tend: 1625474926642,\n// \terror: undefined,\n// \tabort: undefined,\n// \tphases: {\n// \t\twait: 3,\n// \t\tdns: 5,\n// \t\ttcp: 7,\n// \t\ttls: 14,\n// \t\trequest: 0,\n// \t\tfirstByte: 7,\n// \t\tdownload: 4,\n// \t\ttotal: 40\n// \t}\n// }\n```\n\n### `timeout`"
+  },
+  {
+    "repo": "got",
+    "note_id": "note::documentation/7-retry.md",
+    "note_path": "documentation/7-retry.md",
+    "note_title": "7-retry.md",
+    "gold_files": [
+      "source/core/options.ts",
+      "test/retry.ts",
+      "source/core/errors.ts",
+      "test/timeout.ts"
+    ],
+    "excerpt": "[> Back to homepage](../readme.md#documentation)\n\n## Retry API\n\n**Note:**\n> If you're looking for retry implementation using streams, check out the [Retry Stream API](3-streams.md#retry).\n\n**Tip:**\n> You can trigger a retry by throwing the [`RetryError`](8-errors.md#retryerror) in any hook.\n\n**Tip:**\n> The `afterResponse` hook exposes a dedicated function to retry with merged options. [Read more](9-hooks.md#afterresponse).\n\n### `retry`\n\n**Type: `object`**\\\n**Default:**\n\n```js\n{\n\tlimit: 2,\n\tmethods: [\n\t\t'GET',\n\t\t'PUT',\n\t\t'HEAD',\n\t\t'DELETE',\n\t\t'OPTIONS',\n\t\t'TRACE',\n\t\t'QUERY'\n\t],\n\tstatusCodes: [\n\t\t408,\n\t\t413,\n\t\t429,\n\t\t500,\n\t\t502,\n\t\t503,\n\t\t504,\n\t\t521,\n\t\t522,\n\t\t524\n\t],\n\terrorCodes: [\n\t\t'ETIMEDOUT',\n\t\t'ECONNRESET',\n\t\t'EADDRINUSE',\n\t\t'ECONNREFUSED',\n\t\t'EPIPE',\n\t\t'ENOTFOUND',\n\t\t'ENETUNREACH',\n\t\t'EAI_AGAIN'\n\t],\n\tmaxRetryAfter: undefined,\n\tcalculateDelay: ({computedValue}) => computedValue,\n\tbackoffLimit: Number.POSITIVE_INFINITY,\n\tnoise: 100\n}\n```\n\nThis option represents the `retry` object."
+  }
+]

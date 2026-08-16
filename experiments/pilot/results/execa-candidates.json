@@ -1,0 +1,106 @@
+[
+  {
+    "repo": "execa",
+    "note_id": "note::docs/bash.md",
+    "note_path": "docs/bash.md",
+    "note_title": "🔍 Differences with Bash and zx",
+    "gold_files": [
+      "test/fixtures/nested-pipe-script.js",
+      "test/fixtures/verbose-script.js",
+      "test/fixtures/nested-pipe-file.js",
+      "lib/arguments/command-file.js"
+    ],
+    "excerpt": "<picture>\n\t<source media=\"(prefers-color-scheme: dark)\" srcset=\"../media/logo_dark.svg\">\n\t<img alt=\"execa logo\" src=\"../media/logo.svg\" width=\"400\">\n</picture>\n<br>\n\n# 🔍 Differences with Bash and zx\n\nThis page describes the differences between [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)), Execa, and [zx](https://github.com/google/zx). Execa intends to be more:\n- [Simple](#simplicity): minimalistic API, no [globals](#global-variables), no [binary](#main-binary), no builtin CLI utilities.\n- [Cross-platform](#shell): [no shell](shell.md) is used, only JavaScript.\n- [Secure](#escaping): no shell injection.\n- [Featureful](#simplicity): all Execa features are available ([text lines iteration](#iterate-over-output-lines), [advanced piping](#piping-stdout-to-another-command), [simple IPC](#ipc), [passing any input type](#pass-any-input-type), [returning any output type](#return-any-output-type), [transforms](#transforms), [web streams](#web-streams), [convert to Duplex stream](#convert-to-duplex-stream), [cleanup on exit](termination.md#current-process-exit), [graceful termination](#graceful-termination), [forceful termination](termination.md#forceful-termination), and [more](../readme.md#documentation)).\n- [Easy to debug](#debugging): [verbose mode](#verbose-mode-single-command), [detailed errors](#detailed-errors), [messages and stack traces](#cancelation), stateless API.\n- [Performant](#performance)\n\n## Flexibility\n\nUnlike shell languages like Bash, libraries like Execa and zx enable you to write scripts with a more featureful programming language (JavaScript). This allows complex logic (such as [parallel execution](#parallel-commands)) to be expressed easily. This also lets you use any Node.js package.\n\n## Shell\n\nThe main difference between Execa and zx is that Execa does not require any shell. Shell-specific keywords and features are [written in JavaScript](#variable-substitution) instead.\n\nThis is more cross-platform. For example, your code works the same on Windows machines without Bash installed.\n\nAlso, there is no shell syntax to remember: everything is just plain JavaScript.\n\nIf you really need a shell though, the [`shell`](shell.md) option can be used.\n\n## Simplicity\n\nExeca's scripting API mostly consists of only two methods: [`` $`command` ``](shell.md) and [`$(options)`](execution.md#globalshared-options).\n\n[No special binary](#main-binary) "
+  },
+  {
+    "repo": "execa",
+    "note_id": "note::docs/binary.md",
+    "note_path": "docs/binary.md",
+    "note_title": "🤖 Binary data",
+    "gold_files": [
+      "lib/return/early-error.js",
+      "test/fixtures/ipc-iterate-break.js",
+      "test/fixtures/ipc-iterate-print.js",
+      "test/fixtures/nested-multiple-stdin.js"
+    ],
+    "excerpt": "<picture>\n\t<source media=\"(prefers-color-scheme: dark)\" srcset=\"../media/logo_dark.svg\">\n\t<img alt=\"execa logo\" src=\"../media/logo.svg\" width=\"400\">\n</picture>\n<br>\n\n# 🤖 Binary data\n\n## Binary input\n\nThere are multiple ways to pass binary input using the [`stdin`](api.md#optionsstdin), [`input`](api.md#optionsinput) or [`inputFile`](api.md#optionsinputfile) options: `Uint8Array`s, [files](input.md#file-input), [streams](streams.md) or [other subprocesses](pipe.md).\n\nThis is required if the subprocess input includes [null bytes](https://en.wikipedia.org/wiki/Null_character).\n\n```js\nimport {execa} from 'execa';\n\nconst binaryData = new Uint8Array([/* ... */]);\nawait execa({stdin: binaryData})`hexdump`;\n```\n\n## Binary output\n\nBy default, the subprocess [output](api.md#resultstdout) is a [UTF8](https://en.wikipedia.org/wiki/UTF-8) string. If it is binary, the [`encoding`](api.md#optionsencoding) option should be set to `'buffer'` instead. The output will be an [`Uint8Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array).\n\n```js\nconst {stdout} = await execa({encoding: 'buffer'})`zip -r - input.txt`;\nconsole.log(stdout.byteLength);\n```\n\n## Encoding\n\nWhen the output is binary, the [`encoding`](api.md#optionsencoding) option can also be set to [`'hex'`](https://en.wikipedia.org/wiki/Hexadecimal), [`'base64'`](https://en.wikipedia.org/wiki/Base64) or [`'base64url'`](https://en.wikipedia.org/wiki/Base64#RFC_4648). The output will be a string then.\n\n```js\nconst {stdout} = await execa({encoding: 'hex'})`zip -r - input.txt`;\nconsole.log(stdout); // Hexadecimal string\n```\n\n## Iterable\n\nBy default, the subprocess [iterates](lines.md#progressive-splitting) over line strings. However, if the [`encoding`](api.md#optionsencoding) subprocess option is binary, or if the [`binary`](api.md#readableoptionsbinary) iterable option is `true`, it iterates over arbitrary chunks of [`Uint8Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array) data instead.\n\n```js\nfor await (const data of execa({encoding: 'buffer'})`zip -r - input.txt`) {\n\t/* ... */\n}\n```\n\n## Transforms\n\nThe same applies to transforms. When the [`encoding`](api.md#optionsencoding) subprocess option is binary, or when the [`binary`](api.md#transformoptionsbinary) transform option is `true`, it iterates over arbitrary chunks of [`Ui"
+  },
+  {
+    "repo": "execa",
+    "note_id": "note::docs/debugging.md",
+    "note_path": "docs/debugging.md",
+    "note_title": "🐛 Debugging",
+    "gold_files": [
+      "lib/methods/command.js",
+      "lib/utils/standard-stream.js",
+      "test/helpers/stdio.js",
+      "test-d/verbose.test-d.ts"
+    ],
+    "excerpt": "<picture>\n\t<source media=\"(prefers-color-scheme: dark)\" srcset=\"../media/logo_dark.svg\">\n\t<img alt=\"execa logo\" src=\"../media/logo.svg\" width=\"400\">\n</picture>\n<br>\n\n# 🐛 Debugging\n\n## Command\n\n[`error.command`](api.md#resultcommand) contains the file and [arguments](input.md#command-arguments) that were run. It is intended for logging or debugging.\n\n[`error.escapedCommand`](api.md#resultescapedcommand) is the same, except control characters are escaped. This makes it safe to either print or copy and paste in a terminal, for debugging purposes.\n\nSince the escaping is fairly basic, neither `error.command` nor `error.escapedCommand` should be executed directly, including using [`execa()`](api.md#execafile-arguments-options) or [`parseCommandString()`](api.md#parsecommandstringcommand).\n\n```js\nimport {execa} from 'execa';\n\ntry {\n\tawait execa`npm run build\\ntask`;\n} catch (error) {\n\tconsole.error(error.command); // \"npm run build\\ntask\"\n\tconsole.error(error.escapedCommand); // \"npm run 'build\\\\ntask'\"\n\tthrow error;\n}\n```\n\n## Duration\n\n```js\ntry {\n\tconst result = await execa`npm run build`;\n\tconsole.log('Command duration:', result.durationMs); // 150\n} catch (error) {\n\tconsole.error('Command duration:', error.durationMs); // 150\n\tthrow error;\n}\n```\n\n## Verbose mode\n\n### Short mode\n\nWhen the [`verbose`](api.md#optionsverbose) option is `'short'`, the [command](#command), [duration](#duration) and [error messages](errors.md#error-message) are printed on [`stderr`](https://en.wikipedia.org/wiki/Standard_streams#Standard_error_(stderr)).\n\n```js\n// build.js\nawait execa({verbose: 'short'})`npm run build`;\n```\n\n```\n$ node build.js\n[20:36:11.043] [0] $ npm run build\n[20:36:11.885] [0] ✔ (done in 842ms)\n```\n\n### Full mode\n\nWhen the [`verbose`](api.md#optionsverbose) option is `'full'`, the subprocess' [`stdout`, `stderr`](output.md) and [IPC messages](ipc.md) are also logged. They are all printed on [`stderr`](https://en.wikipedia.org/wiki/Standard_streams#Standard_error_(stderr))."
+  },
+  {
+    "repo": "execa",
+    "note_id": "note::docs/errors.md",
+    "note_path": "docs/errors.md",
+    "note_title": "❌ Errors",
+    "gold_files": [
+      "test/fixtures/ipc-iterate-back-serial.js",
+      "lib/return/final-error.js",
+      "test/fixtures/ipc-iterate-back.js",
+      "test/fixtures/ipc-iterate-error.js"
+    ],
+    "excerpt": "<picture>\n\t<source media=\"(prefers-color-scheme: dark)\" srcset=\"../media/logo_dark.svg\">\n\t<img alt=\"execa logo\" src=\"../media/logo.svg\" width=\"400\">\n</picture>\n<br>\n\n# ❌ Errors\n\n## Subprocess failure\n\nWhen the subprocess fails, the promise returned by [`execa()`](api.md#execafile-arguments-options) is rejected with an [`ExecaError`](api.md#execaerror) instance. The `error` has the same shape as successful [results](api.md#result), with a few additional [error-specific fields](api.md#execaerror). [`error.failed`](api.md#resultfailed) is always `true`.\n\n```js\nimport {execa, ExecaError} from 'execa';\n\ntry {\n\tconst result = await execa`npm run build`;\n\tconsole.log(result.failed); // false\n} catch (error) {\n\tif (error instanceof ExecaError) {\n\t\tconsole.error(error.failed); // true\n\t}\n}\n```\n\n## Preventing exceptions\n\nWhen the [`reject`](api.md#optionsreject) option is `false`, the `error` is returned instead.\n\n```js\nconst resultOrError = await execa({reject: false})`npm run build`;\nif (resultOrError.failed) {\n\tconsole.error(resultOrError);\n}\n```\n\n## Exit code\n\nThe subprocess fails when its [exit code](https://en.wikipedia.org/wiki/Exit_status) is not `0`. The exit code is available as [`error.exitCode`](api.md#errorexitcode). It is `undefined` when the subprocess fails to spawn or when it was [terminated by a signal](termination.md#signal-termination).\n\n```js\ntry {\n\tawait execa`npm run build`;\n} catch (error) {\n\t// Either non-0 integer or undefined\n\tconsole.error(error.exitCode);\n}\n```\n\n## Failure reason\n\nThe subprocess can fail for other reasons. Some of them can be detected using a specific boolean property:\n- [`error.timedOut`](api.md#errortimedout): [`timeout`](termination.md#timeout) option.\n- [`error.isCanceled`](api.md#erroriscanceled): [`cancelSignal`](termination.md#canceling) option.\n- [`error.isGracefullyCanceled`](api.md#errorisgracefullycanceled): `cancelSignal` option, if the [`gracefulCancel`](termination.md#graceful-termination) option is `true`.\n- [`error.isMaxBuffer`](api.md#errorismaxbuffer): [`maxBuffer`](output.md#big-output) option.\n- [`error.isTerminated`](api.md#erroristerminated): [signal termination](termination.md#signal-termination). This includes the [`timeout`](termination.md#timeout) and [`forceKillAfterDelay`](termination.md#forceful-termination) options since those terminate the subprocess with a [signal](termination.md#default-sig"
+  },
+  {
+    "repo": "execa",
+    "note_id": "note::docs/execution.md",
+    "note_path": "docs/execution.md",
+    "note_title": "▶️ Basic execution",
+    "gold_files": [
+      "lib/return/early-error.js",
+      "lib/terminate/kill.js",
+      "test-d/stdio/option/duplex-transform.test-d.ts",
+      "test-d/stdio/option/duplex.test-d.ts"
+    ],
+    "excerpt": "<picture>\n\t<source media=\"(prefers-color-scheme: dark)\" srcset=\"../media/logo_dark.svg\">\n\t<img alt=\"execa logo\" src=\"../media/logo.svg\" width=\"400\">\n</picture>\n<br>\n\n# ▶️ Basic execution\n\n## Array syntax\n\n```js\nimport {execa} from 'execa';\n\nawait execa('npm', ['run', 'build']);\n```\n\n## Template string syntax\n\nAll [available methods](api.md#methods) can use either the [array syntax](#array-syntax) or the template string syntax, which are equivalent.\n\n```js\nawait execa`npm run build`;\n```\n\n### String argument\n\n```js\nawait execa`npm run ${'task with space'}`;\n```\n\n### Number argument\n\n```js\nawait execa`npm run build --concurrency ${2}`;\n```\n\n### Subcommands\n\n```js\nconst result = await execa`get-concurrency`;\n\n// Uses `result.stdout`\nawait execa`npm run build --concurrency ${result}`;\n```\n\n### Concatenation\n\n```js\nconst tmpDirectory = '/tmp';\nawait execa`mkdir ${tmpDirectory}/filename`;\n```\n\n### Multiple arguments\n\n```js\nconst result = await execa`get-concurrency`;\n\nawait execa`npm ${['run', 'build', '--concurrency', result]}`;\n```\n"
+  },
+  {
+    "repo": "execa",
+    "note_id": "note::docs/input.md",
+    "note_path": "docs/input.md",
+    "note_title": "🎹 Input",
+    "gold_files": [
+      "test-d/arguments/env.test-d.ts",
+      "index.js",
+      "test-d/stdio/option/pipe-wide.test-d.ts",
+      "lib/utils/standard-stream.js"
+    ],
+    "excerpt": "<picture>\n\t<source media=\"(prefers-color-scheme: dark)\" srcset=\"../media/logo_dark.svg\">\n\t<img alt=\"execa logo\" src=\"../media/logo.svg\" width=\"400\">\n</picture>\n<br>\n\n# 🎹 Input\n\n## Command arguments\n\nThe simplest way to pass input to a subprocess is to use command arguments.\n\n```js\nimport {execa} from 'execa';\n\nconst commandArgument = 'build';\nawait execa`node child.js ${commandArgument}`;\n```\n\nIf the subprocess is a Node.js file, those are available using [`process.argv`](https://nodejs.org/api/process.html#processargv).\n\n```js\n// child.js\nimport process from 'node:process';\n\nconst commandArgument = process.argv[2];\n```\n\n## Environment variables\n\nUnlike [command arguments](#command-arguments), [environment variables](https://en.wikipedia.org/wiki/Environment_variable) have names. They are commonly used to configure applications.\n\nIf the subprocess spawns its own subprocesses, they inherit environment variables. To isolate subprocesses from each other, either command arguments or [`stdin`](#string-input) should be preferred instead.\n\n```js\n// Keep the current process' environment variables, and set `NO_COLOR`\nawait execa({env: {NO_COLOR: 'true'}})`node child.js`;\n// Discard the current process' environment variables, only pass `NO_COLOR`\nawait execa({env: {NO_COLOR: 'true'}, extendEnv: false})`node child.js`;\n```\n\nIf the subprocess is a Node.js file, environment variables are available using [`process.env`](https://nodejs.org/api/process.html#processenv).\n\n```js\n// child.js\nimport process from 'node:process';\n\nconsole.log(process.env.NO_COLOR);\n```\n\n## String input\n\nAlternatively, input can be provided to [`stdin`](https://en.wikipedia.org/wiki/Standard_streams#Standard_input_(stdin)). Unlike [command arguments](#command-arguments) and [environment variables](#environment-variables) which have [size](https://unix.stackexchange.com/questions/120642/what-defines-the-maximum-size-for-a-command-single-argument) [limits](https://stackoverflow.com/questions/1078031/what-is-the-maximum-size-of-a-linux-environment-variable-value), `stdin` works when the input is big. Also, the input can be redirected from the [terminal](#terminal-input), a [file](#file-input), another [subprocess](pipe.md) or a [stream](streams.md#manual-streaming). Finally, this is required when the input might contain [null bytes](https://en.wikipedia.org/wiki/Null_character), for example when it "
+  },
+  {
+    "repo": "execa",
+    "note_id": "note::docs/ipc.md",
+    "note_path": "docs/ipc.md",
+    "note_title": "📞 Inter-process communication",
+    "gold_files": [
+      "index.js",
+      "test/fixtures/ipc-iterate-back-serial.js",
+      "lib/ipc/get-each.js",
+      "lib/ipc/get-one.js"
+    ],
+    "excerpt": "<picture>\n\t<source media=\"(prefers-color-scheme: dark)\" srcset=\"../media/logo_dark.svg\">\n\t<img alt=\"execa logo\" src=\"../media/logo.svg\" width=\"400\">\n</picture>\n<br>\n\n# 📞 Inter-process communication\n\n## Exchanging messages\n\nWhen the [`ipc`](api.md#optionsipc) option is `true`, the current process and subprocess can exchange messages. This only works if the subprocess is a [Node.js file](node.md).\n\nThe `ipc` option defaults to `true` when using [`execaNode()`](node.md#run-nodejs-files) or the [`node`](node.md#run-nodejs-files) option.\n\nPlease note that unlike `node:child_process` [`spawn()`](https://nodejs.org/api/child_process.html#optionsstdio), the [`stdio` option](api.md#optionsstdio) does not support the `'ipc'` value. Instead, the [`ipc`](api.md#optionsipc) option must be set to `true`.\n\nThe current process sends messages with [`subprocess.sendMessage(message)`](api.md#subprocesssendmessagemessage-sendmessageoptions) and receives them with [`subprocess.getOneMessage()`](api.md#subprocessgetonemessagegetonemessageoptions).\n\nThe subprocess uses [`sendMessage(message)`](api.md#sendmessagemessage-sendmessageoptions) and [`getOneMessage()`](api.md#getonemessagegetonemessageoptions). Those are the same methods, but imported directly from the `'execa'` module.\n\n```js\n// parent.js\nimport {execaNode} from 'execa';\n\nconst subprocess = execaNode`child.js`;\nawait subprocess.sendMessage('Hello from parent');\nconst message = await subprocess.getOneMessage();\nconsole.log(message); // 'Hello from child'\nawait subprocess;\n```\n\n```js\n// child.js\nimport {getOneMessage, sendMessage} from 'execa';\n\nconst message = await getOneMessage(); // 'Hello from parent'\nconst newMessage = message.replace('parent', 'child'); // 'Hello from child'\nawait sendMessage(newMessage);\n```\n\n## Listening to messages\n\nThe methods described above read a single message. On the other hand, [`subprocess.getEachMessage()`](api.md#subprocessgeteachmessagegeteachmessageoptions) and [`getEachMessage()`](api.md#geteachmessagegeteachmessageoptions) return an [async iterable](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_async_iterator_and_async_iterable_protocols). This should be preferred when listening to multiple messages.\n\n[`subprocess.getEachMessage()`](api.md#subprocessgeteachmessagegeteachmessageoptions) waits for the subprocess to end (even when using [`b"
+  },
+  {
+    "repo": "execa",
+    "note_id": "note::docs/lines.md",
+    "note_path": "docs/lines.md",
+    "note_title": "📃 Text lines",
+    "gold_files": [
+      "lib/return/early-error.js",
+      "lib/utils/standard-stream.js",
+      "test/helpers/stdio.js",
+      "test/fixtures/ipc-iterate-break.js"
+    ],
+    "excerpt": "<picture>\n\t<source media=\"(prefers-color-scheme: dark)\" srcset=\"../media/logo_dark.svg\">\n\t<img alt=\"execa logo\" src=\"../media/logo.svg\" width=\"400\">\n</picture>\n<br>\n\n# 📃 Text lines\n\n## Simple splitting\n\nIf the [`lines`](api.md#optionslines) option is `true`, the output is split into lines, as an array of strings.\n\n```js\nimport {execa} from 'execa';\n\nconst lines = await execa({lines: true})`npm run build`;\nconsole.log(lines.join('\\n'));\n```\n\n## Iteration\n\n### Progressive splitting\n\nThe subprocess' return value is an [async iterable](api.md#subprocesssymbolasynciterator). It iterates over the output's lines while the subprocess is still running.\n\n```js\nfor await (const line of execa`npm run build`) {\n\tif (line.includes('ERROR')) {\n\t\tconsole.log(line);\n\t}\n}\n```\n\nAlternatively, [`subprocess.iterable()`](api.md#subprocessiterablereadableoptions) can be called to pass [iterable options](api.md#readableoptions).\n\nThe iteration waits for the subprocess to end (even when using [`break`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/break) or [`return`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return)). It throws if the subprocess [fails](api.md#result). This means you do not need to `await` the subprocess' [promise](execution.md#result).\n\n```js\nfor await (const line of execa`npm run build`.iterable())) {\n\t/* ... */\n}\n```\n\n### Stdout/stderr\n\nBy default, the subprocess' [`stdout`](https://en.wikipedia.org/wiki/Standard_streams#Standard_output_(stdout)) is used. The [`from`](api.md#readableoptionsfrom) iterable option can select a different file descriptor, such as [`'stderr'`](https://en.wikipedia.org/wiki/Standard_streams#Standard_error_(stderr)), [`'all'`](output.md#interleaved-output) or [`'fd3'`](output.md#additional-file-descriptors).\n\n```js\nfor await (const stderrLine of execa`npm run build`.iterable({from: 'stderr'})) {\n\t/* ... */\n}\n```\n\n## Newlines\n\n### Final newline\n\nThe final newline is stripped from the output's last line, unless the [`stripFinalNewline`](api.md#optionsstripfinalnewline) option is `false`.\n\n```js"
+  }
+]

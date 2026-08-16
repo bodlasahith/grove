@@ -108,6 +108,11 @@ reproducible regardless of the source repo's live tree. See
 node experiments/bench.mjs        # writes experiments/RESULTS.md
 ```
 
+**Generalization:** the same comparison scaled to **22 OSS repos across 4 languages**
+(JS/TS, Python, Go, Rust; 125 auto-generated questions) shows the recall edge holds —
+graph ≥ vector on **124/125** questions (overall recall 13%→17%). See
+[`experiments/pilot/PILOT.md`](experiments/pilot/PILOT.md).
+
 ## Status
 
 - **Phase 1** — deterministic note↔code linker + merge + queries. Complete, validated on waft.

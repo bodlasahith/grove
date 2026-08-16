@@ -1,0 +1,106 @@
+[
+  {
+    "repo": "fastify",
+    "note_id": "note::EXPENSE_POLICY.md",
+    "note_path": "EXPENSE_POLICY.md",
+    "note_title": "Expense Policy",
+    "gold_files": [
+      "test/internals/plugin.test.js",
+      "lib/plugin-override.js",
+      "fastify.js",
+      "lib/four-oh-four.js"
+    ],
+    "excerpt": "# Expense Policy\n\nFastify collaborators accept donations through the [Open Collective](https://opencollective.com/fastify)\nplatform and [GitHub Sponsors](https://github.com/sponsors/fastify)\nto enhance the project and support the community.\n\nThis Collective is run by and for the benefit of the independent contributors to\nthe Fastify open source software project.\nThis Collective is not endorsed or administered by OpenJS Foundation, Inc.\n(the “OpenJS Foundation”). The OpenJS Foundation does not receive or have\ncontrol over any funds contributed. The OpenJS Foundation does not direct or\notherwise supervise the actions of any contributor to the Fastify project,\nand all donations made will be expended for the private benefit of or otherwise\nto reimburse individuals that do not have an employer/employee, contractor, or\nother agency relationship with the OpenJS Foundation.\nThe Fastify marks used herein are used under license from the OpenJS Foundation\nfor the benefit of the open source software community.\n\nThe admins of the Fastify Collective are the [lead maintainers](./GOVERNANCE.md)\nof the project.\n\nThis document outlines the process for requesting reimbursement or an invoice\nfor expenses.\n\n## Reimbursement\n\nReimbursement is applicable for expenses already paid, such as:\n\n- Stickers\n- Gadgets\n- Hosting\n\n**Before making any purchases**, initiate a [new discussion](https://github.com/orgs/fastify/discussions)\nin the `fastify` organization with the following information:\n\n- What is needed\n- Why it is needed\n- Cost\n- Deadline\n\nOnce the discussion is approved by a lead maintainer and with no unresolved objections,\nthe purchase can proceed, and an expense can be submitted to the [Open Collective][submit].\nThis process takes a minimum of 3 business days from the request to allow time for\ndiscussion approval.\n\nThe discussion helps prevent misunderstandings and ensures the expense is not rejected.\nAs a project under the OpenJS Foundation, Fastify benefits from the Foundation's\nresources, including servers, domains, and [travel funds](https://github.com/openjs-foundation/community-fund/tree/main/programs/travel-fund).\n\nAlways seek approval first.\n\n## Invoice\n\nInvoices are for services provided to the Fastify project, such as PR reviews,\ndocumentation, etc.\nA VAT number is not required to submit an invoice.\nRefer to the [Open Collective documentation][openc_docs] for detai"
+  },
+  {
+    "repo": "fastify",
+    "note_id": "note::PROJECT_CHARTER.md",
+    "note_path": "PROJECT_CHARTER.md",
+    "note_title": "Fastify Charter",
+    "gold_files": [
+      "lib/logger-factory.js",
+      "lib/plugin-override.js",
+      "fastify.js",
+      "lib/four-oh-four.js"
+    ],
+    "excerpt": "# Fastify Charter\n\nThe Fastify project aims to build a fast and low-overhead web framework for\nNode.js.\n\n\n## Section 0: Guiding Principles\n\nThe Fastify project is part of the [OpenJS Foundation][openjs foundation]. It\noperates transparently, openly, collaboratively, and ethically. Project\nproposals, timelines, and status must not merely be open, but also easily\nvisible to outsiders.\n\n\n## Section 1: Scope\n\nFastify is a web framework highly focused on providing the best developer\nexperience with the least overhead and a plugin architecture.\n\n### 1.1: In-scope\n\n+ Develop a web framework for Node.js with a focus on developer experience,\n  performance, and extensibility.\n+ Plugin Architecture\n+ Support web protocols\n+ Official plugins for common user requirements\n+ Documentation:\n  + Project (policies, processes, and releases)\n  + Guides and Tutorials\n  + Framework API\n  + Website\n+ Write easier APIs for developers\n+ Tools:\n  + CI services\n  + Bots to improve overall efficiency\n  + Releases\n+ Support:\n  + Community\n  + Users's issues and questions\n+ Contributors's pull request review\n\n### 1.2: Out-of-Scope\n\n+ Support versions of Node.js at EOL (end of life) stage\n+ Support serverless architecture\n+ Contributions that violate the [Code of Conduct](CODE_OF_CONDUCT.md)\n\n\n## Section 2: Relationship with OpenJS Foundation CPC.\n\nTechnical leadership for the projects within the [OpenJS Foundation][openjs\nfoundation] is delegated to the projects through their project charters by the\n[OpenJS Foundation Cross-Project Council](https://openjsf.org/governance)\n(CPC). In the case of the Fastify project, it is delegated to the [Fastify\nCollaborators](README.md#team). The OpenJS Foundation's business leadership is\nthe Board of Directors (the \"Board\").\n\nThis Fastify Charter reflects a carefully constructed balanced role for the\nCollaborators and the CPC in the governance of the OpenJS Foundation. The\ncharter amendment process is for the Fastify Collaborators to propose change"
+  },
+  {
+    "repo": "fastify",
+    "note_id": "note::README.md",
+    "note_path": "README.md",
+    "note_title": "README.md",
+    "gold_files": [
+      "eslint.config.js",
+      "lib/reply.js",
+      "lib/plugin-override.js",
+      "fastify.js"
+    ],
+    "excerpt": "<div align=\"center\"> <a href=\"https://fastify.dev/\">\n    <img\n      src=\"https://raw.githubusercontent.com/fastify/graphics/HEAD/fastify-landscape-outlined.svg\"\n      width=\"650\"\n      height=\"auto\"\n    />\n  </a>\n</div>\n\n<div align=\"center\">\n\n[![CI](https://github.com/fastify/fastify/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fastify/fastify/actions/workflows/ci.yml)\n[![Package Manager\nCI](https://github.com/fastify/fastify/actions/workflows/package-manager-ci.yml/badge.svg?branch=main)](https://github.com/fastify/fastify/actions/workflows/package-manager-ci.yml)\n[![Web\nsite](https://github.com/fastify/fastify/actions/workflows/website.yml/badge.svg?branch=main)](https://github.com/fastify/fastify/actions/workflows/website.yml)\n[![neostandard javascript style](https://img.shields.io/badge/code_style-neostandard-brightgreen?style=flat)](https://github.com/neostandard/neostandard)\n[![CII Best Practices](https://www.bestpractices.dev/projects/7585/badge)](https://www.bestpractices.dev/en/projects/7585/passing)\n\n</div>\n\n<div align=\"center\">\n\n[![NPM\nversion](https://img.shields.io/npm/v/fastify.svg?style=flat)](https://www.npmjs.com/package/fastify)\n[![NPM\ndownloads](https://img.shields.io/npm/dm/fastify.svg?style=flat)](https://www.npmjs.com/package/fastify)\n[![Security Responsible\nDisclosure](https://img.shields.io/badge/Security-Responsible%20Disclosure-yellow.svg)](https://github.com/fastify/fastify/blob/main/SECURITY.md)\n[![Discord](https://img.shields.io/discord/725613461949906985)](https://discord.com/invite/fastify)\n[![Contribute with Gitpod](https://img.shields.io/badge/Contribute%20with-Gitpod-908a85?logo=gitpod&color=blue)](https://gitpod.io/#https://github.com/fastify/fastify)\n[![Open Collective backers and sponsors](https://img.shields.io/opencollective/all/fastify)](https://github.com/sponsors/fastify#sponsors)\n\n</div>\n\n<br />\n\nAn efficient server implies a lower cost of the infrastructure, better\nresponsiveness under load, and happy users. How can you efficiently handle the\nresources of your server, knowing that you are serving the highest number of\nrequests possible, without sacrificing security validations and handy\ndevelopment?\n\nEnter Fastify. Fastify is a web framework highly focused on providing the best\ndeveloper experience with the least overhead and a powerful plugin architecture.\nIt is inspired by Hapi and Express "
+  },
+  {
+    "repo": "fastify",
+    "note_id": "note::docs/Guides/Benchmarking.md",
+    "note_path": "docs/Guides/Benchmarking.md",
+    "note_title": "Benchmarking.md",
+    "gold_files": [
+      ".github/scripts/lint-ecosystem.js",
+      "examples/asyncawait.js",
+      "lib/logger-factory.js",
+      "examples/benchmark/hooks-benchmark-async-await.js"
+    ],
+    "excerpt": "<h1 align=\"center\">Fastify</h1>\n\n## Benchmarking\nBenchmarking is important if you want to measure how a change can affect your\napplication's performance. We provide a simple way to benchmark your\napplication from the point of view of a user and contributor. The setup allows\nyou to automate benchmarks in different branches and on different Node.js\nversions.\n\nThe modules we will use:\n- [Autocannon](https://github.com/mcollina/autocannon): An HTTP/1.1 benchmarking\n  tool written in node.\n- [Branch-comparer](https://github.com/StarpTech/branch-comparer): Checkout\n  multiple git branches, execute scripts, and log the results.\n- [Concurrently](https://github.com/open-cli-tools/concurrently): Run commands\n  concurrently.\n- [Npx](https://github.com/npm/npx): NPM package runner used to run scripts\n  against different Node.js Versions and execute local binaries. Shipped with\n  npm@5.2.0.\n\n## Simple\n\n### Run the test in the current branch\n```sh\nnpm run benchmark\n```\n\n### Run the test against different Node.js versions ✨\n```sh\nnpx -p node@10 -- npm run benchmark\n```\n\n## Advanced\n\n### Run the test in different branches\n```sh\nbranchcmp --rounds 2 --script \"npm run benchmark\"\n```\n\n### Run the test in different branches against different Node.js versions ✨\n```sh\nbranchcmp --rounds 2 --script \"npm run benchmark\"\n```\n\n### Compare current branch with main (Gitflow)\n```sh\nbranchcmp --rounds 2 --gitflow --script \"npm run benchmark\"\n```\nor\n```sh\nnpm run bench\n```\n\n### Run different examples\n\n<!-- markdownlint-disable -->\n```sh\nbranchcmp --rounds 2 -s \"node ./node_modules/concurrently -k -s first \\\"node ./examples/asyncawait.js\\\" \\\"node ./node_modules/autocannon -c 100 -d 5 -p 10 localhost:3000/\\\"\"\n```\n<!-- markdownlint-enable -->"
+  },
+  {
+    "repo": "fastify",
+    "note_id": "note::docs/Guides/Database.md",
+    "note_path": "docs/Guides/Database.md",
+    "note_title": "Database.md",
+    "gold_files": [
+      "test/async_hooks.test.js",
+      "test/internals/reply.test.js",
+      "test/request-error.test.js",
+      "test/server.test.js"
+    ],
+    "excerpt": "<h1 align=\"center\">Fastify</h1>\n\n## Database\n\nFastify's ecosystem provides a handful of\nplugins for connecting to various database engines.\nThis guide covers engines that have Fastify\nplugins maintained within the Fastify organization.\n\n> If a plugin for your database of choice does not exist\n> you can still use the database as Fastify is database agnostic.\n> By following the examples of the database plugins listed in this guide,\n> a plugin can be written for the missing database engine.\n\n> If you would like to write your own Fastify plugin\n> please take a look at the [plugins guide](./Plugins-Guide.md)\n\n### [MySQL](https://github.com/fastify/fastify-mysql)\n\nInstall the plugin by running `npm i @fastify/mysql`.\n\n*Usage:*\n\n```javascript\nconst fastify = require('fastify')()\n\nfastify.register(require('@fastify/mysql'), {\n  connectionString: 'mysql://root@localhost/mysql'\n})\n\nfastify.get('/user/:id', function(req, reply) {\n  fastify.mysql.query(\n    'SELECT id, username, hash, salt FROM users WHERE id=?', [req.params.id],\n    function onResult (err, result) {\n      reply.send(err || result)\n    }\n  )\n})\n\nfastify.listen({ port: 3000 }, err => {\n  if (err) throw err\n  console.log(`server listening on ${fastify.server.address().port}`)\n})\n```\n\n### [Postgres](https://github.com/fastify/fastify-postgres)\nInstall the plugin by running `npm i pg @fastify/postgres`.\n\n*Example*:\n\n```javascript\nconst fastify = require('fastify')()\n\nfastify.register(require('@fastify/postgres'), {\n  connectionString: 'postgres://postgres@localhost/postgres'\n})\n\nfastify.get('/user/:id', function (req, reply) {\n  fastify.pg.query(\n    'SELECT id, username, hash, salt FROM users WHERE id=$1', [req.params.id],"
+  },
+  {
+    "repo": "fastify",
+    "note_id": "note::docs/Guides/Delay-Accepting-Requests.md",
+    "note_path": "docs/Guides/Delay-Accepting-Requests.md",
+    "note_title": "Delay Accepting Requests",
+    "gold_files": [
+      "fastify.js",
+      "lib/reply.js",
+      "test/close.test.js",
+      "test/custom-http-server.test.js"
+    ],
+    "excerpt": "<h1 align=\"center\">Fastify</h1>\n\n# Delay Accepting Requests\n\n## Introduction\n\nFastify provides several [hooks](../Reference/Hooks.md) useful for a variety of\nsituations. One of them is the [`onReady`](../Reference/Hooks.md#onready) hook,\nwhich is useful for executing tasks *right before* the server starts accepting\nnew requests. There isn't, though, a direct mechanism to handle scenarios in\nwhich you'd like the server to start accepting **specific** requests and denying\nall others, at least up to some point.\n\nSay, for instance, your server needs to authenticate with an OAuth provider to\nstart serving requests. To do that it'd need to engage in the [OAuth\nAuthorization Code\nFlow](https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow),\nwhich would require it to listen to two requests from the authentication\nprovider:\n\n1. the Authorization Code webhook\n2. the tokens webhook\n\nUntil the authorization flow is done you wouldn't be able to serve customer\nrequests. What to do then?\n\nThere are several solutions for achieving that kind of behavior. Here we'll\nintroduce one of such techniques and, hopefully, you'll be able to get things\nrolling asap!\n\n## Solution\n\n### Overview\n\nThe proposed solution is one of many possible ways of dealing with this scenario\nand many similar to it. It relies solely on Fastify, so no fancy infrastructure\ntricks or third-party libraries will be necessary.\n\nTo simplify things we won't be dealing with a precise OAuth flow but, instead,\nsimulate a scenario in which some key is needed to serve a request and that key\ncan only be retrieved in runtime by authenticating with an external provider.\n\nThe main goal here is to deny requests that would otherwise fail **as early as\npossible** and with some **meaningful context**. That's both useful for the\nserver (fewer resources allocated to a bound-to-fail task) and for the client\n(they get some meaningful information and don't need to wait long for it).\n\nThat will be achieved by wrapping into a custom plugin two main features:\n\n1. the mechanism for authenticating with the provider\n[decorating](../Reference/Decorators.md) the `fastify` object with the\nauthentication key (`magicKey` from here onward)\n1. the mechanism for denying requests that would, otherwise, fail\n\n### Hands-on\n\nFor this sample solution we'll be using the following:\n\n- `node.js v16.14.2`\n- `np"
+  },
+  {
+    "repo": "fastify",
+    "note_id": "note::docs/Guides/Detecting-When-Clients-Abort.md",
+    "note_path": "docs/Guides/Detecting-When-Clients-Abort.md",
+    "note_title": "Detecting When Clients Abort",
+    "gold_files": [
+      "test/reply-error.test.js",
+      "test/issue-4959.test.js",
+      "test/internals/errors.test.js",
+      "test/serialize-response.test.js"
+    ],
+    "excerpt": "<h1 align=\"center\">Fastify</h1>\n\n# Detecting When Clients Abort\n\n## Introduction\n\nFastify provides request events to trigger at certain points in a request's\nlifecycle. However, there isn't a built-in mechanism to\ndetect unintentional client disconnection scenarios such as when the client's\ninternet connection is interrupted. This guide covers methods to detect if\nand when a client intentionally aborts a request.\n\nKeep in mind, Fastify's `clientErrorHandler` is not designed to detect when a\nclient aborts a request. This works in the same way as the standard Node HTTP\nmodule, which triggers the `clientError` event when there is a bad request or\nexceedingly large header data. When a client aborts a request, there is no\nerror on the socket and the `clientErrorHandler` will not be triggered.\n\n## Solution\n\n### Overview\n\nThe proposed solution is a possible way of detecting when a client\nintentionally aborts a request, such as when a browser is closed or the HTTP\nrequest is aborted from your client application. If there is an error in your\napplication code that results in the server crashing, you may require\nadditional logic to avoid a false abort detection.\n\nThe goal here is to detect when a client intentionally aborts a connection\nso your application logic can proceed accordingly. This can be useful for\nlogging purposes or halting business logic.\n\n### Hands-on\n\nSay we have the following base server set up:\n\n```js\nimport Fastify from 'fastify';\n\nconst sleep = async (time) => {\n  return await new Promise(resolve => setTimeout(resolve, time || 1000));\n}\n\nconst app = Fastify({\n  logger: {\n    transport: {\n      target: 'pino-pretty',\n      options: {\n        translateTime: 'HH:MM:ss Z',\n        ignore: 'pid,hostname',\n      },\n    },\n  },\n})\n\napp.addHook('onRequest', async (request, reply) => {\n  request.raw.on('close', () => {\n    if (request.raw.aborted) {\n      app.log.info('request closed')\n    }"
+  },
+  {
+    "repo": "fastify",
+    "note_id": "note::docs/Guides/Ecosystem.md",
+    "note_path": "docs/Guides/Ecosystem.md",
+    "note_title": "Ecosystem.md",
+    "gold_files": [
+      "lib/reply.js",
+      "test/als.test.js",
+      "fastify.js",
+      "lib/handle-request.js"
+    ],
+    "excerpt": "<h1 align=\"center\">Fastify</h1>\n\n## Ecosystem\n\nPlugins maintained by the Fastify team are listed under [Core](#core) while\nplugins maintained by the community are listed in the [Community](#community)\nsection.\n\n#### [Core](#core)\n\n- [`@fastify/accepts`](https://github.com/fastify/fastify-accepts) to have\n  [accepts](https://www.npmjs.com/package/accepts) in your request object.\n- [`@fastify/accepts-serializer`](https://github.com/fastify/fastify-accepts-serializer)\n  to serialize to output according to the `Accept` header.\n- [`@fastify/auth`](https://github.com/fastify/fastify-auth) Run multiple auth\n  functions in Fastify.\n- [`@fastify/autoload`](https://github.com/fastify/fastify-autoload) Require all\n  plugins in a directory.\n- [`@fastify/awilix`](https://github.com/fastify/fastify-awilix) Dependency\n  injection support for Fastify, based on\n  [awilix](https://github.com/jeffijoe/awilix).\n- [`@fastify/aws-lambda`](https://github.com/fastify/aws-lambda-fastify) allows\n  you to easily build serverless web applications/services and RESTful APIs\n  using Fastify on top of AWS Lambda and Amazon API Gateway.\n- [`@fastify/basic-auth`](https://github.com/fastify/fastify-basic-auth) Basic\n  auth plugin for Fastify.\n- [`@fastify/bearer-auth`](https://github.com/fastify/fastify-bearer-auth)\n  Bearer auth plugin for Fastify.\n- [`@fastify/caching`](https://github.com/fastify/fastify-caching) General\n  server-side cache and ETag support.\n- [`@fastify/circuit-breaker`](https://github.com/fastify/fastify-circuit-breaker)\n  A low overhead circuit breaker for your routes.\n- [`@fastify/compress`](https://github.com/fastify/fastify-compress) Fastify\n  compression utils.\n- [`@fastify/cookie`](https://github.com/fastify/fastify-cookie) Parse and set\n  cookie headers.\n- [`@fastify/cors`](https://github.com/fastify/fastify-cors) Enables the use of\n  CORS in a Fastify application.\n- [`@fastify/csrf-protection`](https://github.com/fastify/csrf-protection) A\n  plugin for adding\n  [CSRF](https://en.wikipedia.org/wiki/Cross-site_request_forgery) protection to\n  Fastify.\n- [`@fastify/elasticsearch`](https://github.com/fastify/fastify-elasticsearch)\n  Plugin to share the same ES client.\n- [`@fastify/env`](https://github.com/fastify/fastify-env) Load and check\n  configuration.\n- [`@fastify/etag`](https://github.com/fastify/fastify-etag) Automatically\n  generate ETags for HTTP responses.\n"
+  }
+]

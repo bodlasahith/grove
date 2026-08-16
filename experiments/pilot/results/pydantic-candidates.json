@@ -1,0 +1,106 @@
+[
+  {
+    "repo": "pydantic",
+    "note_id": "note::.agents/skills/pydantic/SKILL.md",
+    "note_path": ".agents/skills/pydantic/SKILL.md",
+    "note_title": "Pydantic Validation",
+    "gold_files": [
+      "pydantic-core/src/errors/location.rs",
+      "pydantic/functional_validators.py",
+      "pydantic-core/src/errors/validation_exception.rs",
+      "pydantic-core/src/common/union.rs"
+    ],
+    "excerpt": "---\nname: pydantic\ndescription: Pydantic is a Python data validation and serialization library, based on type hints. Use this skill whenever you need to do relatively complex data modeling using Pydantic, e.g. when adding constraints, defining a model hierarchy with subclasses, etc.\n---\n\n# Pydantic Validation\n\nIn a nutshell, Pydantic is dataclasses with runtime validation. It leverages type hints\nto understand how validation (and serialization) should be performed. It is mostly useful\nwhen dealing with external untrusted data, for example when defining an HTTP API.\n\nIt is generally *not* recommended to use Pydantic to define classes that are instantiated within the user code.\nBy doing so, you will lose flexibility (e.g. can't use types not supported by Pydantic, harder to perform\npost init changes). It is usually better to use vanilla classes (or standard library dataclasses) in this case,\nas a static type checker will already catch type mismatches.\n\n## Basic usage\n\nHere is a simple example of using a Pydantic model:\n\n```python\nfrom datetime import date\n\nfrom pydantic import BaseModel, Field\n\n\nclass Person(BaseModel):\n    name: str\n    age: int = Field(description='The age of the person')\n    birthdate: date | None = None\n\n\np = Person(name='John', age=20, birthdate='1970-01-01')\n```\n\n## Constraints and field metadata\n\nThe `Field()` function is used to provide metadata and constraints.\nYou need to distinguish two types of of metadata:\n\n* *field specific* metadata: metadata such as `deprecated`, `alias`, that only\n  has a meaning when attached to a field.\n* *type specific* metadata: this includes constraints such as `gt`, `max_length`,\n  and also metadata that affects the JSON Schema (e.g. `description`, `title`).\n\nThe `Field()` function can be attached to model fields using the assignment form:\n\n```python\nclass User(BaseModel):\n    first_name: str = Field(alias='name')\n```\n\nor using the annotated pattern:\n\n```python\nclass Model(BaseModel):\n    value: Annotated[int, Field(deprecated=True)] = 1\n```\n\nThe annotated pattern has some advantages:"
+  },
+  {
+    "repo": "pydantic",
+    "note_id": "note::README.md",
+    "note_path": "README.md",
+    "note_title": "Pydantic Validation",
+    "gold_files": [
+      "pydantic-core/src/validators/any.rs",
+      "pydantic-core/src/validators/uuid.rs",
+      "pydantic-core/src/validators/arguments.rs",
+      "pydantic-core/src/validators/arguments_v3.rs"
+    ],
+    "excerpt": "# Pydantic Validation\n\n[![CI](https://img.shields.io/github/actions/workflow/status/pydantic/pydantic/ci.yml?branch=main&logo=github&label=CI)](https://github.com/pydantic/pydantic/actions?query=event%3Apush+branch%3Amain+workflow%3ACI)\n[![Coverage](https://coverage-badge.samuelcolvin.workers.dev/pydantic/pydantic.svg)](https://coverage-badge.samuelcolvin.workers.dev/redirect/pydantic/pydantic)\n[![pypi](https://img.shields.io/pypi/v/pydantic.svg)](https://pypi.python.org/pypi/pydantic)\n[![CondaForge](https://img.shields.io/conda/v/conda-forge/pydantic.svg)](https://anaconda.org/conda-forge/pydantic)\n[![downloads](https://static.pepy.tech/badge/pydantic/month)](https://pepy.tech/project/pydantic)\n[![versions](https://img.shields.io/pypi/pyversions/pydantic.svg)](https://github.com/pydantic/pydantic)\n[![license](https://img.shields.io/github/license/pydantic/pydantic.svg)](https://github.com/pydantic/pydantic/blob/main/LICENSE)\n[![Pydantic v2](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/pydantic/pydantic/main/docs/badge/v2.json)](https://pydantic.dev/docs/validation/latest/get-started/contributing/#badges)\n[![llms.txt](https://img.shields.io/badge/llms.txt-green)](https://pydantic.dev/docs/validation/latest/llms.txt)\n\nData validation using Python type hints.\n\nFast and extensible, Pydantic plays nicely with your linters/IDE/brain.\nDefine how data should be in pure, canonical Python 3.10+; validate it with Pydantic.\n\n## Pydantic Logfire :fire:\n\nWe've launched Pydantic Logfire to help you monitor your applications.\n[Learn more](https://pydantic.dev/logfire/?utm_source=pydantic_validation)\n\n## Pydantic V1.10 vs. V2\n\nPydantic V2 is a ground-up rewrite that offers many new features, performance improvements, and some breaking changes compared to Pydantic V1.\n\nIf you're using Pydantic V1 you may want to look at the\n[pydantic V1.10 Documentation](https://pydantic.dev/docs/validation/latest/get-started/) or,\n[`1.10.X-fixes` git branch](https://github.com/pydantic/pydantic/tree/1.10.X-fixes). Pydantic V2 also ships with the latest version of Pydantic V1 built in so that you can incrementally upgrade your code base and projects: `from pydantic import v1 as pydantic_v1`.\n\n## Help\n\nSee [documentation](https://pydantic.dev/docs/validation/latest/get-started/) for more details.\n\n## Installation\n\nInstall using `pip install -U pydantic` or `conda inst"
+  },
+  {
+    "repo": "pydantic",
+    "note_id": "note::docs/api/base_model.md",
+    "note_path": "docs/api/base_model.md",
+    "note_title": "base_model.md",
+    "gold_files": [
+      "pydantic/main.py",
+      "pydantic/root_model.py",
+      "pydantic-core/tests/benchmarks/test_serialization_micro.py",
+      "pydantic/deprecated/decorator.py"
+    ],
+    "excerpt": "Pydantic models are simply classes which inherit from `BaseModel` and define fields as annotated attributes.\n\n::: pydantic.BaseModel\n    options:\n        show_root_heading: true\n        merge_init_into_class: false\n        group_by_category: false\n        # explicit members list so we can set order and include `__init__` easily\n        members:\n          - __init__\n          - model_config\n          - model_fields\n          - model_computed_fields\n          - __pydantic_core_schema__\n          - model_extra\n          - model_fields_set\n          - model_construct\n          - model_copy\n          - model_dump\n          - model_dump_json\n          - model_json_schema\n          - model_parametrized_name\n          - model_post_init\n          - model_rebuild\n          - model_validate\n          - model_validate_json\n          - model_validate_strings\n\n::: pydantic.create_model\n    options:\n        show_root_heading: true\n"
+  },
+  {
+    "repo": "pydantic",
+    "note_id": "note::docs/api/config.md",
+    "note_path": "docs/api/config.md",
+    "note_title": "config.md",
+    "gold_files": [
+      "pydantic/deprecated/config.py",
+      "pydantic/config.py",
+      "pydantic/v1/config.py",
+      "pyproject.toml"
+    ],
+    "excerpt": "::: pydantic.config\n    options:\n      group_by_category: false\n      members:\n        - ConfigDict\n        - with_config\n        - ExtraValues\n        - BaseConfig\n\n::: pydantic.alias_generators\n    options:\n      show_root_heading: true\n"
+  },
+  {
+    "repo": "pydantic",
+    "note_id": "note::docs/api/experimental.md",
+    "note_path": "docs/api/experimental.md",
+    "note_title": "Experimental API",
+    "gold_files": [
+      "pydantic/experimental/arguments_schema.py",
+      "pydantic/experimental/pipeline.py",
+      "pydantic-core/src/input/input_abstract.rs",
+      "pydantic/json_schema.py"
+    ],
+    "excerpt": "# Experimental API\n\n## Pipeline API\n\n::: pydantic.experimental.pipeline\n    options:\n        members:\n            - _Pipeline\n\n## Arguments schema API\n\n::: pydantic.experimental.arguments_schema\n    options:\n        members:\n            - generate_arguments_schema\n"
+  },
+  {
+    "repo": "pydantic",
+    "note_id": "note::docs/api/fields.md",
+    "note_path": "docs/api/fields.md",
+    "note_title": "fields.md",
+    "gold_files": [
+      "pydantic/fields.py",
+      "pydantic/v1/fields.py",
+      "pydantic-core/python/pydantic_core/core_schema.py",
+      "pyproject.toml"
+    ],
+    "excerpt": "::: pydantic.fields\n    options:\n      group_by_category: false\n      members:\n        - Field\n        - FieldInfo\n        - PrivateAttr\n        - ModelPrivateAttr\n        - computed_field\n        - ComputedFieldInfo\n      filters:\n        - \"!^from_field$\"\n        - \"!^from_annotation$\"\n        - \"!^from_annotated_attribute$\"\n        - \"!^merge_field_infos$\"\n        - \"!^rebuild_annotation$\"\n        - \"!^apply_typevars_map$\"\n"
+  },
+  {
+    "repo": "pydantic",
+    "note_id": "note::docs/api/json_schema.md",
+    "note_path": "docs/api/json_schema.md",
+    "note_title": "json_schema.md",
+    "gold_files": [
+      "pydantic/json_schema.py",
+      "pydantic/type_adapter.py",
+      "pydantic-core/python/pydantic_core/core_schema.py",
+      "pyproject.toml"
+    ],
+    "excerpt": "::: pydantic.json_schema\n"
+  },
+  {
+    "repo": "pydantic",
+    "note_id": "note::docs/api/pydantic_core.md",
+    "note_path": "docs/api/pydantic_core.md",
+    "note_title": "pydantic_core.md",
+    "gold_files": [
+      "pydantic-core/src/serializers/mod.rs",
+      "pydantic-core/python/pydantic_core/__init__.py",
+      "pydantic-core/src/serializers/errors.rs",
+      "pydantic-core/src/errors/value_exception.rs"
+    ],
+    "excerpt": "::: pydantic_core\n    options:\n        allow_inspection: false\n        show_source: false\n        members:\n        - SchemaValidator\n        - SchemaSerializer\n        - ValidationError\n        - ErrorDetails\n        - InitErrorDetails\n        - SchemaError\n        - PydanticCustomError\n        - PydanticKnownError\n        - PydanticOmit\n        - PydanticUseDefault\n        - PydanticSerializationError\n        - PydanticSerializationUnexpectedValue\n        - Url\n        - MultiHostUrl\n        - MultiHostHost\n        - ArgsKwargs\n        - Some\n        - TzInfo\n        - to_json\n        - from_json\n        - to_jsonable_python\n        - list_all_errors\n        - ErrorTypeInfo\n        - __version__\n"
+  }
+]

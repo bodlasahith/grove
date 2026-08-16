@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::EXPENSE_POLICY.md","question":"How does registering a plugin create an isolated context whose configuration overrides do not leak back into the parent application instance?"},
+  {"note_id":"note::PROJECT_CHARTER.md","question":"Where is the default logger built and configured when a new application instance is created?"},
+  {"note_id":"note::README.md","question":"How does the framework construct and send an HTTP response back to the client after a route handler runs?"},
+  {"note_id":"note::docs/Guides/Benchmarking.md","question":"How are asynchronous lifecycle hooks written with async and await when measuring request handling performance?"},
+  {"note_id":"note::docs/Guides/Database.md","question":"How do you connect to a database engine and run a query inside a request handler by registering a plugin?"},
+  {"note_id":"note::docs/Guides/Delay-Accepting-Requests.md","question":"How can the server be made to deny most incoming requests until a startup step like external authentication has finished before it begins fully serving traffic?"},
+  {"note_id":"note::docs/Guides/Detecting-When-Clients-Abort.md","question":"How can the application tell when a client intentionally closes or aborts a request while it is still being processed?"},
+  {"note_id":"note::docs/Guides/Ecosystem.md","question":"Where can I find the list of officially maintained and community plugins that extend the framework's capabilities?"}
+]

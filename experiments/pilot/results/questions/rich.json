@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::FAQ.md","question":"Why does text wrapped in square brackets sometimes disappear from printed terminal output, and how are automatic color highlights applied to what gets shown?"},
+  {"note_id":"note::README.cn.md","question":"How does this library add color, styled text, tables, and progress bars to output shown in the terminal?"},
+  {"note_id":"note::README.de-ch.md","question":"What are the main capabilities for producing formatted terminal output such as colored styling, tables, and progress indicators?"},
+  {"note_id":"note::README.de.md","question":"How can a developer print richly formatted content like styled text, tables, and progress bars to a terminal with this package?"},
+  {"note_id":"note::README.es.md","question":"Where are the core features for rendering beautiful terminal output including tables, progress bars, and colored text implemented?"},
+  {"note_id":"note::README.fa.md","question":"How does this tool let you display styled text, tables, and progress bars in a terminal session?"},
+  {"note_id":"note::README.fr.md","question":"What functionality lets this library render colored text, tables, and progress bars in the console?"},
+  {"note_id":"note::README.hi.md","question":"How does this library produce enhanced terminal output such as styled text, tables, and progress indicators?"}
+]

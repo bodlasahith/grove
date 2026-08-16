@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::docs/bash.md","question":"How does this library run commands without relying on a system shell, and how does that approach differ from shell-based scripting tools?"},
+  {"note_id":"note::docs/binary.md","question":"How do I pass and receive raw binary data instead of text when running a subprocess?"},
+  {"note_id":"note::docs/debugging.md","question":"How can I see exactly which command was run and turn on detailed logging output to troubleshoot a subprocess?"},
+  {"note_id":"note::docs/errors.md","question":"How do I figure out why a subprocess failed and inspect details like its exit status or whether it was stopped early?"},
+  {"note_id":"note::docs/execution.md","question":"What are the different ways to launch a command while supplying its arguments either as a list or inline with template strings?"},
+  {"note_id":"note::docs/input.md","question":"How do I feed input to a subprocess through arguments, environment variables, or standard input?"},
+  {"note_id":"note::docs/ipc.md","question":"How can a parent process and a spawned child exchange messages back and forth while both are running?"},
+  {"note_id":"note::docs/lines.md","question":"How do I split a subprocess's output into individual lines and loop over them as they are produced?"}
+]
