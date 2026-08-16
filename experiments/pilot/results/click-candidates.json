@@ -1,0 +1,106 @@
+[
+  {
+    "repo": "click",
+    "note_id": "note::CHANGES.md",
+    "note_path": "CHANGES.md",
+    "note_title": "CHANGES.md",
+    "gold_files": [
+      "src/click/core.py",
+      "src/click/termui.py",
+      "src/click/types.py",
+      "src/click/exceptions.py"
+    ],
+    "excerpt": "## Version 8.5.0\n\nUnreleased\n\n- Add built-in shell completion support for PowerShell (Windows PowerShell\n  5.1+ and pwsh 7+) alongside the existing `bash`, `zsh`, and `fish`\n  completers. Use `_FOO_BAR_COMPLETE=powershell_source foo-bar` to generate\n  the completion script. {issue}`2672` {pr}`3637`\n- Supported versions of Windows enable ANSI terminal styles by default.\n  Colorama is no longer a dependency and is not used. {issue}`2986` {pr}`3505`\n- {class}`Argument` accepts a `help` parameter, and help output includes\n  a `Positional arguments` section when argument help is available. {issue}`2983` {pr}`3473`\n- `confirm()` and `prompt()` strip ANSI color and style codes from the\n  prompt when the output stream does not support them, matching `echo()`.\n  This stripping was lost in `8.4.0` when {pr}`2969` began writing the\n  prompt with `input()` directly. {issue}`3572` {pr}`3653`\n- Fix test failures when using pytest >= 9.1. {pr}`3656`\n- {class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`,\n  an error under `python -bb`, when checking a value against the `-`\n  convention. {issue}`2877` {pr}`3642`\n- Add {func}`custom_version_option`, a `--version` option whose output is\n  produced by a callback, covering cases {func}`version_option` intentionally\n  does not. The feature set of {func}`version_option` is now frozen; see\n  [discussion #3527](https://github.com/pallets/click/discussions/3527). {pr}`3581`\n- `style()` and `secho()` no longer silently drop the 256-color index `0`\n  (black) passed as `fg` or `bg`, and now validate color arguments. Invalid\n  colors raise a `ValueError` instead of a `TypeError`. {pr}`3677`\n- The automatic help option stores its value under the reserved name\n  `_click_default_help` instead of `help`, so a parameter named `help` no\n  longer breaks parsing. The new name is visible in\n  {meth}`Command.to_info_dict` output. Parameters that overwrite each other's\n  value trigger a warning: an argument sharing its name with another\n  parameter, or any parameter claiming the reserved name. Options may still\n  share a name to compete for the same value (feature switches).\n  {issue}`2819` {pr}`3678`\n- `unstyle` and the ANSI handling behind help-text wrapping now strip the full\n  CSI escape-sequence grammar. {pr}`3681`\n- Streamline `Option` flag handling: the flag-kind, type, lazy-default and\n  validation steps in `Option.__ini"
+  },
+  {
+    "repo": "click",
+    "note_id": "note::docs/advanced.md",
+    "note_path": "docs/advanced.md",
+    "note_title": "Advanced Patterns",
+    "gold_files": [
+      "src/click/core.py",
+      "src/click/_termui_impl.py",
+      "src/click/decorators.py",
+      "tests/typing/typing_group_kw_options.py"
+    ],
+    "excerpt": "# Advanced Patterns\n\n```{currentmodule} click\n```\n\nIn addition to common functionality, Click offers some advanced features.\n\n```{contents}\n:depth: 1\n:local: true\n```\n\n## Callbacks and Eager Options\n\nSometimes, you want a parameter to completely change the execution flow.\nFor instance, this is the case when you want to have a `--version`\nparameter that prints out the version and then exits the application.\n\nNote: an actual implementation of a `--version` parameter that is\nreusable is available in Click as {func}`click.version_option`. The code\nhere is merely an example of how to implement such a flag.\n\nIn such cases, you need two concepts: eager parameters and a callback. An\neager parameter is a parameter handled before others, and a\ncallback is what executes after the parameter is handled. The eagerness\nis necessary so that an earlier required parameter does not produce an\nerror message. For instance, if `--version` was not eager and a\nparameter `--foo` was required and defined before, you would need to\nspecify it for `--version` to work. For more information, see\n{ref}`callback-evaluation-order`.\n\nA callback is a function invoked with three parameters: the\ncurrent {class}`Context`, the current {class}`Parameter`, and the value.\nThe context provides some useful features such as quitting the\napplication and gives access to other already processed parameters.\n\nHere's an example for a `--version` flag:\n\n```{eval-rst}\n.. click:example::\n\n    def print_version(ctx, param, value):\n        if not value or ctx.resilient_parsing:\n            return\n        click.echo('Version 1.0')\n        ctx.exit()\n\n    @click.command()\n    @click.option('--version', is_flag=True, callback=print_version,\n                  expose_value=False, is_eager=True)\n    def hello():\n        click.echo('Hello World!')\n\n\nWhat it looks like:\n\n\n.. click:run::\n\n    invoke(hello)"
+  },
+  {
+    "repo": "click",
+    "note_id": "note::docs/api.md",
+    "note_path": "docs/api.md",
+    "note_title": "API",
+    "gold_files": [
+      "src/click/exceptions.py",
+      "src/click/decorators.py",
+      "src/click/termui.py",
+      "src/click/core.py"
+    ],
+    "excerpt": "# API\n\n```{currentmodule} click\n```\n\nThis part of the documentation lists the full API reference of all public\nclasses and functions.\n\n```{contents}\n:depth: 1\n:local: true\n```\n\n## Decorators\n\n```{eval-rst}\n.. autofunction:: command\n```\n\n```{eval-rst}\n.. autofunction:: group\n```\n\n```{eval-rst}\n.. autofunction:: argument\n```\n\n```{eval-rst}\n.. autofunction:: option\n```\n\n```{eval-rst}\n.. autofunction:: password_option\n```\n\n```{eval-rst}\n.. autofunction:: confirmation_option\n```\n\n```{eval-rst}\n.. autofunction:: version_option\n```\n\n```{eval-rst}\n.. autofunction:: custom_version_option\n```\n\n```{eval-rst}\n.. autofunction:: help_option\n```\n\n```{eval-rst}\n.. autofunction:: pass_context\n```\n\n```{eval-rst}\n.. autofunction:: pass_obj\n```\n\n```{eval-rst}"
+  },
+  {
+    "repo": "click",
+    "note_id": "note::docs/arguments.md",
+    "note_path": "docs/arguments.md",
+    "note_title": "Arguments",
+    "gold_files": [
+      "src/click/core.py",
+      "src/click/parser.py",
+      "src/click/decorators.py",
+      "src/click/testing.py"
+    ],
+    "excerpt": "(arguments)=\n\n# Arguments\n\n```{currentmodule} click\n```\n\nArguments are:\n\n* Are positional in nature.\n* Similar to a limited version of {ref}`options <options>` that\n  can take an arbitrary number of inputs\n* Can take an optional `help` string shown in the `Positional arguments`\n  section of the help page, or be {ref}`documented in the command docstring\n  <documenting-arguments>`.\n\nUseful and often used kwargs are:\n\n* `help`: Help text for the argument.\n* `default`: Passes a default.\n* `nargs`: Sets the number of arguments. Set to -1 to take an arbitrary number.\n\n## Basic Arguments\n\nA minimal {class}`click.Argument` solely takes one string argument:\nthe name of the argument. This will assume the argument is required,\nhas no default, and is of the type `str`.\n\nExample:\n\n```{eval-rst}\n.. click:example::\n\n    @click.command()\n    @click.argument('filename')\n    def touch(filename: str):\n        \"\"\"Print FILENAME.\"\"\"\n        click.echo(filename)\n\nAnd from the command line:\n\n.. click:run::\n\n    invoke(touch, args=['foo.txt'])\n```\n\nAn argument may be assigned a {ref}`parameter type <parameter-types>`.\nIf no type is provided, the type of the default value is used. If no\ndefault value is provided, the type is assumed to be {data}`STRING`.\n\n```{admonition} Note on Required Arguments\n:class: note\n\n   It is possible to make an argument required by setting\n   `required=True`. It is not recommended since we think command line\n   tools should gracefully degrade into becoming no ops. We think this\n   because command line tools are often invoked with wildcard inputs\n   and they should not error out if the wildcard is empty.\n```\n"
+  },
+  {
+    "repo": "click",
+    "note_id": "note::docs/commands-and-groups.md",
+    "note_path": "docs/commands-and-groups.md",
+    "note_title": "Basic Commands, Groups, Context",
+    "gold_files": [
+      "src/click/core.py",
+      "src/click/decorators.py",
+      "src/click/parser.py",
+      "src/click/globals.py"
+    ],
+    "excerpt": "# Basic Commands, Groups, Context\n\n```{currentmodule} click\n```\n\nCommands and Groups are the building blocks for Click applications.\n{class}`Command` wraps a function to make it into a cli command. {class}`Group`\nwraps Commands and Groups to make them into applications. {class}`Context` is\nhow groups and commands communicate.\n\n```{contents}\n---\ndepth: 2\nlocal: true\n---\n```\n\n## Commands\n\n### Basic Command Example\n\nA simple command decorator takes no arguments.\n\n```{eval-rst}\n.. click:example::\n\n    @click.command()\n    @click.option('--count', default=1)\n    def hello(count):\n        for x in range(count):\n            click.echo(\"Hello!\")\n\n.. click:run::\n    invoke(hello, args=['--count', '2',])\n```\n\n### Renaming Commands\n\nBy default the command is the function name with underscores replaced by dashes.\nTo change this pass the  desired name into the first positional argument.\n\n```{eval-rst}\n.. click:example::\n\n    @click.command('say-hello')\n    @click.option('--count', default=1)\n    def hello(count):\n        for x in range(count):\n            click.echo(\"Hello!\")\n\n.. click:run::\n    invoke(hello, args=['--count', '2',])\n```\n\n### Deprecating Commands\n\nTo mark a command as deprecated pass in `deprecated=True`\n\n```{eval-rst}\n.. click:example::"
+  },
+  {
+    "repo": "click",
+    "note_id": "note::docs/commands.md",
+    "note_path": "docs/commands.md",
+    "note_title": "Advanced Groups and Context",
+    "gold_files": [
+      "src/click/core.py",
+      "src/click/decorators.py",
+      "examples/completion/completion.py",
+      "src/click/parser.py"
+    ],
+    "excerpt": "# Advanced Groups and Context\n\n```{currentmodule} click\n```\n\nIn addition to the capabilities covered in the previous section, Groups have\nmore advanced capabilities that leverage the Context.\n\n```{contents}\n---\ndepth: 1\nlocal: true\n---\n```\n\n## Callback Invocation\n\nFor a regular command, the callback is executed whenever the command runs.\nIf the script is the only command, it will always fire (unless a parameter\ncallback prevents it.  This for instance happens if someone passes\n`--help` to the script).\n\nFor groups, the situation looks different. In this case, the callback fires\nwhenever a subcommand fires.  What this means in practice is that an outer\ncommand runs when an inner command runs:\n\n```{eval-rst}\n.. click:example::\n\n    @click.group()\n    @click.option('--debug/--no-debug', default=False)\n    def cli(debug):\n        click.echo(f\"Debug mode is {'on' if debug else 'off'}\")\n\n    @cli.command()  # @cli, not @click!\n    def sync():\n        click.echo('Syncing')\n\nHere is what this looks like:\n\n.. click:run::\n\n    invoke(cli, prog_name='tool.py')\n    println()\n    invoke(cli, prog_name='tool.py', args=['--debug', 'sync'])\n```\n\n## Nested Handling and Contexts\n\nAs you can see from the earlier example, the basic command group accepts a\ndebug argument which is passed to its callback, but not to the sync\ncommand itself.  The sync command only accepts its own arguments.\n\nThis allows tools to act completely independent of each other, but how\ndoes one command talk to a nested one?  The answer to this is the\n{class}`Context`.\n\nEach time a command is invoked, a new context is created and linked with the\nparent context.  Normally, you can't see these contexts, but they are\nthere.  Contexts are passed to parameter callbacks together with the"
+  },
+  {
+    "repo": "click",
+    "note_id": "note::docs/complex.md",
+    "note_path": "docs/complex.md",
+    "note_title": "Complex Applications",
+    "gold_files": [
+      "src/click/core.py",
+      "src/click/decorators.py",
+      "tests/typing/typing_progressbar.py",
+      "examples/aliases/aliases.py"
+    ],
+    "excerpt": "(complex-guide)=\n\n# Complex Applications\n\n```{currentmodule} click\n```\n\nClick is designed to assist with the creation of complex and simple CLI tools\nalike.  However, the power of its design is the ability to arbitrarily nest\nsystems together.  For instance, if you have ever used Django, you will\nhave realized that it provides a command line utility, but so does Celery.\nWhen using Celery with Django, there are two tools that need to interact with\neach other and be cross-configured.\n\nIn a theoretical world of two separate Click command line utilities, they\ncould solve this problem by nesting one inside the other.  For instance, the\nweb framework could also load the commands for the message queue framework.\n\n```{contents}\n---\ndepth: 1\nlocal: true\n---\n```\n\n## Basic Concepts\n\nTo understand how this works, you need to understand two concepts: contexts\nand the calling convention.\n\n### Contexts\n\nWhenever a Click command is executed, a {class}`Context` object is created\nwhich holds state for this particular invocation.  It remembers parsed\nparameters, what command created it, which resources need to be cleaned up\nat the end of the function, and so forth.  It can also optionally hold an\napplication-defined object.\n\nContext objects build a linked list until they hit the top one.  Each context\nis linked to a parent context.  This allows a command to work below\nanother command and store its own information there without having to be\nafraid of altering up the state of the parent command.\n\nBecause the parent data is available, however, it is possible to navigate to\nit if needed.\n\nMost of the time, you do not see the context object, but when writing more\ncomplex applications it comes in handy.  This brings us to the next point.\n\n### Calling Convention\n\nWhen a Click command callback is executed, it's passed all the non-hidden\nparameters as keyword arguments.  Notably absent is the context.  However,\na callback can opt into being passed to the context object by marking itself\nwith {func}`pass_context`.\n\nSo how do you invoke a command callback if you don't know if it should\nreceive the context or not?  The answer is that the context itself\nprovides a helper function ({meth}`Context.invoke`) which can do this for\nyou.  It accepts the callback as first argument and then invokes the"
+  },
+  {
+    "repo": "click",
+    "note_id": "note::docs/documentation.md",
+    "note_path": "docs/documentation.md",
+    "note_title": "Help Pages",
+    "gold_files": [
+      "src/click/core.py",
+      "src/click/decorators.py",
+      "examples/completion/completion.py",
+      "src/click/types.py"
+    ],
+    "excerpt": "# Help Pages\n\n```{currentmodule} click\n```\n\nClick makes it very easy to document your command line tools. For most things Click automatically generates help pages for you. By design the text is customizable, but the layout is not.\n\n## Help Texts\n\nCommands and options accept help arguments. For commands, the docstring of the function is automatically used if provided.\n\nSimple example:\n\n```{eval-rst}\n.. click:example::\n\n    @click.command()\n    @click.argument('name', help='The name to print.')\n    @click.option('--count', default=1, help='number of greetings')\n    def hello(name: str, count: int):\n        \"\"\"This script prints hello and a name one or more times.\"\"\"\n        for x in range(count):\n            if name:\n                click.echo(f\"Hello {name}!\")\n            else:\n                click.echo(\"Hello!\")\n\n.. click:run::\n    invoke(hello, args=['--help'])\n```\n\n## Command Short Help\n\nFor subcommands, a short help snippet is generated. By default, it's the first sentence of the docstring. If too long, then it will ellipsize what cannot be fit on a single line with `...`. The short help snippet can also be overridden with `short_help`:\n\n```{eval-rst}\n.. click:example::\n\n    import click\n\n    @click.group()\n    def cli():\n        \"\"\"A simple command line tool.\"\"\"\n\n    @cli.command('init', short_help='init the repo')\n    def init():\n        \"\"\"Initializes the repository.\"\"\"\n\n.. click:run::\n    invoke(cli, args=['--help'])\n```\n\n## Group Help Page\n\nThe group help prints sub commands, options, epilog help, and arguments, and prints them together.\n\n```{eval-rst}\n.. click:example::\n\n    import click"
+  }
+]

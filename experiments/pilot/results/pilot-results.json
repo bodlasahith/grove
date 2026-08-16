@@ -1,0 +1,427 @@
+{
+  "budget": 1800,
+  "overall": {
+    "vector": {
+      "n": 24,
+      "recall": 0.1875,
+      "why": 0.5416666666666666,
+      "density": 0.27115826496100054
+    },
+    "graph": {
+      "n": 24,
+      "recall": 0.22916666666666666,
+      "why": 0.125,
+      "density": 0.18243589190533718
+    }
+  },
+  "perRepo": {
+    "axios": {
+      "vector": {
+        "n": 8,
+        "recall": 0.125,
+        "why": 0.125,
+        "density": 0.1787159164488357
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.15625,
+        "why": 0.25,
+        "density": 0.14064823090942533
+      }
+    },
+    "chalk": {
+      "vector": {
+        "n": 1,
+        "recall": 0,
+        "why": 1,
+        "density": 0.20369191597708466
+      },
+      "graph": {
+        "n": 1,
+        "recall": 0,
+        "why": 0,
+        "density": 0
+      }
+    },
+    "click": {
+      "vector": {
+        "n": 8,
+        "recall": 0.1875,
+        "why": 0.75,
+        "density": 0.3178788884343811
+      },
+      "graph": {
+        "n": 8,
+        "recall": 0.25,
+        "why": 0.125,
+        "density": 0.22145988828580268
+      }
+    },
+    "commander": {
+      "vector": {
+        "n": 6,
+        "recall": 0.24999999999999997,
+        "why": 0.6666666666666666,
+        "density": 0.2552246673368656
+      },
+      "graph": {
+        "n": 6,
+        "recall": 0.24999999999999997,
+        "why": 0,
+        "density": 0.16326358063834287
+      }
+    },
+    "requests": {
+      "vector": {
+        "n": 1,
+        "recall": 0.5,
+        "why": 1,
+        "density": 0.8
+      },
+      "graph": {
+        "n": 1,
+        "recall": 0.75,
+        "why": 0,
+        "density": 0.5020149683362118
+      }
+    }
+  },
+  "rows": [
+    {
+      "repo": "axios",
+      "note": "AGENTS.md",
+      "v": {
+        "recall": 0.3333333333333333,
+        "whyHit": 0,
+        "density": 0.8
+      },
+      "g": {
+        "recall": 0.3333333333333333,
+        "whyHit": 1,
+        "density": 0.4
+      }
+    },
+    {
+      "repo": "axios",
+      "note": "COLLABORATOR_GUIDE.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "axios",
+      "note": "ECOSYSTEM.md",
+      "v": {
+        "recall": 0.3333333333333333,
+        "whyHit": 0,
+        "density": 0.190951821386604
+      },
+      "g": {
+        "recall": 0.3333333333333333,
+        "whyHit": 1,
+        "density": 0.37796208530805686
+      }
+    },
+    {
+      "repo": "axios",
+      "note": "MIGRATION_GUIDE.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "axios",
+      "note": "PRE_RELEASE_CHANGELOG.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "axios",
+      "note": "PRE_RELEASE_DOCS.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "axios",
+      "note": "docs/index.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.21150033046926636
+      }
+    },
+    {
+      "repo": "axios",
+      "note": "docs/pages/advanced/adapters.md",
+      "v": {
+        "recall": 0.3333333333333333,
+        "whyHit": 1,
+        "density": 0.4387755102040816
+      },
+      "g": {
+        "recall": 0.3333333333333333,
+        "whyHit": 0,
+        "density": 0.1357234314980794
+      }
+    },
+    {
+      "repo": "chalk",
+      "note": "readme.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.20369191597708466
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "click",
+      "note": "CHANGES.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.18422567645365573
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.34017595307917886
+      }
+    },
+    {
+      "repo": "click",
+      "note": "docs/advanced.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.3514269725797426
+      },
+      "g": {
+        "recall": 0.5,
+        "whyHit": 0,
+        "density": 0.42070338420703385
+      }
+    },
+    {
+      "repo": "click",
+      "note": "docs/api.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.2859767299448867
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.1853997682502897
+      }
+    },
+    {
+      "repo": "click",
+      "note": "docs/arguments.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.15738498789346247
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.1887905604719764
+      }
+    },
+    {
+      "repo": "click",
+      "note": "docs/commands-and-groups.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.4
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.21290751829673984
+      }
+    },
+    {
+      "repo": "click",
+      "note": "docs/commands.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.3927414128321452
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.21220159151193635
+      }
+    },
+    {
+      "repo": "click",
+      "note": "docs/complex.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.4
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.21150033046926636
+      }
+    },
+    {
+      "repo": "click",
+      "note": "docs/documentation.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.3712753277711561
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "commander",
+      "note": "docs/deprecated.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.34
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.18833227647431833
+      }
+    },
+    {
+      "repo": "commander",
+      "note": "docs/help-in-depth.md",
+      "v": {
+        "recall": 0.25,
+        "whyHit": 1,
+        "density": 0.4043824701195219
+      },
+      "g": {
+        "recall": 0.25,
+        "whyHit": 0,
+        "density": 0.2
+      }
+    },
+    {
+      "repo": "commander",
+      "note": "docs/options-in-depth.md",
+      "v": {
+        "recall": 0.6666666666666666,
+        "whyHit": 0,
+        "density": 0.35709739019732656
+      },
+      "g": {
+        "recall": 0.6666666666666666,
+        "whyHit": 0,
+        "density": 0.39124920735573876
+      }
+    },
+    {
+      "repo": "commander",
+      "note": "docs/parsing-and-hooks.md",
+      "v": {
+        "recall": 0.3333333333333333,
+        "whyHit": 1,
+        "density": 0.28653295128939826
+      },
+      "g": {
+        "recall": 0.3333333333333333,
+        "whyHit": 0,
+        "density": 0.2
+      }
+    },
+    {
+      "repo": "commander",
+      "note": "docs/release-policy.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 1,
+        "density": 0.14333519241494702
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "commander",
+      "note": "docs/terminology.md",
+      "v": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      },
+      "g": {
+        "recall": 0,
+        "whyHit": 0,
+        "density": 0
+      }
+    },
+    {
+      "repo": "requests",
+      "note": "README.md",
+      "v": {
+        "recall": 0.5,
+        "whyHit": 1,
+        "density": 0.8
+      },
+      "g": {
+        "recall": 0.75,
+        "whyHit": 0,
+        "density": 0.5020149683362118
+      }
+    }
+  ]
+}

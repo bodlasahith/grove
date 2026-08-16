@@ -1,0 +1,106 @@
+[
+  {
+    "repo": "axios",
+    "note_id": "note::AGENTS.md",
+    "note_path": "AGENTS.md",
+    "note_title": "AGENTS.md",
+    "gold_files": [
+      "index.d.cts",
+      "lib/axios.js",
+      "lib/core/AxiosHeaders.js",
+      "tests/unit/prototypePollution.test.js"
+    ],
+    "excerpt": "# AGENTS.md\n\naxios is a promise-based HTTP client for the browser and Node.js. The default instance is exported from `lib/axios.js` via `index.js`. Browser builds use the XHR or Fetch adapter; Node uses the HTTP/HTTPS adapter. Platform selection lives in `lib/platform/`.\n\nThis file is the canonical contributor guide for both human and AI agents working in this repo. `.github/copilot-instructions.md` is a thin stub that points back here — keep it in sync with the load-bearing safety rules below if you change them.\n\n## Setup And Safety\n\n- Use `npm ci`; repo `.npmrc` sets `ignore-scripts=true`, and CI also uses `npm ci --ignore-scripts`.\n- Do not remove `ignore-scripts=true`; if git hooks are needed after a fresh install, run `npm rebuild husky && npx husky` once.\n- Adding or updating dependencies is security-sensitive; `package-lock.json` is checked by `lockfile-lint` for npm HTTPS hosts and integrity hashes.\n- Package, lockfile, and GitHub Actions update PRs are maintainer/bot-only; close these PRs from outside collaborators. Keep the 7-day Dependabot delay unless a critical vulnerability requires a maintainer-led manual update.\n- Build/test/lint tools still execute dependency code despite `ignore-scripts`; avoid unnecessary full builds when a focused check proves the change.\n- Do not add new runtime dependencies without discussion; the dependency surface is intentionally tiny.\n\n## Commands\n\n- Build published artifacts: `npm run build` (`gulp clear` deletes `dist/`, then Rollup writes browser ESM/UMD/CJS and Node CJS bundles).\n- Lint source only: `npm run lint`; focused lint: `npx eslint lib/path/to/file.js`.\n- Unit tests: `npm run test:vitest:unit`; focused unit test: `npm run test:vitest:unit -- tests/unit/path.test.js`.\n- Browser tests need Playwright installed first (`npx playwright install` locally; CI uses `npx playwright install --with-deps`); run `npm run test:vitest:browser:headless` for CI parity.\n- Smoke/module compatibility suites test the packed package, not the source tree: run `npm run build`, `npm pack`, install the tarball into the relevant `tests/smoke/*` or `tests/module/*` package, then run that suite's npm script.\n- CI order is install -> build -> Playwright install -> unit -> browser headless -> pack -> CJS/ESM module and smoke tests -> Bun/Deno smoke tests.\n\n## Package Shape\n\n- Source is ESM (`type: module`); public ESM entry is `index."
+  },
+  {
+    "repo": "axios",
+    "note_id": "note::COLLABORATOR_GUIDE.md",
+    "note_path": "COLLABORATOR_GUIDE.md",
+    "note_title": "Collaborator guide",
+    "gold_files": [
+      "index.d.cts",
+      "tests/browser/basicAuth.browser.test.js",
+      "tests/browser/cancel.browser.test.js",
+      "tests/unit/prototypePollution.test.js"
+    ],
+    "excerpt": "# Collaborator guide\n\nAs a collaborator, you help administer axios. This guide covers the responsibilities that come with that access. For architecture, lifecycle, security-sensitive code, and conventions, use [AGENTS.md](./AGENTS.md), the canonical contributor guide.\n\n## Code of conduct\n\nRead the [Code of Conduct](./CODE_OF_CONDUCT.md) and help enforce it. Keep the community friendly and welcoming.\n\n## Triage issues\n\n- Apply appropriate labels and respond as needed.\n- For bug reports, ask for a minimal reproduction (axios version, environment, request/response details) before deeper triage.\n- If an issue is not directly about axios, convert it to a discussion.\n- Close issues only when they are resolved, a fix is merged, the report lacks enough detail or a reproduction, or the reporter requests closure. Do not close issues for inactivity. We want to keep the history and respond if more information comes in later.\n\n## Answer questions\n\nBe helpful and patient. If a question comes from unclear docs, update the docs and consider adding an example instead of only answering in the thread. You are not expected to teach JavaScript or unrelated tooling. Redirect those questions politely.\n\n## Submit PRs\n\nWhen opening a PR, make sure:\n\n- The change fits within axios. Decline features early and kindly when they belong in user code or a plugin.\n- Cover behavior across the XHR, Fetch, and Node HTTP adapters where relevant. Detect by capability, not environment name.\n- Update both `index.d.ts` (ESM) and `index.d.cts` (CJS) when the public API changes.\n- Make axios-originated failures throw `AxiosError` with an appropriate code, never raw `Error`. Wrap third-party errors with `AxiosError.from`.\n- Cover the change with unit tests. Update browser, smoke, or module suites when packaging or runtime surface is affected.\n- Lint and tests pass before review. Do not merge red PRs.\n- Do not add runtime dependencies without discussion. `package-lock.json` changes must keep `lockfile-lint` happy (npm HTTPS hosts, integrity hashes).\n- Package and GitHub Actions update PRs are maintainer/bot-only. Close PRs from outside collaborators that only update npm packages, lockfiles, or GitHub Actions versions.\n- Keep the 7-day Dependabot delay for these updates. Bypass it only when a critical vulnerability requires a maintainer-led manual update.\n- Security-sensitive changes get extra scrutiny "
+  },
+  {
+    "repo": "axios",
+    "note_id": "note::ECOSYSTEM.md",
+    "note_path": "ECOSYSTEM.md",
+    "note_title": "Ecosystem",
+    "gold_files": [
+      "lib/helpers/validator.js",
+      "index.d.cts",
+      "tests/browser/adapter.browser.test.js",
+      "tests/browser/basicAuth.browser.test.js"
+    ],
+    "excerpt": "# Ecosystem\n\nThis is a list of axios-related libraries and resources. To add one, open a pull request.\n\n## Libraries\n\n### General\n\n- [axios-vcr](https://github.com/nettofarah/axios-vcr) - Records and replays axios requests\n- [@3846masa/axios-cookiejar-support](https://github.com/3846masa/axios-cookiejar-support) - Adds tough-cookie support to axios\n- [axios-method-override](https://github.com/jacobbuck/axios-method-override) - Overrides HTTP request methods in axios\n- [axios-cache-plugin](https://github.com/jin5354/axios-cache-plugin) - Caches GET requests made with axios\n- [axios-extensions](https://github.com/kuitos/axios-extensions) - Adds axios extensions, including throttling and GET request caching\n- [axios-fetch](https://github.com/lifeomic/axios-fetch) - Provides a Web API Fetch implementation backed by an axios client\n- [axios-actions](https://github.com/davestewart/axios-actions) - Bundles endpoints as callable, reusable services\n- [axios-api-versioning](https://weffe.github.io/axios-api-versioning) - Adds API version management to axios\n- [axios-data-unpacker](https://github.com/anubhavsrivastava/axios-data-unpacker) - Unpacks HTTP responses through an axios interceptor\n- [r2curl](https://github.com/uyu423/r2curl) - Extracts cURL command strings from axios objects. (AxiosResponse, AxiosRequestConfig)\n- [axios-endpoints](https://github.com/renancaraujo/axios-endpoints) - Defines concise endpoint mappings for axios\n- [axios-multi-api](https://github.com/MattCCC/axios-multi-api) - Handles multiple APIs with declarative axios request definitions\n- [axios-url-template](https://github.com/rafw87/axios-url-template) - Adds URL template support through an axios interceptor\n\n### API clients\n\n- [@hey-api/openapi-ts](https://heyapi.dev/openapi-ts/clients/axios) - Generates TypeScript clients, SDKs, and validators from OpenAPI schemas\n- [swagger-taxos-codegen](https://github.com/michalzaq12/swagger-taxos-codegen) - Generates TypeScript Swagger clients that use axios\n- [zodios](https://www.zodios.org) - Type-safe API client based on axios\n\n### Logging and debugging\n\n- [axios-response-logger](https://github.com/srph/axios-response-logger) - Logs responses through an axios interceptor\n- [axios-debug-log](https://github.com/Gerhut/axios-debug-log) - Logs axios requests and responses with debug\n- [axios-curlirize](https://www.npmjs.com/package/axios-curlirize) - L"
+  },
+  {
+    "repo": "axios",
+    "note_id": "note::MIGRATION_GUIDE.md",
+    "note_path": "MIGRATION_GUIDE.md",
+    "note_title": "Axios Migration Guide",
+    "gold_files": [
+      "index.d.cts",
+      "tests/module/cjs/tests/helpers/cjs-typing.ts",
+      "tests/module/esm/tests/helpers/esm-index.ts",
+      "tslint.json"
+    ],
+    "excerpt": "# Axios Migration Guide\n\n> **Migrating from Axios 0.x to 1.x**\n> \n> This guide helps developers upgrade from Axios 0.x to 1.x by documenting breaking changes, providing migration strategies, and offering solutions to common upgrade challenges.\n\n## Table of Contents\n\n- [Overview](#overview)\n- [Breaking Changes](#breaking-changes)\n- [Error Handling Migration](#error-handling-migration)\n- [API Changes](#api-changes)\n- [Configuration Changes](#configuration-changes)\n- [Migration Strategies](#migration-strategies)\n- [Common Patterns](#common-patterns)\n- [Troubleshooting](#troubleshooting)\n- [Resources](#resources)\n\n## Overview\n\nAxios 1.x introduced several breaking changes to improve consistency, security, and developer experience. While these changes provide better error handling and more predictable behavior, they require code updates when migrating from 0.x versions.\n\n### Key Changes Summary\n\n| Area | 0.x Behavior | 1.x Behavior | Impact |\n|------|--------------|--------------|--------|\n| Error Handling | Selective throwing | Consistent throwing | High |\n| JSON Parsing | Lenient | Strict | Medium |\n| Browser Support | IE11+ | Modern browsers | Low-Medium |\n| TypeScript | Partial | Full support | Low |\n\n### Migration Complexity\n\n- **Simple applications**: 1-2 hours\n- **Medium applications**: 1-2 days  \n- **Large applications with complex error handling**: 3-5 days\n\n## Breaking Changes\n\n### 1. Error Handling Changes\n\n**The most significant change in Axios 1.x is how errors are handled.**\n\n#### 0.x Behavior\n```javascript\n// Axios 0.x - Some HTTP error codes didn't throw\naxios.get('/api/data')\n  .then(response => {\n    // Response interceptor could handle all errors\n    console.log('Success:', response.data);\n  });\n\n// Response interceptor handled everything\naxios.interceptors.response.use(\n  response => response,\n  error => {\n    handleError(error);\n    // Error was \"handled\" and didn't propagate\n  }\n);"
+  },
+  {
+    "repo": "axios",
+    "note_id": "note::PRE_RELEASE_CHANGELOG.md",
+    "note_path": "PRE_RELEASE_CHANGELOG.md",
+    "note_title": "Pre-Release Changelog",
+    "gold_files": [
+      "index.d.cts",
+      "lib/helpers/throttle.js",
+      "tests/browser/adapter.browser.test.js",
+      "tests/browser/basicAuth.browser.test.js"
+    ],
+    "excerpt": "# Pre-Release Changelog\n\n## Unreleased\n\n## Features\n\n- **Proxy bypass CIDR ranges:** Added IPv4 and IPv6 CIDR matching to `NO_PROXY`/`no_proxy`, including bracketed IPv6 and IPv4-mapped IPv6 normalization, while malformed ranges fail closed. A `/0` entry bypasses the proxy for its entire address family.\n- **HTTP status code names:** Added the RFC 9110 names `HttpStatusCode.ContentTooLarge` for 413 and `HttpStatusCode.UnprocessableContent` for 422 across the runtime API and ESM/CommonJS declarations. The existing `PayloadTooLarge` and `UnprocessableEntity` names remain as deprecated aliases, and numeric reverse lookups retain their existing v1.x names for compatibility. (**#11082**, closes **#11066**)\n\n## Bug Fixes\n\n- **Method-specific headers:** Added default header buckets for all supported methods and removed those structural buckets during request preparation, so `OPTIONS`, `PURGE`, `LINK`, `UNLINK`, and `QUERY` defaults apply only to matching requests instead of leaking as literal headers. (**#11096**)\n- **Node HTTP adapter option errors:** Invalid custom DNS lookup addresses and invalid or unsupported `httpVersion` values, including non-coercible JavaScript types, now reject with `AxiosError` and `ERR_BAD_OPTION_VALUE` while preserving the request config for diagnostics. (**#11096**)\n- **Runtime configuration hardening:** Prevented values inherited only from shared prototypes, including another JavaScript realm's `Object.prototype` even when its `constructor` is altered, from becoming request behavior after config merging or interceptor replacement. Methods, headers, adapters, transports, FormData hooks, serializer options, and Fetch `Request` options are protected. Already-safe writable merged configs retain their identity through dispatch, while frozen, sealed, accessor-based, otherwise restricted, or unsafe-key-bearing replacements become writable filtered snapshots. Interceptor replacements with non-terminal application-defined prototypes remain supported as normalized null-prototype snapshots, terminal null-prototype ancestors are treated as shared boundaries to fail closed, and own `__proto__`, `constructor`, and `prototype` keys remain excluded from materialized configs.\n- **Fetch adapter consistency:** Custom fetch implementations now receive the fully resolved `Request` plus a safe second `fetchOptions` argument that preserves custom own fields"
+  },
+  {
+    "repo": "axios",
+    "note_id": "note::PRE_RELEASE_DOCS.md",
+    "note_path": "PRE_RELEASE_DOCS.md",
+    "note_title": "Pre-Release Documentation Notes",
+    "gold_files": [
+      "index.d.cts",
+      "lib/core/AxiosHeaders.js",
+      "tests/module/cjs/tests/helpers/cjs-typing.ts",
+      "lib/helpers/formDataToJSON.js"
+    ],
+    "excerpt": "# Pre-Release Documentation Notes\n\n## Purpose\n\nTrack documentation updates that should be applied during release preparation.\n\nDo not treat this file as final documentation. Each entry should give enough context for a maintainer or LLM to update README, docs pages, examples, migration guides, and translated docs when the release is prepared.\n\nDo not store raw diffs or line-number-only instructions here; prefer stable section names, target files, required concepts, examples, and release-specific notes.\n\n## Entry Format\n\n- **Change:** Short feature/fix name.\n- **Source:** PR, issue, or changelog reference.\n- **Status:** Pending | Applied | Skipped.\n- **Docs targets:** Files or docs sections likely needing updates.\n- **Required content:** What the docs must explain.\n- **Examples:** Any code snippets or examples that should be included.\n- **Notes:** Constraints, release-only wording, translation follow-up, etc.\n\n## Unreleased\n\n### Runtime configuration prototype hardening\n\n- **Change:** Document the shared-prototype filtering applied to request config and interceptor replacements.\n- **Source:** `PRE_RELEASE_CHANGELOG.md` Bug Fixes, Runtime configuration hardening.\n- **Status:** Pending.\n- **Docs targets:** Request interceptor and custom adapter guidance; request-config security and migration notes; translated docs after the English documentation is finalized.\n- **Required content:** Explain that own request-config fields remain supported, including fields on a root null-prototype config, except that unsafe materialization keys (`__proto__`, `constructor`, and `prototype`) are always excluded. Values inherited only from a realm's shared `Object.prototype` are ignored even if that prototype's `constructor` is changed, deleted, or replaced by an accessor. An interceptor that returns the writable, already-merged null-prototype config preserves object identity through the adapter and `response.config`. A frozen, sealed, accessor-based, otherwise restricted, or unsafe-key-bearing null-prototype replacement is materialized into a writable filtered snapshot because dispatch updates fields such as headers, data, and temporary response state and must retain the dangerous-key filtering invariant. An interceptor replacement with a non-terminal application-defined prototype is likewise converted to a null-prototype normalized snapshot: safe inherited fields are materialized "
+  },
+  {
+    "repo": "axios",
+    "note_id": "note::docs/index.md",
+    "note_path": "docs/index.md",
+    "note_title": "https://vitepress.dev/reference/default-theme-home-page",
+    "gold_files": [
+      "tests/browser/basicAuth.browser.test.js",
+      "tests/browser/cancel.browser.test.js",
+      "tests/browser/adapter.browser.test.js",
+      "lib/core/Axios.js"
+    ],
+    "excerpt": "---\n# https://vitepress.dev/reference/default-theme-home-page\nlayout: home\nsearch: false\n\nhero:\n  name: 'axios docs'\n  text: 'axios is a simple HTTP client for the browser and Node.js'\n  image:\n    dark: /logo.svg\n    light: /logo-light.svg\n    alt: axios\n  actions:\n    - theme: brand\n      text: Get started\n      link: /pages/getting-started/first-steps\n    - theme: alt\n      text: API reference\n      link: /pages/advanced/api-reference\n\nfeatures:\n  - title: Simple implementation\n    details: Getting started with axios is as simple as a single line of code. Making simple API requests can be done in 2 lines of code.\n  - title: Powerful interceptors\n    details: Our innovative interceptor system allows you to control the request and response lifecycle. You can modify requests, responses, and errors.\n  - title: TypeScript support\n    details: axios declares types and has full support for TypeScript. This means you can use axios with confidence in your TypeScript projects.\n---\n\n<script setup>\nimport Splide from '@splidejs/splide';\nimport { onMounted } from 'vue';\nimport allSponsors from './data/sponsors.json';\n\nonMounted(() => {\n  new Splide(\n    '.splide',\n    {\n      type: 'loop',\n      autoplay: true,\n      interval: 3000,\n      perPage: 5,\n      perMove: 1,\n      gap: 10,\n      snap: true,\n      pagination: false,\n      breakpoints: {\n        1200: {\n          perPage: 4,\n        },\n        960: {\n          perPage: 3,\n        },\n        640: {\n          perPage: 2,\n        },\n        480: {\n          perPage: 1,\n        },\n      },"
+  },
+  {
+    "repo": "axios",
+    "note_id": "note::docs/pages/advanced/adapters.md",
+    "note_path": "docs/pages/advanced/adapters.md",
+    "note_title": "Adapters",
+    "gold_files": [
+      "lib/core/settle.js",
+      "index.d.cts",
+      "tests/module/cjs/tests/helpers/cjs-typing.ts",
+      "tests/module/cjs/tests/helpers/cjs-added-types.ts"
+    ],
+    "excerpt": "# Adapters\n\nAdapters allow you to customize the way axios handles the request data. By default, axios uses an ordered priority list of `['xhr', 'http', 'fetch']` and selects the first adapter that is supported by the current environment. In practice this means `xhr` is used in browsers, `http` in Node.js, and `fetch` in environments where neither is available (such as Cloudflare Workers or Deno).\n\nWriting your own adapter lets you fully control how axios makes a request and processes the response — useful for testing, custom transports, or non-standard environments.\n\n## Built-in adapters\n\nYou can select a built-in adapter by name using the `adapter` config option:\n\n```js\n// Use the fetch adapter\nconst instance = axios.create({ adapter: \"fetch\" });\n\n// Use the XHR adapter (browser default)\nconst instance = axios.create({ adapter: \"xhr\" });\n\n// Use the HTTP adapter (Node.js default)\nconst instance = axios.create({ adapter: \"http\" });\n```\n\nYou can also pass an array of adapter names. axios will use the first one supported by the current environment:\n\n```js\nconst instance = axios.create({ adapter: [\"fetch\", \"xhr\", \"http\"] });\n```\n\nFor more details on the `fetch` adapter, see the [Fetch adapter](/pages/advanced/fetch-adapter) page.\n\n## Creating a custom adapter\n\nTo create a custom adapter, write a function that accepts a `config` object and returns a Promise that resolves to a valid axios response object.\n\n```js\nimport axios from \"axios\";\nimport { settle } from \"axios/unsafe/core/settle.js\";\n\nfunction myAdapter(config) {\n  /**\n   * At this point:\n   * - config has been merged with defaults\n   * - request transformers have run\n   * - request interceptors have run\n   *\n   * The adapter is now responsible for making the request\n   * and returning a valid response object.\n   */\n\n  return new Promise((resolve, reject) => {\n    // Perform your custom request logic here.\n    // This example uses the native fetch API as a starting point.\n    fetch(config.url, {\n      method: config.method?.toUpperCase() ?? \"GET\",\n      headers: config.headers?.toJSON() ?? {},\n      body: config.data,\n      signal: config.signal,\n    })\n      .then(async (fetchResponse) => {\n        const responseData = await fetchResponse.text();\n"
+  }
+]

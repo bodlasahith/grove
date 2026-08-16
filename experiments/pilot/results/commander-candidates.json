@@ -1,0 +1,80 @@
+[
+  {
+    "repo": "commander",
+    "note_id": "note::docs/deprecated.md",
+    "note_path": "docs/deprecated.md",
+    "note_title": "Deprecated",
+    "gold_files": [
+      "lib/command.js",
+      "lib/option.js",
+      "lib/argument.js",
+      "examples/options-custom-processing.js"
+    ],
+    "excerpt": "# Deprecated\n\nThese features are deprecated, which means they may go away in a future major version of Commander.\nThey are currently still available for backwards compatibility, but should not be used in new code.\n\n- [Deprecated](#deprecated)\n    - [RegExp .option() parameter](#regexp-option-parameter)\n    - [noHelp](#nohelp)\n    - [Callback to .help() and .outputHelp()](#callback-to-help-and-outputhelp)\n    - [.on('--help')](#on--help)\n    - [.on('command:\\*')](#oncommand)\n    - [.command('\\*')](#command)\n    - [cmd.description(cmdDescription, argDescriptions)](#cmddescriptioncmddescription-argdescriptions)\n    - [InvalidOptionArgumentError](#invalidoptionargumenterror)\n    - [cmd.\\_args](#cmd_args)\n    - [.addHelpCommand(string|boolean|undefined)](#addhelpcommandstringbooleanundefined)\n  - [Removed](#removed)\n    - [Short option flag longer than a single character](#short-option-flag-longer-than-a-single-character)\n    - [Default import of global Command object](#default-import-of-global-command-object)\n    - [Import from `commander/esm.mjs`](#import-from-commanderesmmjs)\n\n### RegExp .option() parameter\n\nThe `.option()` method allowed a RegExp as the third parameter to restrict what values were accepted.\n\n```js\nprogram.option('-c,--coffee <type>', 'coffee', /short-white|long-black/);\n```\n\nRemoved from README in Commander v3. Deprecated from Commander v7.\n\nThe newer functionality is the Option `.choices()` method, or using a custom option processing function.\n\n### noHelp\n\nThis was an option passed to `.command()` to hide the command from the built-in help:\n\n```js\nprogram.command('example', 'example command', { noHelp: true });\n```\n\nThe option was renamed `hidden` in Commander v5.1. Deprecated from Commander v7.\n\n### Callback to .help() and .outputHelp()\n\nThese routines allowed a callback parameter to process the built-in help before display.\n\n```js\nprogram.outputHelp((text) => {\n  return colors.red(text);\n});\n```\n\nThe newer approach is to directly access the built-in help text using `.helpInformation()`.\n\n```js\nconsole.error(colors.red(program.helpInformation()));\n```\n\nDeprecated from Commander v7."
+  },
+  {
+    "repo": "commander",
+    "note_id": "note::docs/help-in-depth.md",
+    "note_path": "docs/help-in-depth.md",
+    "note_title": "Help in Depth",
+    "gold_files": [
+      "lib/help.js",
+      "examples/color-help-replacement.mjs",
+      "lib/command.js",
+      "examples/help-centered.mjs"
+    ],
+    "excerpt": "# Help in Depth\n\nThe built-in help is formatted using the Help class.\nYou can configure the Help behaviour by modifying data properties and methods using `.configureHelp()`, or by subclassing using `.createHelp()` if you prefer.\n\nExample file: [configure-help.js](../examples/configure-help.js)\n\n```js\nprogram.configureHelp({\n  sortSubcommands: true,\n  subcommandTerm: (cmd) => cmd.name() // Just show the name, instead of short usage.\n});\n```\n\n- [Help in Depth](#help-in-depth)\n  - [Data Properties](#data-properties)\n  - [Stringify and Style](#stringify-and-style)\n  - [Layout](#layout)\n\n## Data Properties\n\nThe data properties are:\n\n- `helpWidth`: specify the wrap width, useful for unit tests\n- `minWidthToWrap`: specify required width to allow wrapping (default 40)\n- `showGlobalOptions`: show a section with the global options from the parent command(s)\n- `sortSubcommands`: sort the subcommands alphabetically\n- `sortOptions`: sort the options alphabetically\n\nExample files:\n- [configure-help.js](../examples/configure-help.js)\n- [global-options-nested.js](../examples/global-options-nested.js)\n\n## Stringify and Style\n\nThe `Help` object has narrowly focused methods to allow customising the displayed help.\n\nThe stringify routines take an object (`Command` or `Option` or `Argument`) and produce a string. For example you could change the way subcommands are listed:\n\n```js\nprogram.configureHelp({\n  subcommandTerm: (cmd) => cmd.name() // just show the name instead of usage\n});\n```\n\nThe style routines take just a string. For example to make the titles bold:\n\n```js\nimport { styleText } from 'node:util';\nprogram.configureHelp({\n   styleTitle: (str) => styleText('bold', str)\n});\n```\n\nThere is built-in support for detecting whether the output has colors, and respecting environment variables for `NO_COLOR`, `FORCE_COLOR`, and `CLIFORCE_COLOR`. The style routines always get called and color is stripped afterwards if needed using `Command.configureOutput().stripColor()`.\n\nThis annotated help output shows where the stringify and style routines are used. The first output is for a program with subcommands, and the second output is for a subcommand with arguments. \n\n\n```text"
+  },
+  {
+    "repo": "commander",
+    "note_id": "note::docs/options-in-depth.md",
+    "note_path": "docs/options-in-depth.md",
+    "note_title": "Options in Depth",
+    "gold_files": [
+      "lib/command.js",
+      "lib/argument.js",
+      "examples/options-custom-processing.js",
+      "examples/alias.cjs"
+    ],
+    "excerpt": "<!-- omit from toc -->\n# Options in Depth\n\nThe README covers declaring and using options, and mostly parsing will work the way you and your users expect. This page covers some special cases\nand subtle issues in depth.\n\n- [Options taking varying numbers of option-arguments](#options-taking-varying-numbers-of-option-arguments)\n  - [Parsing ambiguity](#parsing-ambiguity)\n    - [Alternative: Make `--` part of your syntax](#alternative-make----part-of-your-syntax)\n    - [Alternative: Put options last](#alternative-put-options-last)\n    - [Alternative: Use options instead of command-arguments](#alternative-use-options-instead-of-command-arguments)\n- [Combining short options, and options taking arguments](#combining-short-options-and-options-taking-arguments)\n  - [Combining short options as if boolean](#combining-short-options-as-if-boolean)\n\n## Options taking varying numbers of option-arguments\n\nCertain options take a varying number of arguments:\n\n```js\nprogram\n   .option('-c, --compress [percentage]') // 0 or 1\n   .option('--preprocess <file...>') // 1 or more\n   .option('--test [name...]') // 0 or more\n```\n\nThis section uses examples with options taking 0 or 1 arguments, but the discussions also apply to variadic options taking more arguments.\n\nFor information about terms used in this document see: [terminology](./terminology.md)\n\n### Parsing ambiguity\n\nThere is a potential downside to be aware of. If a command has both\ncommand-arguments and options with varying option-arguments, this introduces a parsing ambiguity which may affect the user of your program.\nCommander looks for option-arguments first, but the user may\nintend the argument following the option as a command or command-argument.\n\n```js\nprogram\n  .name('cook')\n  .argument('[technique]')\n  .option('-i, --ingredient [ingredient]', 'add cheese or given ingredient')\n  .action((technique, options) => {\n    console.log(`technique: ${technique}`);\n    const ingredient = (options.ingredient === true) ? 'cheese' : options.ingredient;\n    console.log(`ingredient: ${ingredient}`);\n  });\n\nprogram.parse();\n```\n\n```sh\n$ cook scrambled\ntechnique: scrambled\ningredient: undefined\n\n$ cook -i\ntechnique: undefined\ningredient: cheese\n\n$ cook -i egg"
+  },
+  {
+    "repo": "commander",
+    "note_id": "note::docs/parsing-and-hooks.md",
+    "note_path": "docs/parsing-and-hooks.md",
+    "note_title": "Parsing life cycle and hooks",
+    "gold_files": [
+      "lib/command.js",
+      "examples/alias.cjs",
+      "examples/options-boolean-or-value.js",
+      "examples/options-common.js"
+    ],
+    "excerpt": "# Parsing life cycle and hooks\n\nThe processing starts with an array of args. Each command processes and removes the options it understands, and passes the remaining args to the next subcommand.\nThe final command calls the action handler.\n\nStarting with top-level command (program):\n\n- parse options: parse recognised options (for this command) and remove from args\n- parse env: look for environment variables (for this command)\n- process implied: set any implied option values (for this command)\n- if the first arg is a subcommand\n    - call `preSubcommand` hooks\n    - pass remaining arguments to subcommand, and process same way\n\nOnce reach final (leaf) command:\n\n- check for missing mandatory options\n- check for conflicting options\n- check for unknown options\n- process remaining args as command-arguments\n- call `preAction` hooks\n- call action handler\n- call `postAction` hooks\n"
+  },
+  {
+    "repo": "commander",
+    "note_id": "note::docs/release-policy.md",
+    "note_path": "docs/release-policy.md",
+    "note_title": "Release Policy",
+    "gold_files": [
+      "tests/command.executableSubcommand.mock.test.cjs",
+      "tests/command.executableSubcommand.search.test.cjs",
+      "tests/imports.test.cjs",
+      "lib/command.js"
+    ],
+    "excerpt": "# Release Policy\n\nWe follow [Semantic Versioning](http://semver.org/spec/v2.0.0.html), and limit breaking changes to major versions.\n\nThere are major releases about every six months. We do a major release and bump the minimum required node version when LTS Node.js versions reach end-of-life.\n\nThe release notes for major versions highlight breaking changes, and include a section of migration tips for common changes required.\nThe [changelog](../CHANGELOG.md) lists release notes for all versions.\n\nThe current release line gets all updates: features, bug fixes, and security updates. Older maintenance versions get just security updates for 12 months.\n\n| Version | First Release | Release Note |  Status | End of Life |\n| ------- | ------------- | - | ------- | ----------- |\n| 15.x | 2026-05-29 | [15.0.0](https://github.com/tj/commander.js/releases/tag/v15.0.0) | current | - |\n| 14.x | 2025-05-18 | [14.0.0](https://github.com/tj/commander.js/releases/tag/v14.0.0) | maintenance | 2027-05-29 |\n| <14 | | | end of life | |\n"
+  },
+  {
+    "repo": "commander",
+    "note_id": "note::docs/terminology.md",
+    "note_path": "docs/terminology.md",
+    "note_title": "Terminology",
+    "gold_files": [
+      "lib/command.js",
+      "examples/alias.cjs",
+      "examples/options-boolean-or-value.js",
+      "examples/options-common.js"
+    ],
+    "excerpt": "# Terminology\n\nThe command line arguments are made up of options, option-arguments, commands, and command-arguments.\n\n| Term | Explanation |\n| --- | --- |\n| option | an argument which is a `-` followed by a character, or `--` followed by a word (or hyphenated words), like `-s` or `--short` |\n| option-argument| some options can take an argument |\n| command | a program or command can have subcommands |\n| command-argument | argument for the command (and not an option or option-argument) |\n\nFor example:\n\n```sh\nmy-utility command -o --option option-argument command-argument-1 command-argument-2\n```\n\nIn other references options are sometimes called flags, and command-arguments are sometimes called positional arguments or operands.\n"
+  }
+]
