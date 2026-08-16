@@ -218,10 +218,15 @@ export function graphRetrieve(ctx, question, budget = 1800, { maxExplainers = 2 
     if (!f.best || val > f.best.score) f.best = { node: n, score: val };
     fileScore.set(n.source_file, f);
   };
+  // notes/rationale can rank on their OWN cosine relevance too (not only via code-reach),
+  // so a conceptual doc that directly answers the query isn't structurally suppressed.
+  // `bump` takes the max, so a note's final score = max(direct relevance, reach-from-code):
+  // grove's edge-reach still wins where the note shares no vocabulary with the query.
+  const DIRECT_NOTE_WEIGHT = 0.9;
   for (const [id, s] of score) {
     const n = byId.get(id);
-    if (!n || !n.source_file || EXPLAINER.has(n.file_type)) continue;
-    bump(n, s);
+    if (!n || !n.source_file) continue;
+    bump(n, EXPLAINER.has(n.file_type) ? s * DIRECT_NOTE_WEIGHT : s);
   }
 
   // explicit explainer reach: note/rationale that explains activated code (grove's point)
