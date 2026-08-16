@@ -35,9 +35,9 @@ that the graph then follows edges — grove's note→code `mentions`, graphify's
 
 | metric | vector | graph |
 |---|---|---|
-| gold-file recall | 50% | **50%** — parity (same seed) |
+| gold-file recall | 44% | **44%** — parity (same seed) |
 | **why-note hit rate** | **0%** | **75%** |
-| signal density | 21% | **23%** |
+| signal density | 19% | **20%** |
 | questions with ≥1 gold surfaced | 5/8 | 5/8 |
 
 **The one that matters: why-note hit rate — 0% → 75%.** On conceptual "why" questions,
@@ -55,7 +55,7 @@ Concrete example — *"Why can two people only connect if they both attended the
 ## Honest caveats (this is not a rigged win)
 
 - **Parity, not dominance, on locating code.** Identical seeds → identical code recall
-  (50/50). Graph's edge is the *surrounding* context, not finding the entry point.
+  (44/44). Graph's edge is the *surrounding* context, not finding the entry point.
 - **Tight budgets are a real tradeoff.** At 1000 tokens graph recall dips to 38% (it
   spends some budget reaching notes) — but reaches the *first* gold answer in ~80 tokens
   vs the baseline's 300, because it opens each file at its most-relevant region.
@@ -65,26 +65,31 @@ Concrete example — *"Why can two people only connect if they both attended the
 - **If the code isn't found, its note isn't reached.** `event-graph-viz` misses for both
   methods, so graph can't reach that note either — the note-reach rides on the seed.
 
-## Reproducibility caveat (found while hardening)
+## Reproducibility — pinned fixture
 
-These numbers were computed against waft's **working tree as of the graph snapshot
-(2026-07-28)**. The retrievers read *live file contents* from disk (correct for a
-context tool — you want current code), but the graph is a point-in-time snapshot. waft
-is a live repo, so once its files drift from the snapshot, the corpus text and the graph
-structure no longer line up and the exact figures move (e.g. a later run over a drifted
-waft gave 44%/44% recall, 0%/50% why-note). **The qualitative result is robust** — graph
-still reaches the why-note where vector never does — but the precise numbers are only
-reproducible against the snapshot they were built on.
+The retrievers read *live file contents* from disk (correct for a context tool — you want
+current code). That made the benchmark depend on waft's working tree: waft is a live repo,
+so once its files drifted from the 2026-07-28 graph snapshot, the corpus text and the graph
+structure stopped lining up and the figures moved.
 
-To reproduce exactly: rebuild the graph from the current tree (`graphify <repo>` →
-`grove-link` → `grove-merge`) so graph and files are coherent, then re-run. A stable
-regression harness would pin a frozen corpus alongside the graph; not yet done.
+Fixed by pinning a **self-contained fixture** the benchmark loads instead of live waft:
+
+- `fixtures/waft-graph.json` — the 2026-07-28 `grove-graph.json` snapshot.
+- `fixtures/waft-corpus.json` — `{ relPath: contents }` for all 125 corpus files, frozen
+  from waft `git c3f8fc7` (the commit that was HEAD at snapshot time).
+
+`bench.mjs` passes that corpus map to `loadContext({ corpus })`, so `node experiments/bench.mjs`
+is now deterministic and reproduces the numbers above regardless of waft. (c3f8fc7 is the
+committed base closest to the build; the never-committed intermediate working tree isn't
+recoverable, which is why absolute recall is 44% rather than the ~50% seen in the original
+live run — the qualitative result, why-note 0%→75%, is identical and stable.)
 
 ## Files
 
 - `questions.json` — 8 intent-phrased questions with hand-labeled gold + why-notes
-- `bench.mjs` — runs both retrievers, scores against gold, writes `RESULTS.md`
+- `bench.mjs` — runs both retrievers over the pinned fixture, scores, writes `RESULTS.md`
 - `RESULTS.md` — generated per-question breakdown of what each side surfaced
+- `fixtures/` — frozen graph + corpus snapshot (makes the benchmark self-contained)
 
 Both retrievers live in **`../src/retrieve.mjs`** — the same core the `grove context` CLI
 and MCP server use, so this benchmark measures exactly what ships, not a fork.

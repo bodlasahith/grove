@@ -52,7 +52,10 @@ export function resolveGraphPath(explicit) {
 }
 
 // ---------- repo context: load graph + corpus once, cache derived structures ----------
-export function loadContext({ graphPath, repoRoot } = {}) {
+// `corpus` (optional): a { relPath: fileContents } map. When given, file text is read
+// from it instead of disk — used by the benchmark to pin a frozen snapshot so results
+// are reproducible regardless of the source repo's live working tree.
+export function loadContext({ graphPath, repoRoot, corpus = null } = {}) {
   if (!graphPath) throw new Error('loadContext: graphPath is required');
   graphPath = path.resolve(graphPath);
   // graphify-out/ conventionally sits at the repo root
@@ -74,13 +77,18 @@ export function loadContext({ graphPath, repoRoot } = {}) {
       files.add(n.source_file);
     }
   }
-  return { graph, repoRoot, graphPath, byId, adj, nodesByFile, files: [...files].sort(), _lines: new Map(), _index: null };
+  return { graph, repoRoot, graphPath, corpus, byId, adj, nodesByFile, files: [...files].sort(), _lines: new Map(), _index: null };
 }
 
 function fileLines(ctx, rel) {
   if (ctx._lines.has(rel)) return ctx._lines.get(rel);
   let lines = [];
-  try { lines = fs.readFileSync(path.join(ctx.repoRoot, rel), 'utf8').split('\n'); } catch { /* not on disk */ }
+  if (ctx.corpus) {
+    // frozen snapshot: only what's in the map exists (null for anything else)
+    if (Object.prototype.hasOwnProperty.call(ctx.corpus, rel)) lines = ctx.corpus[rel].split('\n');
+  } else {
+    try { lines = fs.readFileSync(path.join(ctx.repoRoot, rel), 'utf8').split('\n'); } catch { /* not on disk */ }
+  }
   ctx._lines.set(rel, lines);
   return lines;
 }

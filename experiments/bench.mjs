@@ -24,8 +24,14 @@ const spec = JSON.parse(fs.readFileSync(path.join(HERE, 'questions.json'), 'utf8
 const bIdx = process.argv.indexOf('--budget');
 const BUDGET = bIdx >= 0 ? parseInt(process.argv[bIdx + 1], 10) : spec.budget_tokens;
 
-const GRAPH = process.env.GROVE_GRAPH || '/Users/bsahith/Documents/waft/graphify-out/grove-graph.json';
-const ctx = loadContext({ graphPath: GRAPH });
+// PINNED fixture: the Jul-28 waft graph + a frozen corpus snapshot (git c3f8fc7), so the
+// benchmark is self-contained and reproducible regardless of waft's live tree. See
+// experiments/fixtures/ and the reproducibility note in experiments/README.md.
+const FIX = path.join(HERE, 'fixtures');
+const ctx = loadContext({
+  graphPath: path.join(FIX, 'waft-graph.json'),
+  corpus: JSON.parse(fs.readFileSync(path.join(FIX, 'waft-corpus.json'), 'utf8')),
+});
 const files = ctx.files;
 const inCorpus = new Set(files);
 

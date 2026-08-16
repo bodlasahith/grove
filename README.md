@@ -98,9 +98,11 @@ retrieval** for agent context, seeded from the *same* signal so the only variabl
 whether you follow grove's edges.
 
 Headline on waft (equal 1800-token budget, 8 gold questions): **code recall is a tie
-(50%/50%), but the "why-note hit rate" goes from 0% (vector) to 75% (graph)** — vector
+(44%/44%), but the "why-note hit rate" goes from 0% (vector) to 75% (graph)** — vector
 never surfaces the design note that explains a decision; grove reaches it via one
-`mentions` edge. See [`experiments/README.md`](experiments/README.md) and run:
+`mentions` edge. Runs against a pinned fixture (`experiments/fixtures/`), so it's
+reproducible regardless of the source repo's live tree. See
+[`experiments/README.md`](experiments/README.md) and run:
 
 ```bash
 node experiments/bench.mjs        # writes experiments/RESULTS.md
