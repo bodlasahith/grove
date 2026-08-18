@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::EXPENSE_POLICY.md","question":"How does registering a plugin under a route prefix produce an encapsulated child instance that can carry its own not-found handler separate from the parent?"},
+  {"note_id":"note::PROJECT_CHARTER.md","question":"How does the framework build a per-request child logger with a request-id binding and reject a user-supplied logger that is missing required log-level methods like info, error, or child?"},
+  {"note_id":"note::README.md","question":"How does the reply object choose a serializer and set the content type when sending a payload back to the client?"},
+  {"note_id":"note::docs/Guides/Benchmarking.md","question":"How can an async route handler return a plain object or a promise and have its resolved value automatically sent as the response?"},
+  {"note_id":"note::docs/Guides/Database.md","question":"What status code and JSON error body does the server return when the incoming request fails before the handler produces a response?"},
+  {"note_id":"note::docs/Guides/Delay-Accepting-Requests.md","question":"How can you supply your own HTTP server implementation via a server factory and run cleanup logic through close hooks when the server shuts down?"},
+  {"note_id":"note::docs/Guides/Detecting-When-Clients-Abort.md","question":"What happens to the onSend hook when a client's socket is destroyed in the middle of an in-flight request?"},
+  {"note_id":"note::docs/Guides/Ecosystem.md","question":"How does state saved in an onRequest hook using AsyncLocalStorage stay accessible from the route handler for that same request?"}
+]

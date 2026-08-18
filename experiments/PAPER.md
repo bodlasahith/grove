@@ -24,10 +24,13 @@ On a hand-labeled set of design questions (waft), grove and a strong TF-IDF base
 code recall (44%/44%), but grove surfaces the explaining design note on **75%** of questions
 versus the baseline's **0%**, at equal token budget. Scaled to **22 open-source repos across
 4 languages (125 questions)**, grove's code recall generalizes: it is **≥ the baseline on
-124 of 125 questions** (overall 13%→17%). We report two defects the study surfaced and
-fixed, and we are explicit about the central limitation: the *why-note* advantage is
-validated only on the small hand-labeled set, because the automated gold-labeling method
-cannot, by construction, test it.
+124 of 125 questions** (overall 13%→17%). Finally, using questions generated *independently*
+of the notes and **stratified by question↔note vocabulary overlap**, grove beats the baseline
+on why-note retrieval **42% vs 24%** overall, with the advantage concentrated exactly where
+the thesis predicts — the **low-overlap** stratum, where the baseline is at floor (**2%**)
+and grove reaches the note by edge (**17%**). We also report two defects the study surfaced
+and fixed. The honest boundary is now narrow: the effect is strongest for rationale/design
+notes, which are common in internal repos (waft) but rarer than usage docs in OSS.
 
 ---
 
@@ -169,12 +172,45 @@ By language (graph ≥ vector on recall in **all four**):
 **Reading.** grove's code-recall edge **generalizes**: it is ≥ the baseline on 124 of 125
 questions and leads in every language. Absolute recall is low because gold sets are broad
 (≤4 files) and questions are hard — but the benchmark is a *relative* comparison at equal
-budget, and grove essentially never loses. Why-note sits at **parity**, which §7 explains is
-the expected — and uninformative — outcome of this gold-labeling method.
+budget, and grove essentially never loses. Why-note sits at **parity**, which §6 shows is the
+expected — and uninformative — outcome of *this* gold-labeling method (questions drawn from
+the notes); §6 re-tests it with independent questions.
 
-## 6. Defects surfaced by the study (found and fixed)
+## 6. Study C — independent questions, stratified by overlap
 
-**6.1 Note suppression.** The first automated run showed graph *why-note* at 13% vs the
+Study B's why-note parity is an artifact of its gold-labeling: questions generated *from* a
+note share the note's vocabulary, so the baseline finds the note by cosine and grove's edge
+adds nothing measurable. To test grove's actual thesis — reaching a note the query does
+**not** lexically match — we regenerated all 125 questions from the **gold code** (a subagent
+reads the code, never the note), so question↔note overlap now varies naturally. For each
+(question, note) pair we measure **overlap** = fraction of the question's tokens present in
+the note's text, and stratify the why-note hit rate into terciles. `bench-strat.mjs`.
+
+| overlap stratum | n | range | why-note (vector / **graph**) |
+|---|---|---|---|
+| **LOW** | 41 | 0.00–0.36 | 2% / **17%** |
+| MED | 41 | 0.37–0.58 | 15% / **29%** |
+| HIGH | 43 | 0.58–0.93 | 53% / **79%** |
+| **overall** | 125 | — | 24% / **42%** |
+
+**Reading.** The prediction holds monotonically. Where the question shares almost no
+vocabulary with the note (**low** overlap — the exact condition grove is built for), the
+baseline is at floor (2%, it cannot cosine-rank a note whose words aren't in the query) while
+grove reaches the note by a `mentions` edge (17%, ~8×). As overlap rises the baseline
+recovers (it can now find the note directly) and the two converge upward, grove staying ahead
+throughout. Overall, on questions *independent of the notes*, grove nearly doubles the
+baseline's why-note rate (42% vs 24%). This is the at-scale confirmation of the thesis that
+Study B could not provide.
+
+**Honest bounds.** Absolute rates are below waft's 75% because (a) code-derived questions are
+less sharply "why"-shaped than hand-written design questions, and (b) OSS notes are mostly
+*usage* docs, whose vocabulary tracks the code (hence the large HIGH-overlap stratum) rather
+than *rationale* docs like waft's architecture review. grove's edge helps most precisely for
+rationale notes — common in internal/product repos, rarer in libraries.
+
+## 7. Defects surfaced by the study (found and fixed)
+
+**7.1 Note suppression.** The first automated run showed graph *why-note* at 13% vs the
 baseline's 54% — an inversion of waft. Root cause: `graphRetrieve` surfaced notes *only*
 when reached from activated code, never as a direct cosine hit, so a conceptual doc that
 itself best answered a query was structurally suppressed. Fix: notes also rank on their own
@@ -182,20 +218,20 @@ relevance (`max(direct, reach-from-code)`, §2.3 step 4). Result: pilot why-note
 **waft unchanged** (edge-reach still uniquely carries non-matching notes). grove is now ≥
 the baseline on why-note in both regimes.
 
-**6.2 Silent language exclusion.** The corpus filter in `retrieve.mjs` allowed only
+**7.2 Silent language exclusion.** The corpus filter in `retrieve.mjs` allowed only
 `ts/js/py/…`, excluding `.go`/`.rs` despite the linker supporting them — so cobra/gin/clap
 scored 0. Widening the filter (chunking/tokenizing is language-agnostic) recovered them, and
 grove then led on Go (33→43%) and matched on Rust. *A benchmark caught a shipped bug.*
 
-## 7. Threats to validity
+## 8. Threats to validity
 
-- **The scale study cannot test grove's core thesis.** Questions auto-generated *from* a
-  note share its vocabulary, so the baseline finds the note directly by cosine; grove's
-  unique value is the *opposite* case (a note that does **not** lexically match, reachable
-  only by an edge). Hence why-note parity at scale is "grove no longer suppresses what the
-  baseline finds," **not** evidence of edge-reach superiority. Only the hand-labeled waft set
-  (independent questions) tests the real thesis — and n=8. **This is the biggest open gap;**
-  §10 proposes the fix.
+- **Gold-labeling and the why-note thesis (largely resolved by Study C).** Study B's
+  questions are generated *from* the notes, so its why-note parity is uninformative about
+  edge-reach. Study C addresses this with code-derived questions stratified by overlap, and
+  confirms the thesis at scale (42% vs 24%; 17% vs 2% in the low-overlap stratum). Residual
+  caveat: even code-derived questions are LLM-written, and the effect is strongest for
+  rationale notes, which are rarer in OSS than usage docs — so the OSS absolute rates
+  understate the effect on rationale-doc-rich repos (cf. waft's 75%).
 - **Low absolute recall.** Broad multi-file gold + hard questions ⇒ 13–17% recall. Claims are
   strictly *relative* (grove vs. baseline at equal budget), never absolute.
 - **Lexical, not dense, baseline.** The baseline is TF-IDF, not a dense embedding model.
@@ -211,32 +247,35 @@ grove then led on Go (33→43%) and matched on Rust. *A benchmark caught a shipp
   (§9). The shipped tool wants live files; the *benchmark* pins a snapshot to stay
   reproducible.
 
-## 8. Reproducibility
+## 9. Reproducibility
 
 - **waft** is pinned: `experiments/fixtures/waft-graph.json` (the graph snapshot) +
   `waft-corpus.json` (all 125 files frozen from the commit that was HEAD at build time), so
   `node experiments/bench.mjs` is deterministic regardless of the live repo.
-- **Scale**: `experiments/pilot/{extract-candidates,bench-multi}.mjs` are repo-agnostic;
-  `results/` holds every generated candidate set, question set, and the aggregated
-  `pilot-results.json`. Built repos live in a scratch workspace (not committed) but rebuild
-  from the documented commands.
-- All figures trace to commits `90ff9e9` (Phase 1) → `f1ef1a4` (scale). No LLM-as-judge; all
-  metrics are deterministic set operations against gold.
+- **Scale (Studies B & C)**: `experiments/pilot/{extract-candidates,bench-multi,bench-strat}.mjs`
+  are repo-agnostic; `results/` holds every generated candidate set, both question sets
+  (`questions/` note-derived, `questions-code/` code-derived), and the aggregated
+  `pilot-results.json` / `strat-results.json`. Built repos live in a scratch workspace (not
+  committed) but rebuild from the documented commands.
+- All figures trace to commits `90ff9e9` (Phase 1) → the Study C commit. No LLM-as-judge; all
+  metrics are deterministic set operations against gold. (Questions are LLM-generated, but by
+  agents blind to the retrievers; question sets are committed verbatim.)
 
-## 9. Conclusion & future work
+## 10. Conclusion & future work
 
 Deterministic note→code linking plus seed-then-traverse retrieval delivers, at equal token
 budget, the explaining note that a strong lexical baseline structurally misses (waft:
 75% vs 0%), while matching or beating it on code recall broadly (22 repos, 4 languages,
-graph ≥ baseline on 124/125). The honest boundary: the *why-note* win is demonstrated only on
-a small independent-question set; the automated sweep validates recall, not the why-note
-thesis, by construction.
+graph ≥ baseline on 124/125). Study C closes the loop: on questions generated *independently*
+of the notes and stratified by vocabulary overlap, grove beats the baseline on why-note
+retrieval (42% vs 24%), and the advantage is largest exactly where the mechanism predicts —
+low overlap, 17% vs 2%. The remaining boundary is one of *degree*, not direction: the effect
+is strongest for rationale/design notes (common in internal repos, rarer in OSS libraries).
 
 **Future work, in priority order.**
-1. **Independent-question why-note test at scale.** Generate questions from a source *other*
-   than the notes — commit messages, PR/issue threads, changelog entries — so the question is
-   lexically independent of the note that explains the code. This is the one experiment that
-   would test grove's core thesis at scale; it is the natural next step.
+1. **Dense-embedding baseline** to complement TF-IDF and re-test both studies against a
+   non-lexical retriever.
 2. **Beyond markdown.** Add `.rst`/AsciiDoc note extraction to close the coverage gap.
-3. **Dense-embedding baseline** to complement TF-IDF.
+3. **Rationale-note stratification.** Classify notes as rationale vs. usage and report the
+   why-note effect on rationale notes specifically — where grove should help most.
 4. **Ablations** of seed count, edge weights, explainer cap, budget.

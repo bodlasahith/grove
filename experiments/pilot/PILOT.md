@@ -65,9 +65,12 @@ Post-fix, why-note is at parity across the 22 repos (52% vs 53%), **with zero ch
 waft** (still 44/44 recall, 0%/75% why-note — edge-reach still uniquely finds the
 non-matching notes). So grove is ≥ vector on why-note in *both* regimes.
 
-**Caveat:** the parity here is graph no longer *suppressing* notes vector finds — not proof
-of edge-reach superiority. A fair *at-scale* test of that needs questions lexically
-independent of the notes (e.g. from commit messages / issues).
+**Caveat (since resolved):** the parity here is graph no longer *suppressing* notes vector
+finds — not proof of edge-reach superiority. A fair at-scale test needs questions lexically
+independent of the notes — done in **Study C** (`bench-strat.mjs`, written up in
+[`../PAPER.md`](../PAPER.md) §6): with code-derived questions stratified by question↔note
+overlap, grove beats vector on why-note **42% vs 24%**, and **17% vs 2%** in the low-overlap
+stratum where only an edge can reach the note.
 
 ## Also surfaced (and fixed)
 

@@ -1,0 +1,10 @@
+[
+  {"note_id": "note::README.md", "question": "How does the library let me send a one-off HTTP request and get back a response object exposing the status code, headers, and decoded body, with both synchronous and asynchronous variants?"},
+  {"note_id": "note::docs/advanced/authentication.md", "question": "How does the client attach credentials to outgoing requests and handle a 401 challenge by re-sending the request with a computed authorization header?"},
+  {"note_id": "note::docs/advanced/clients.md", "question": "How can I create a reusable HTTP session that pools and keeps connections alive across requests and applies shared configuration to every request I send?"},
+  {"note_id": "note::docs/advanced/event-hooks.md", "question": "How can I register callbacks that run every time a request is about to be dispatched and every time a response is received?"},
+  {"note_id": "note::docs/advanced/extensions.md", "question": "How does the response expose transport-provided metadata like the HTTP protocol version and reason phrase through an untyped extras mapping?"},
+  {"note_id": "note::docs/advanced/proxies.md", "question": "How are proxy URLs validated by scheme and their embedded username and password credentials stripped out and captured for authenticating to the proxy?"},
+  {"note_id": "note::docs/advanced/ssl.md", "question": "How does the client let me enable, disable, or customize HTTPS server certificate verification when making secure requests?"},
+  {"note_id": "note::docs/advanced/text-encodings.md", "question": "How does the response decide which character encoding to use when decoding raw bytes into text, falling back to a configurable default or an autodetection callable when the Content-Type has no charset?"}
+]

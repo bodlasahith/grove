@@ -1,0 +1,10 @@
+[
+  {"note_id": "note::clap_complete_nushell/README.md", "question": "How can I attach a custom function to a specific argument so that it produces the completion candidates for that argument's values?"},
+  {"note_id": "note::clap_mangen/README.md", "question": "How does the library turn a command definition into a shell-specific completion script for shells like bash or elvish?"},
+  {"note_id": "note::examples/README.md", "question": "How are an application's defined arguments stored and looked up by their short flag, long flag, or positional index?"},
+  {"note_id": "note::examples/cargo-example-derive.md", "question": "How does the code enumerate every nested subcommand together with its full command-path bin name?"},
+  {"note_id": "note::examples/cargo-example.md", "question": "How does a command decide which display name or binary name to show, falling back to its plain name when neither is set?"},
+  {"note_id": "note::examples/demo.md", "question": "How can extra typed data be attached to and later retrieved from a command or argument, keyed by its type?"},
+  {"note_id": "note::examples/derive_ref/interop_tests.md", "question": "How can derived argument structs be mixed into a hand-built command and then extracted back out of the parsed matches?"},
+  {"note_id": "note::examples/escaped-positional-derive.md", "question": "What happens to arguments that appear after a bare double-dash separator when they are collected as positional values?"}
+]

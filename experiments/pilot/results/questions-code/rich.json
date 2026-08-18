@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::FAQ.md","question":"How does the library automatically detect and style patterns like numbers, URLs, and booleans in printed text, and how are colors resolved to the terminal's color system?"},
+  {"note_id":"note::README.cn.md","question":"How are progress bars with columns such as percentage and estimated time remaining rendered and refreshed live in the terminal?"},
+  {"note_id":"note::README.de-ch.md","question":"How does the library draw tables with box-drawing borders, headers, footers, and per-column alignment?"},
+  {"note_id":"note::README.de.md","question":"What does the top-level print helper do and how does it forward rich renderables to a shared console for output?"},
+  {"note_id":"note::README.es.md","question":"How is a single global console instance lazily created, reused across the package, and swapped out when reconfigured?"},
+  {"note_id":"note::README.fa.md","question":"How does wrapping a file or an iterable produce a live-updating progress display while its data is being read or consumed?"},
+  {"note_id":"note::README.fr.md","question":"How are cell contents measured and column widths computed so that a table fits within the available terminal width?"},
+  {"note_id":"note::README.hi.md","question":"How does the console determine the terminal's supported color capability and convert styles into ANSI escape sequences?"}
+]

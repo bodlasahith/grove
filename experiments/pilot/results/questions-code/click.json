@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::CHANGES.md","question":"How does the library strip ANSI color and style codes out of an interactive prompt when the destination stream cannot display them?"},
+  {"note_id":"note::docs/advanced.md","question":"How can a flag be evaluated before any required parameters and immediately halt further processing after its callback runs?"},
+  {"note_id":"note::docs/api.md","question":"How can I add a --version option whose printed text is produced by my own callback rather than the fixed built-in format?"},
+  {"note_id":"note::docs/arguments.md","question":"How can a positional parameter be configured to consume an arbitrary number of input values?"},
+  {"note_id":"note::docs/commands-and-groups.md","question":"How can helper code reach the currently active command context from anywhere without it being passed in as an argument?"},
+  {"note_id":"note::docs/commands.md","question":"How can a command supply dynamic tab-completion suggestions, optionally with help text, for one of its arguments?"},
+  {"note_id":"note::docs/complex.md","question":"How can a command group be extended so it resolves user-defined aliases and unambiguous abbreviations to the real subcommand?"},
+  {"note_id":"note::docs/documentation.md","question":"How is a subcommand's one-line short help derived from the first sentence of its docstring and truncated when too long?"}
+]

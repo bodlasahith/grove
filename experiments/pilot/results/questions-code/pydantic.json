@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::.agents/skills/pydantic/SKILL.md","question":"How can I run a custom function to check or transform a field's value after Pydantic's built-in validation of that field has run?"},
+  {"note_id":"note::README.md","question":"How does Pydantic coerce a string or raw bytes into a UUID and reject it when it doesn't match a required UUID version?"},
+  {"note_id":"note::docs/api/base_model.md","question":"How can I build a model instance directly from already-trusted data without running validation, as opposed to validating untrusted input into an instance?"},
+  {"note_id":"note::docs/api/config.md","question":"Where do I set model-wide behavior such as stripping whitespace on string fields, forbidding unknown input keys, or customizing the generated schema title?"},
+  {"note_id":"note::docs/api/experimental.md","question":"How can I compose an ordered chain of validation and transformation steps and combine several such chains with and/or logic?"},
+  {"note_id":"note::docs/api/fields.md","question":"How do I attach a default, an alias, and value constraints to a model field, and how are private attributes and computed fields declared?"},
+  {"note_id":"note::docs/api/json_schema.md","question":"How is a JSON Schema document generated from a model or an arbitrary type, and how can I customize what it emits?"},
+  {"note_id":"note::docs/api/pydantic_core.md","question":"How does the compiled serializer turn a validated object into JSON or a jsonable Python structure, and how are serialization failures reported?"}
+]

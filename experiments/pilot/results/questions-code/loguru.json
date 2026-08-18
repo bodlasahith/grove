@@ -1,0 +1,3 @@
+[
+  {"note_id":"note::README.md","question":"When an exception is logged, how does a sink control whether the traceback expands to show the actual values of local variables to aid debugging?"}
+]

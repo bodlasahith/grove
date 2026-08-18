@@ -1,0 +1,3 @@
+[
+  {"note_id":"note::README.md","question":"How does the library let me fire off a one-off GET or POST by HTTP method name without manually constructing a session, and how is that temporary session cleaned up afterward?"}
+]

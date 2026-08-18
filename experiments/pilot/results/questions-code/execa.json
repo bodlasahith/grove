@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::docs/bash.md","question":"How does the library run .cmd, .bat, or shebang scripts on Windows without a shell by resolving the executable through PATH and PATHEXT while escaping arguments to prevent command injection through cmd.exe?"},
+  {"note_id":"note::docs/binary.md","question":"What happens when you supply the input option together with a custom stdin target for a subprocess, both in async and sync execution?"},
+  {"note_id":"note::docs/debugging.md","question":"How does the verbose option control whether the command, duration, and subprocess output get logged to stderr?"},
+  {"note_id":"note::docs/errors.md","question":"How is the returned error instance constructed when a subprocess fails, and how is the originally thrown error preserved as a cause and identified as an execa error across realms?"},
+  {"note_id":"note::docs/execution.md","question":"What happens when you call a subprocess's kill method with an error argument, or rely on the delay after which it is forcefully terminated with SIGKILL?"},
+  {"note_id":"note::docs/input.md","question":"How are environment variables passed to a subprocess typed, and how can the parent process environment be replaced instead of extended?"},
+  {"note_id":"note::docs/ipc.md","question":"How can the parent or child process receive inter-process messages one at a time or as an async iterable, with support for filtering messages and stopping on disconnect?"},
+  {"note_id":"note::docs/lines.md","question":"How does the library map a numeric file descriptor to its stream name like stdout or stderr when choosing which output stream to read lines from?"}
+]

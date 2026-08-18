@@ -1,0 +1,9 @@
+[
+  {"note_id":"note::site/content/completions/_index.md","question":"How does the program get an automatic command that emits a completion script for bash, zsh, fish, or PowerShell, and why is that command hidden when the app has no other subcommands?"},
+  {"note_id":"note::site/content/completions/zsh.md","question":"How do I emit a zsh completion script for my command, with and without including descriptions, and write it either to a file or to an arbitrary writer?"},
+  {"note_id":"note::site/content/user_guide.md","question":"How can I constrain the number and validity of positional arguments a command accepts, and enforce rules like requiring a flag or making a set of flags mutually exclusive or required together?"},
+  {"note_id":"note::site/content/active_help.md","question":"How can a program inject guidance hints into the completion results shown to the user, and how is that feature turned off through an environment variable?"},
+  {"note_id":"note::site/content/docgen/md.md","question":"How do I generate Markdown documentation pages for a command tree where each page links to parent and child commands through a customizable link rewriter?"},
+  {"note_id":"note::site/content/docgen/rest.md","question":"How do I generate reStructuredText documentation for commands that includes cross-reference anchors and links pointing to other command pages?"},
+  {"note_id":"note::site/content/docgen/yaml.md","question":"How do I produce structured YAML documentation for a command that captures its name, options, and see-also references as machine-readable fields?"}
+]

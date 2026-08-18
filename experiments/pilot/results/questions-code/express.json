@@ -1,0 +1,3 @@
+[
+  {"note_id":"note::Readme.md","question":"What happens when a handler sets the response status to a non-integer or out-of-range value, and how does the framework reject those while still accepting codes like 700 or 900?"}
+]

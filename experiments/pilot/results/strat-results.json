@@ -1,0 +1,1006 @@
+{
+  "budget": 1800,
+  "n": 125,
+  "pairs": [
+    {
+      "repo": "commander",
+      "note": "docs/release-policy.md",
+      "overlap": 0,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "fastify",
+      "note": "docs/Guides/Benchmarking.md",
+      "overlap": 0,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "gin",
+      "note": "ginS/README.md",
+      "overlap": 0,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/config.md",
+      "overlap": 0,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/experimental.md",
+      "overlap": 0,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "zod",
+      "note": "packages/resolution/README.md",
+      "overlap": 0,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "fastify",
+      "note": "EXPENSE_POLICY.md",
+      "overlap": 0.06666666666666667,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/base_model.md",
+      "overlap": 0.07142857142857142,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "axios",
+      "note": "ECOSYSTEM.md",
+      "overlap": 0.07692307692307693,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "clap",
+      "note": "clap_mangen/README.md",
+      "overlap": 0.09090909090909091,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "clap",
+      "note": "examples/README.md",
+      "overlap": 0.09090909090909091,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "clap",
+      "note": "examples/cargo-example.md",
+      "overlap": 0.09090909090909091,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "express",
+      "note": "Readme.md",
+      "overlap": 0.1,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "clap",
+      "note": "clap_complete_nushell/README.md",
+      "overlap": 0.1111111111111111,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "axios",
+      "note": "COLLABORATOR_GUIDE.md",
+      "overlap": 0.13333333333333333,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "typer",
+      "note": "docs/reference/typer.md",
+      "overlap": 0.14285714285714285,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.6666666666666666
+    },
+    {
+      "repo": "rich",
+      "note": "README.es.md",
+      "overlap": 0.16666666666666666,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "rich",
+      "note": "README.hi.md",
+      "overlap": 0.18181818181818182,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "clap",
+      "note": "examples/demo.md",
+      "overlap": 0.2,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "marked",
+      "note": "man/marked.1.md",
+      "overlap": 0.2,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "fastify",
+      "note": "PROJECT_CHARTER.md",
+      "overlap": 0.21052631578947367,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "marked",
+      "note": "README.md",
+      "overlap": 0.2222222222222222,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/json_schema.md",
+      "overlap": 0.2222222222222222,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/browser.md",
+      "overlap": 0.2222222222222222,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "marked",
+      "note": "docs/broken.md",
+      "overlap": 0.26666666666666666,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "commander",
+      "note": "docs/terminology.md",
+      "overlap": 0.2727272727272727,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "gin",
+      "note": "README.md",
+      "overlap": 0.2857142857142857,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/tricks.md",
+      "overlap": 0.3,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/docgen/yaml.md",
+      "overlap": 0.3076923076923077,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "zod",
+      "note": "packages/docs-v3/MIGRATION.md",
+      "overlap": 0.3157894736842105,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "axios",
+      "note": "AGENTS.md",
+      "overlap": 0.3333333333333333,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "click",
+      "note": "docs/api.md",
+      "overlap": 0.3333333333333333,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "execa",
+      "note": "docs/binary.md",
+      "overlap": 0.3333333333333333,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "rich",
+      "note": "README.cn.md",
+      "overlap": 0.3333333333333333,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "rich",
+      "note": "README.fr.md",
+      "overlap": 0.3333333333333333,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "typer",
+      "note": "README.md",
+      "overlap": 0.3333333333333333,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/completions/zsh.md",
+      "overlap": 0.35714285714285715,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "clap",
+      "note": "examples/cargo-example-derive.md",
+      "overlap": 0.36363636363636365,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "clap",
+      "note": "examples/escaped-positional-derive.md",
+      "overlap": 0.36363636363636365,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "click",
+      "note": "docs/commands.md",
+      "overlap": 0.36363636363636365,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "pydantic",
+      "note": "README.md",
+      "overlap": 0.36363636363636365,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "flask",
+      "note": "README.md",
+      "overlap": 0.3684210526315789,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "axios",
+      "note": "docs/index.md",
+      "overlap": 0.375,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "fastify",
+      "note": "docs/Guides/Database.md",
+      "overlap": 0.38461538461538464,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "rich",
+      "note": "README.fa.md",
+      "overlap": 0.38461538461538464,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/examples.md",
+      "overlap": 0.38461538461538464,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "zod",
+      "note": "README.md",
+      "overlap": 0.38461538461538464,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "commander",
+      "note": "docs/parsing-and-hooks.md",
+      "overlap": 0.4,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "got",
+      "note": "documentation/1-promise.md",
+      "overlap": 0.4,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/fields.md",
+      "overlap": 0.4,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "rich",
+      "note": "README.de.md",
+      "overlap": 0.4,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "pydantic",
+      "note": "docs/api/pydantic_core.md",
+      "overlap": 0.4166666666666667,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "axios",
+      "note": "MIGRATION_GUIDE.md",
+      "overlap": 0.42105263157894735,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "commander",
+      "note": "docs/options-in-depth.md",
+      "overlap": 0.4375,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "requests",
+      "note": "README.md",
+      "overlap": 0.4444444444444444,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "fastify",
+      "note": "README.md",
+      "overlap": 0.45454545454545453,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "typer",
+      "note": "docs/reference/context.md",
+      "overlap": 0.45454545454545453,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "commander",
+      "note": "docs/deprecated.md",
+      "overlap": 0.46153846153846156,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "execa",
+      "note": "docs/execution.md",
+      "overlap": 0.46153846153846156,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "typer",
+      "note": "docs/reference/file_objects.md",
+      "overlap": 0.4666666666666667,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "marked",
+      "note": "docs/USING_ADVANCED.md",
+      "overlap": 0.47058823529411764,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "axios",
+      "note": "PRE_RELEASE_CHANGELOG.md",
+      "overlap": 0.5,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "clap",
+      "note": "examples/derive_ref/interop_tests.md",
+      "overlap": 0.5,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "commander",
+      "note": "docs/help-in-depth.md",
+      "overlap": 0.5,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "execa",
+      "note": "docs/errors.md",
+      "overlap": 0.5,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "got",
+      "note": "documentation/10-instances.md",
+      "overlap": 0.5,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/event-hooks.md",
+      "overlap": 0.5,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.6666666666666666
+    },
+    {
+      "repo": "rich",
+      "note": "README.de-ch.md",
+      "overlap": 0.5,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "typer",
+      "note": "docs/alternatives.md",
+      "overlap": 0.5,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "typer",
+      "note": "docs/index.md",
+      "overlap": 0.5,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "zod",
+      "note": "packages/docs-v3/blog/clerk-fellowship.md",
+      "overlap": 0.5,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "httpx",
+      "note": "README.md",
+      "overlap": 0.5238095238095238,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 1
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/proxies.md",
+      "overlap": 0.5384615384615384,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "rich",
+      "note": "FAQ.md",
+      "overlap": 0.5625,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "zod",
+      "note": "packages/docs-v3/ERROR_HANDLING.md",
+      "overlap": 0.5625,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "axios",
+      "note": "docs/pages/advanced/adapters.md",
+      "overlap": 0.5714285714285714,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/docgen/md.md",
+      "overlap": 0.5714285714285714,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "execa",
+      "note": "docs/lines.md",
+      "overlap": 0.5714285714285714,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "fastify",
+      "note": "docs/Guides/Delay-Accepting-Requests.md",
+      "overlap": 0.5714285714285714,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "marked",
+      "note": "docs/INDEX.md",
+      "overlap": 0.5714285714285714,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "zod",
+      "note": "CLAUDE.md",
+      "overlap": 0.5714285714285714,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "chalk",
+      "note": "readme.md",
+      "overlap": 0.5789473684210527,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "click",
+      "note": "docs/commands-and-groups.md",
+      "overlap": 0.5833333333333334,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "click",
+      "note": "docs/complex.md",
+      "overlap": 0.5833333333333334,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "fastify",
+      "note": "docs/Guides/Detecting-When-Clients-Abort.md",
+      "overlap": 0.6,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "got",
+      "note": "documentation/4-pagination.md",
+      "overlap": 0.6,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "fastify",
+      "note": "docs/Guides/Ecosystem.md",
+      "overlap": 0.6153846153846154,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "marked",
+      "note": "docs/demo/quickref.md",
+      "overlap": 0.6153846153846154,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "execa",
+      "note": "docs/bash.md",
+      "overlap": 0.6190476190476191,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "click",
+      "note": "docs/arguments.md",
+      "overlap": 0.625,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/active_help.md",
+      "overlap": 0.6428571428571429,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.6666666666666666
+    },
+    {
+      "repo": "loguru",
+      "note": "README.md",
+      "overlap": 0.6428571428571429,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "marked",
+      "note": "docs/USING_PRO.md",
+      "overlap": 0.6428571428571429,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/text-encodings.md",
+      "overlap": 0.6470588235294118,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.6666666666666666
+    },
+    {
+      "repo": "axios",
+      "note": "PRE_RELEASE_DOCS.md",
+      "overlap": 0.6666666666666666,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/docgen/rest.md",
+      "overlap": 0.6666666666666666,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 1
+    },
+    {
+      "repo": "got",
+      "note": "documentation/7-retry.md",
+      "overlap": 0.6666666666666666,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/clients.md",
+      "overlap": 0.6666666666666666,
+      "vHit": 1,
+      "gHit": 0,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/ssl.md",
+      "overlap": 0.6666666666666666,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0
+    },
+    {
+      "repo": "yargs",
+      "note": "README.md",
+      "overlap": 0.6666666666666666,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/typescript.md",
+      "overlap": 0.6666666666666666,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "marked",
+      "note": "test/specs/original/markdown_documentation_syntax.md",
+      "overlap": 0.6875,
+      "vHit": 1,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "gin",
+      "note": "docs/doc.md",
+      "overlap": 0.6923076923076923,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.75
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/authentication.md",
+      "overlap": 0.6923076923076923,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.75
+    },
+    {
+      "repo": "typer",
+      "note": "docs/features.md",
+      "overlap": 0.6923076923076923,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "zod",
+      "note": "AGENTS.md",
+      "overlap": 0.6923076923076923,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "execa",
+      "note": "docs/input.md",
+      "overlap": 0.7,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0
+    },
+    {
+      "repo": "got",
+      "note": "documentation/2-options.md",
+      "overlap": 0.7142857142857143,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "zod",
+      "note": ".claude/skills/triage/SKILL.md",
+      "overlap": 0.7647058823529411,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "click",
+      "note": "docs/advanced.md",
+      "overlap": 0.7692307692307693,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "execa",
+      "note": "docs/ipc.md",
+      "overlap": 0.7692307692307693,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/user_guide.md",
+      "overlap": 0.7777777777777778,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "ky",
+      "note": "readme.md",
+      "overlap": 0.7777777777777778,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "httpx",
+      "note": "docs/advanced/extensions.md",
+      "overlap": 0.8,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "got",
+      "note": "documentation/5-https.md",
+      "overlap": 0.8125,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "execa",
+      "note": "docs/debugging.md",
+      "overlap": 0.8181818181818182,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0
+    },
+    {
+      "repo": "typer",
+      "note": "docs/release-notes.md",
+      "overlap": 0.8181818181818182,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.3333333333333333
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/advanced.md",
+      "overlap": 0.8181818181818182,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0
+    },
+    {
+      "repo": "click",
+      "note": "docs/documentation.md",
+      "overlap": 0.8333333333333334,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0
+    },
+    {
+      "repo": "cobra",
+      "note": "site/content/completions/_index.md",
+      "overlap": 0.8333333333333334,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "click",
+      "note": "CHANGES.md",
+      "overlap": 0.8461538461538461,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0.25
+    },
+    {
+      "repo": "got",
+      "note": "documentation/3-streams.md",
+      "overlap": 0.8571428571428571,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.5
+    },
+    {
+      "repo": "got",
+      "note": "documentation/6-timeout.md",
+      "overlap": 0.8666666666666667,
+      "vHit": 0,
+      "gHit": 1,
+      "gRecall": 0
+    },
+    {
+      "repo": "pydantic",
+      "note": ".agents/skills/pydantic/SKILL.md",
+      "overlap": 0.9090909090909091,
+      "vHit": 0,
+      "gHit": 0,
+      "gRecall": 0
+    },
+    {
+      "repo": "yargs",
+      "note": "docs/api.md",
+      "overlap": 0.9333333333333333,
+      "vHit": 1,
+      "gHit": 1,
+      "gRecall": 0.25
+    }
+  ]
+}

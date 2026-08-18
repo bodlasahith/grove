@@ -1,0 +1,3 @@
+[
+  {"note_id": "note::README.md", "question": "When the command-line tool tries to load a module that raises an import error at import time or that defines more than one application instance, how does it decide which app to run or what error to surface?"}
+]

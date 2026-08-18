@@ -1,0 +1,9 @@
+[
+  {"note_id":"note::README.md","question":"How is a yargs instance constructed with runtime-specific platform support so it can parse arguments and build a help interface across environments like Node and Deno?"},
+  {"note_id":"note::docs/advanced.md","question":"How can I compose an application from modular subcommands, including loading a whole directory of nested command modules?"},
+  {"note_id":"note::docs/api.md","question":"Where are required-argument and command-count checks enforced, and where are Bash/Zsh/Fish shell completion scripts generated in the parsing flow?"},
+  {"note_id":"note::docs/browser.md","question":"How does yargs run in a browser where there is no filesystem, require, or process environment available?"},
+  {"note_id":"note::docs/examples.md","question":"How do I read short-flag values like -x and -y from parsed input and also collect the leftover non-option positional arguments?"},
+  {"note_id":"note::docs/tricks.md","question":"How do I declare several flags as booleans so their parsed values always come back as true or false?"},
+  {"note_id":"note::docs/typescript.md","question":"How is the parsed arguments object typed according to each option's declared type such as boolean, string, number, array, or count?"}
+]

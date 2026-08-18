@@ -1,0 +1,3 @@
+[
+  {"note_id":"note::readme.md","question":"How does the library let you chain and nest color and style calls so that inner styles are re-opened after an outer style's reset code and colors don't bleed across newlines?"}
+]

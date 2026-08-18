@@ -1,0 +1,3 @@
+[
+  {"note_id":"note::readme.md","question":"When a request fails, how does the client decide whether to retry it, apply backoff with jitter, and honor a server-provided retry-after timing header before giving up?"}
+]

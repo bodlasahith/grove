@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::README.md","question":"How can I get a markdown parser whose options and registered extensions stay isolated from the shared global parser, so changes in one script don't affect another?"},
+  {"note_id":"note::docs/INDEX.md","question":"When the command-line tool is run without an input file, a filename argument, or a string flag, where does it read the markdown to convert from?"},
+  {"note_id":"note::docs/USING_ADVANCED.md","question":"How are parsed tokens walked and turned into output HTML, including dispatching to custom renderer functions registered for specific token types during the parse loop?"},
+  {"note_id":"note::docs/USING_PRO.md","question":"How can I hook into the pipeline to transform the raw markdown string before it is tokenized and rewrite the produced HTML after rendering finishes?"},
+  {"note_id":"note::man/marked.1.md","question":"How does the top-level convenience function compile a markdown string through a shared default instance, and how are global default options applied across every call?"},
+  {"note_id":"note::test/specs/original/markdown_documentation_syntax.md","question":"How is the plain-text-only version of inline constructs like emphasis, links, code spans, and line breaks produced when a text-only rendering of tokens is needed?"},
+  {"note_id":"note::docs/broken.md","question":"How does the tokenizer handle nested and irregularly indented bullet list items, deciding where one list item ends and a sublist or following paragraph begins?"},
+  {"note_id":"note::docs/demo/quickref.md","question":"How are ATX-style headings with trailing hash marks recognized and how are bold and italic spans converted into their HTML tags?"}
+]

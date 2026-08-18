@@ -1,0 +1,5 @@
+[
+  {"note_id":"note::README.md","question":"How does the framework decide which deserializer to use when binding an incoming request body into a struct based on the HTTP method and the Content-Type header?"},
+  {"note_id":"note::docs/doc.md","question":"How can I register several routes that share a common URL prefix and the same set of middleware handlers together as a group?"},
+  {"note_id":"note::ginS/README.md","question":"What happens to the response status when a request fails to bind into a struct using the mandatory binding helpers versus the ones that just return an error?"}
+]

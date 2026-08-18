@@ -1,0 +1,8 @@
+[
+  {"note_id":"note::docs/deprecated.md","question":"How can I attach my own function to transform and validate an option's value so that invalid input is rejected by throwing an error?"},
+  {"note_id":"note::docs/help-in-depth.md","question":"How can I customize the formatting and styling of the generated help output, for example by subclassing the help renderer to change term padding or apply colors?"},
+  {"note_id":"note::docs/options-in-depth.md","question":"How does the parser decide the value of an option that optionally takes an argument or accepts multiple values, versus treating the following token as a positional command argument?"},
+  {"note_id":"note::docs/parsing-and-hooks.md","question":"How can I register callbacks that run before and after a command's action handler and before a subcommand is dispatched?"},
+  {"note_id":"note::docs/release-policy.md","question":"How does the library locate and spawn a standalone executable file when a subcommand is implemented as a separate program?"},
+  {"note_id":"note::docs/terminology.md","question":"How do I define a subcommand that takes a required positional argument and can be invoked under several alternate names?"}
+]

@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::README.md","question":"How can I attach a custom completion function to an option so that pressing TAB suggests candidate values each paired with a short help description?"},
+  {"note_id":"note::docs/alternatives.md","question":"How does the library turn a plain Python function that never imports it into a runnable command line program?"},
+  {"note_id":"note::docs/features.md","question":"Where are the shell-specific install scripts that enable TAB completion for bash, zsh, fish, and PowerShell defined?"},
+  {"note_id":"note::docs/index.md","question":"How do I build a nested tree of commands and subcommands by mounting one app underneath another?"},
+  {"note_id":"note::docs/reference/context.md","question":"How can a parameter's callback reach the current execution context and reject an invalid value by raising a parameter error?"},
+  {"note_id":"note::docs/reference/file_objects.md","question":"How do I declare a command parameter that hands my function an already-open file object for reading or writing in either text or binary mode?"},
+  {"note_id":"note::docs/reference/typer.md","question":"What happens when I both pass a callback to the app constructor and also decorate a function as the app's callback?"},
+  {"note_id":"note::docs/release-notes.md","question":"How is the epilog text in a command's help output formatted so it stays consistent with the rest of the help string?"}
+]

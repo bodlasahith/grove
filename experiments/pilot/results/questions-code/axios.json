@@ -1,0 +1,34 @@
+[
+  {
+    "note_id": "note::AGENTS.md",
+    "question": "How does axios store and look up HTTP headers case-insensitively and auto-generate shorthand accessor methods like setContentType or getAccept for well-known header names?"
+  },
+  {
+    "note_id": "note::COLLABORATOR_GUIDE.md",
+    "question": "What happens to an in-flight browser request when it is aborted through a cancel token or an AbortController signal, and how are the abort listeners unsubscribed afterward?"
+  },
+  {
+    "note_id": "note::ECOSYSTEM.md",
+    "question": "How does axios validate the types of configuration options and emit console warnings for deprecated transitional options or likely-misspelled option names?"
+  },
+  {
+    "note_id": "note::MIGRATION_GUIDE.md",
+    "question": "How is it verified that the same request methods, interceptors, adapters, and helper functions are exposed by the type declarations whether the library is loaded with a CommonJS require or an ESM import?"
+  },
+  {
+    "note_id": "note::PRE_RELEASE_CHANGELOG.md",
+    "question": "How does axios rate-limit how often a callback such as a progress handler fires to a maximum frequency while still guaranteeing the final pending invocation is flushed?"
+  },
+  {
+    "note_id": "note::PRE_RELEASE_DOCS.md",
+    "question": "How does axios convert multipart form fields with bracketed names like user[address][city] into a nested object while enforcing a maximum nesting depth and skipping unsafe keys?"
+  },
+  {
+    "note_id": "note::docs/index.md",
+    "question": "How does axios build and run the chain of request and response interceptors around dispatching a request, and how are the per-method shortcuts like get and post generated?"
+  },
+  {
+    "note_id": "note::docs/pages/advanced/adapters.md",
+    "question": "How does axios decide whether to fulfill or reject a request's promise based on the response's HTTP status code and the configured status-acceptance function?"
+  }
+]

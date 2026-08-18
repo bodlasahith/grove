@@ -1,0 +1,10 @@
+[
+  {"note_id":"note::documentation/1-promise.md","question":"How does the client decide at connection time whether to speak HTTP/2 or fall back to HTTP/1.1 for an HTTPS request?"},
+  {"note_id":"note::documentation/10-instances.md","question":"How are default options and handler chains merged together when deriving a new preconfigured client from an existing one?"},
+  {"note_id":"note::documentation/2-options.md","question":"What happens to an already-set configuration value when the same option is assigned again, and where is that replace-versus-merge behavior enforced?"},
+  {"note_id":"note::documentation/3-streams.md","question":"When a request stream is piped to a server response, how are the response headers copied, and why are the content-encoding and content-length headers dropped when the body was decompressed?"},
+  {"note_id":"note::documentation/4-pagination.md","question":"How does the client read the Link response header to discover the URL of the next page to fetch?"},
+  {"note_id":"note::documentation/5-https.md","question":"How can I configure TLS behavior for a request, such as rejecting invalid certificates, supplying a custom server-identity check, and setting the SNI server name?"},
+  {"note_id":"note::documentation/6-timeout.md","question":"How can I set separate time limits for the DNS lookup, TCP connect, TLS handshake, request send, and response-wait phases of a request?"},
+  {"note_id":"note::documentation/7-retry.md","question":"What dedicated error can I throw inside a hook to force the request to be retried regardless of the response status code?"}
+]
