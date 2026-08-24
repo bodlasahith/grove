@@ -62,6 +62,15 @@ node src/grove-query.mjs search connection
 Installed as bins (`npm link` or global install): `grove-link`, `grove-merge`,
 `grove-explain`, `grove-query`.
 
+## See it in 10 seconds
+
+```bash
+node experiments/demo.mjs      # same question, plain search vs grove, side by side
+```
+
+Both find the answer code; only grove also surfaces the design note explaining *why*.
+There's an interactive explainer + live demo in [`demo/`](demo/).
+
 ## Phase 2 — using grove in an agent workflow
 
 Phase 1 builds the graph; Phase 2 makes an agent actually *use* it. The winning

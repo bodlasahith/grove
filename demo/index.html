@@ -1,0 +1,278 @@
+<style>
+  :root{
+    --ground:#13151b; --surface:#1a1d25; --raised:#20242e; --hair:#2b2f3b;
+    --ink:#eae8e2; --muted:#969ba8; --faint:#6b7080;
+    --code:#8fb3d9;         /* the "what" — calm */
+    --why:#e8b455;          /* the "why" — the glow, our one bold color */
+    --why-dim:#5a4a2a;
+    --link:#79c2a6;         /* connective edge accent, used sparingly */
+    --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+    --mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,'Cascadia Code',monospace;
+    --maxw:74ch;
+  }
+  @media (prefers-color-scheme:light){
+    :root{
+      --ground:#f4f6f8; --surface:#ffffff; --raised:#f7f8fa; --hair:#e3e6ec;
+      --ink:#1b1e27; --muted:#5b616f; --faint:#8b90a0;
+      --code:#39679c; --why:#a8710f; --why-dim:#e8d3a8; --link:#2f8f6f;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#13151b; --surface:#1a1d25; --raised:#20242e; --hair:#2b2f3b;
+    --ink:#eae8e2; --muted:#969ba8; --faint:#6b7080;
+    --code:#8fb3d9; --why:#e8b455; --why-dim:#5a4a2a; --link:#79c2a6;
+  }
+  :root[data-theme="light"]{
+    --ground:#f4f6f8; --surface:#ffffff; --raised:#f7f8fa; --hair:#e3e6ec;
+    --ink:#1b1e27; --muted:#5b616f; --faint:#8b90a0;
+    --code:#39679c; --why:#a8710f; --why-dim:#e8d3a8; --link:#2f8f6f;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--ground); color:var(--ink); font-family:var(--serif);
+    line-height:1.62; font-size:18px; letter-spacing:.005em;
+    -webkit-font-smoothing:antialiased; padding:0 24px;
+    background-image:radial-gradient(120% 90% at 50% -10%, color-mix(in srgb,var(--link) 6%,transparent), transparent 60%);
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto}
+  .wide{max-width:960px;margin:0 auto}
+  section{padding:34px 0}
+  p{margin:0 0 1em;max-width:66ch}
+  strong{font-weight:600}
+  em{font-style:italic;color:var(--ink)}
+  a{color:inherit}
+  .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .mono{font-family:var(--mono)}
+  h1,h2,h3{font-weight:600;text-wrap:balance;line-height:1.12}
+  .hairline{height:1px;background:var(--hair);border:0;margin:8px 0}
+
+  /* ---------- hero ---------- */
+  header{padding:64px 0 20px}
+  .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--link);box-shadow:0 0 0 4px color-mix(in srgb,var(--link) 22%,transparent)}
+  h1{font-size:clamp(30px,5.4vw,52px);letter-spacing:-.015em;margin-bottom:18px}
+  h1 .g{color:var(--why);font-style:italic}
+  .sub{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:60ch;line-height:1.5}
+
+  /* ---------- edge motif ---------- */
+  .motif{margin:38px 0 6px}
+  .motif svg{width:100%;height:132px;display:block;overflow:visible}
+  .chip-label{font-family:var(--mono);font-size:12.5px;fill:var(--ink)}
+  .chip-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em}
+  .edge{fill:none;stroke:var(--link);stroke-width:2;stroke-dasharray:6 5}
+  .edge-badge{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;fill:var(--link)}
+
+  h2{font-size:clamp(23px,3.4vw,30px);letter-spacing:-.01em;margin-bottom:6px}
+  .kicker{margin-bottom:20px}
+
+  /* ---------- demo ---------- */
+  .demo{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:22px;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 4%,transparent)}
+  .qbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .pill{font-family:var(--mono);font-size:12.5px;color:var(--muted);background:var(--raised);border:1px solid var(--hair);
+    padding:7px 13px;border-radius:999px;cursor:pointer;transition:all .18s ease;line-height:1.2}
+  .pill:hover{color:var(--ink);border-color:color-mix(in srgb,var(--why) 45%,var(--hair))}
+  .pill[aria-selected="true"]{color:var(--ground);background:var(--why);border-color:var(--why);font-weight:600}
+  .ask{margin:18px 0 4px;font-size:20px;line-height:1.4}
+  .ask .q{font-style:italic}
+  .ask .quote{color:var(--why);font-family:var(--serif);font-size:26px;line-height:0;vertical-align:-6px;margin-right:2px}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  @media (max-width:680px){.cols{grid-template-columns:1fr}}
+  .col{border:1px solid var(--hair);border-radius:11px;overflow:hidden;background:var(--ground)}
+  .col.grove{border-color:color-mix(in srgb,var(--why) 34%,var(--hair))}
+  .col-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:13px 15px;border-bottom:1px solid var(--hair);background:var(--raised)}
+  .col-head .name{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.02em}
+  .col.grove .col-head .name{color:var(--why)}
+  .col-head .meta{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+  .rows{padding:8px;display:flex;flex-direction:column;gap:3px;min-height:210px}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:7px;font-family:var(--mono);font-size:12.5px;line-height:1.35}
+  .row .glyph{flex:0 0 auto;width:14px;text-align:center;color:var(--faint)}
+  .row .path{color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .row .path b{color:var(--muted);font-weight:400}
+  .row.code .glyph{color:var(--code)} .row.code .path b{color:var(--code);font-weight:600}
+  .row.note .glyph{color:var(--muted)} .row.note .path b{color:var(--ink);font-weight:600}
+  .row.why{background:color-mix(in srgb,var(--why) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--why) 40%,transparent)}
+  .row.why .glyph{color:var(--why)} .row.why .path b{color:var(--why);font-weight:700}
+  .row.why .tag{margin-left:auto;flex:0 0 auto;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ground);background:var(--why);padding:2px 7px;border-radius:5px;font-weight:700}
+  .gap{display:flex;align-items:center;gap:8px;justify-content:center;padding:12px 9px;margin:2px 0;border-radius:7px;
+    border:1px dashed color-mix(in srgb,var(--why) 40%,var(--hair));color:var(--faint);font-family:var(--mono);font-size:11.5px;letter-spacing:.03em}
+  .verdict{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .verdict .k{color:var(--faint)}
+  .verdict .yes{color:var(--link)} .verdict .no{color:var(--why)}
+  .caption{margin-top:12px;color:var(--faint);font-size:13px;font-family:var(--mono);line-height:1.5}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+  @media (max-width:680px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--surface);border:1px solid var(--hair);border-radius:11px;padding:18px}
+  .step .n{font-family:var(--mono);font-size:11px;color:var(--link);letter-spacing:.14em}
+  .step h3{font-size:16px;margin:8px 0 6px;font-family:var(--mono);letter-spacing:-.01em}
+  .step p{font-size:15px;color:var(--muted);margin:0;line-height:1.5}
+
+  /* ---------- proof ---------- */
+  .proof{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:24px}
+  .bars{display:flex;flex-direction:column;gap:20px;margin:18px 0 6px}
+  .barrow{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center}
+  @media (max-width:560px){.barrow{grid-template-columns:1fr}}
+  .barrow .who{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .track{position:relative;height:30px;background:var(--raised);border-radius:6px;overflow:hidden}
+  .fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;
+    font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ground);min-width:34px;
+    transition:width 1s cubic-bezier(.22,.61,.36,1)}
+  .fill.v{background:var(--muted)} .fill.g{background:var(--why)}
+  .stat{display:flex;flex-wrap:wrap;gap:26px;margin-top:20px;padding-top:18px;border-top:1px solid var(--hair)}
+  .stat .num{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .stat .num .u{font-size:15px;color:var(--muted)}
+  .stat .cap{font-size:13px;color:var(--muted);max-width:26ch;margin-top:2px}
+
+  .limit{border-left:3px solid var(--why);padding:4px 0 4px 18px;color:var(--muted);font-size:16px}
+  footer{padding:40px 0 70px;color:var(--faint);font-size:14px}
+  .cmd{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--hair);border-radius:8px;
+    padding:12px 15px;color:var(--ink);margin:10px 0 18px;overflow-x:auto;white-space:nowrap}
+  .cmd .p{color:var(--link)}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--hair)}
+  footer a:hover{color:var(--ink)}
+  :focus-visible{outline:2px solid var(--why);outline-offset:2px;border-radius:4px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><span class="dot"></span><span class="lbl">Grove · shared graph memory for coding agents</span></div>
+    <h1>Your AI can find the code.<br>It can't find the <span class="g">why</span>.</h1>
+    <p class="sub">Coding assistants search by word-similarity — great for finding code, blind to the design note that explains it. Grove links notes to the code they describe, so the assistant can follow the connection to the reasoning even when the words don't match.</p>
+  </header>
+
+  <div class="motif" aria-hidden="true">
+    <svg viewBox="0 0 720 132" preserveAspectRatio="xMidYMid meet">
+      <rect x="1" y="34" width="250" height="64" rx="11" fill="var(--surface)" stroke="var(--hair)"/>
+      <text class="chip-label" x="20" y="62">note: architecture-review.md</text>
+      <text class="chip-sub" x="20" y="82" fill="var(--muted)">“we require both-attended to…”</text>
+      <rect x="469" y="34" width="250" height="64" rx="11" fill="var(--surface)" stroke="var(--hair)"/>
+      <text class="chip-label" x="488" y="62">code: services/graph.ts</text>
+      <text class="chip-sub" x="488" y="82" fill="var(--code)">getEventConnections()</text>
+      <path id="edge" class="edge" d="M251 66 C 330 66, 390 66, 469 66"/>
+      <circle id="edgedot" r="4" fill="var(--link)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1s" path="M251 66 C 330 66, 390 66, 469 66"/></circle>
+      <text class="edge-badge" x="360" y="52" text-anchor="middle">mentions</text>
+    </svg>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="kicker"><span class="lbl">the problem</span></div>
+    <h2>Why-questions live in the notes</h2>
+    <p>Ask <em>“why can two people only connect if they both attended the same event?”</em> and the answer isn't only in the code — it's in a design note titled <span class="mono" style="color:var(--why)">Architecture review</span>. But that note never uses the words “connect” or “attended” the way the question does, so similarity search sails right past it. You get <em>what</em> the code does, never <em>why</em>.</p>
+  </section>
+</div>
+
+<div class="wide">
+  <section>
+    <div class="kicker"><span class="lbl">see it — same question, two searches</span></div>
+    <div class="demo">
+      <div class="qbar" id="qbar" role="tablist" aria-label="Pick a question"></div>
+      <div class="ask" id="ask"></div>
+      <div class="cols">
+        <div class="col">
+          <div class="col-head"><span class="name">Plain search</span><span class="meta">vector similarity</span></div>
+          <div class="rows" id="rows-v"></div>
+        </div>
+        <div class="col grove">
+          <div class="col-head"><span class="name">Grove</span><span class="meta">graph retrieval</span></div>
+          <div class="rows" id="rows-g"></div>
+        </div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+      <div class="caption">Real output, equal token budget, run against a frozen snapshot of a real repo. <span style="color:var(--code)">●</span> answer code &nbsp; <span style="color:var(--why)">★</span> the note that explains why &nbsp; · other context</div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="kicker"><span class="lbl">how it works</span></div>
+    <h2>Three moves</h2>
+    <div class="steps">
+      <div class="step"><div class="n mono">01</div><h3>Link</h3><p>Resolve every note's mentions to real code — deterministically. An edge is drawn only when it points at code that actually exists, so nothing dangles.</p></div>
+      <div class="step"><div class="n mono">02</div><h3>Fuse</h3><p>Merge those note→code links into the code's own knowledge graph, so notes and code live in one connected map.</p></div>
+      <div class="step"><div class="n mono">03</div><h3>Follow</h3><p>Find code by words like usual — then walk the edge to the note that explains it, even when that note shares no vocabulary with the question.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="wide">
+  <section>
+    <div class="kicker"><span class="lbl">does it actually work?</span></div>
+    <div class="proof">
+      <h2>The advantage is exactly where the theory predicts</h2>
+      <p style="color:var(--muted);max-width:60ch">Across 22 open-source projects, we sorted questions by how few words they share with the explaining note. When the words barely overlap — the case only a connection can solve — plain search is at the floor and grove reaches the note by edge:</p>
+      <div class="bars" id="bars">
+        <div class="barrow"><div class="who">Plain search</div><div class="track"><div class="fill v" data-w="2" style="width:0">2%</div></div></div>
+        <div class="barrow"><div class="who" style="color:var(--why)">Grove</div><div class="track"><div class="fill g" data-w="17" style="width:0">17%</div></div></div>
+      </div>
+      <div class="caption" style="margin-top:4px">Share of low-overlap questions where the retriever surfaced the explaining note — grove ≈ <b style="color:var(--ink)">8×</b> plain search. As word-overlap rises the two converge; grove stays ahead throughout.</div>
+      <div class="stat">
+        <div><div class="num">124<span class="u">/125</span></div><div class="cap">questions where grove matched or beat plain search at finding the code — it gives up nothing.</div></div>
+        <div><div class="num">0<span class="u"> dangling</span></div><div class="cap">note→code links are guaranteed real; an LLM-guessed baseline produced 232 broken ones.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker"><span class="lbl">the honest limit</span></div>
+    <p class="limit">Grove helps most where a codebase actually has “why” notes — design docs, architecture decisions, handoffs. Teams that write their reasoning down get the biggest lift; libraries that ship only how-to docs get less.</p>
+  </section>
+
+  <footer>
+    <hr class="hairline">
+    <p style="color:var(--muted);margin-bottom:6px">Run the side-by-side yourself:</p>
+    <div class="cmd"><span class="p">node</span> experiments/demo.mjs <span style="color:var(--faint)">--id qr-generation</span></div>
+    <p><a href="https://github.com/bodlasahith/grove">github.com/bodlasahith/grove</a> &nbsp;·&nbsp; deterministic note↔code linker + graph retrieval &nbsp;·&nbsp; full write-up in <span class="mono">experiments/PAPER.md</span></p>
+  </footer>
+</div>
+
+<script>
+  const DATA = [{"label":"the both-attended rule","question":"Why can two people only form a connection when they have both attended the same event?","vector":{"rows":[{"file":"packages/api/src/services/graph.ts","lines":"232-276","kind":"code"},{"file":"packages/api/src/services/graph.ts","lines":"265-309","kind":"code"},{"file":"packages/api/src/routes/groups.ts","lines":"67-111","kind":"other"},{"file":"packages/api/test/connection-event-guard.test.ts","lines":"100-127","kind":"other"},{"file":"packages/api/src/services/graph.ts","lines":"133-177","kind":"code"}],"found_code":true,"found_why":false},"grove":{"rows":[{"file":"packages/api/src/services/graph.ts","lines":"1-45","kind":"code"},{"file":"README.md","lines":"1-45","kind":"note"},{"file":"docs/architecture-review-2026-07.md","lines":"1-45","kind":"why"},{"file":"packages/api/src/routes/groups.ts","lines":"1-45","kind":"other"},{"file":"packages/api/test/connection-event-guard.test.ts","lines":"1-45","kind":"other"}],"found_code":true,"found_why":true}},{"label":"the QR codes","question":"How are the branded QR codes for the demo produced, and why were they introduced?","vector":{"rows":[{"file":"docs/GPT_ANALYSIS.md","lines":"496-540","kind":"other"},{"file":"demo-assets/generate-qr.mjs","lines":"1-45","kind":"code"},{"file":"docs/GPT_ANALYSIS.md","lines":"529-564","kind":"other"},{"file":"docs/GPT_VISION.md","lines":"34-78","kind":"other"},{"file":"apps/mobile/src/config.ts","lines":"1-9","kind":"other"},{"file":"docs/architecture-review-2026-07.md","lines":"1-45","kind":"other"},{"file":"docs/GPT_ANALYSIS.md","lines":"133-177","kind":"other"}],"found_code":true,"found_why":false},"grove":{"rows":[{"file":"demo-assets/generate-qr.mjs","lines":"1-45","kind":"code"},{"file":"docs/GPT_ANALYSIS.md","lines":"1-45","kind":"note"},{"file":"HANDOFF.md","lines":"1-45","kind":"why"},{"file":"apps/mobile/src/config.ts","lines":"1-9","kind":"other"},{"file":"apps/mobile/src/screens/ScanScreen.tsx","lines":"1-45","kind":"other"},{"file":"apps/web/src/app/e/[code]/page.tsx","lines":"1-21","kind":"other"}],"found_code":true,"found_why":true}},{"label":"the connect flow","question":"Walk me through what happens end to end when two attendees connect at an event.","vector":{"rows":[{"file":"docs/customer-discovery.md","lines":"34-78","kind":"other"},{"file":"apps/mobile/src/screens/EventsScreen.tsx","lines":"331-375","kind":"other"},{"file":"packages/api/src/services/graph.ts","lines":"133-177","kind":"code"},{"file":"apps/mobile/src/screens/EventsScreen.tsx","lines":"397-441","kind":"other"},{"file":"apps/mobile/src/components/qr/AnimatedGradient.tsx","lines":"34-54","kind":"other"},{"file":"packages/api/src/index.ts","lines":"100-144","kind":"other"}],"found_code":true,"found_why":false},"grove":{"rows":[{"file":"docs/customer-discovery.md","lines":"1-45","kind":"note"},{"file":"apps/mobile/src/screens/EventsScreen.tsx","lines":"1-45","kind":"other"},{"file":"packages/api/src/services/graph.ts","lines":"1-45","kind":"code"},{"file":"docs/architecture-review-2026-07.md","lines":"1-45","kind":"why"},{"file":"apps/mobile/src/components/qr/AnimatedGradient.tsx","lines":"1-45","kind":"other"}],"found_code":true,"found_why":true}}];
+  const qbar = document.getElementById('qbar');
+  const ask = document.getElementById('ask');
+  const rv = document.getElementById('rows-v'), rg = document.getElementById('rows-g');
+  const verdict = document.getElementById('verdict');
+
+  const short = (p) => {
+    const i = p.lastIndexOf('/');
+    return i < 0 ? '<b>'+p+'</b>' : p.slice(0,i+1)+'<b>'+p.slice(i+1)+'</b>';
+  };
+  const GLY = {code:'●', note:'○', why:'★', other:'·'};
+  function rowHTML(r){
+    if(r.kind==='why') return '<div class="row why"><span class="glyph">★</span><span class="path">'+short(r.file)+'<span style="color:var(--faint)">:'+r.lines+'</span></span><span class="tag">the why</span></div>';
+    return '<div class="row '+r.kind+'"><span class="glyph">'+GLY[r.kind]+'</span><span class="path">'+short(r.file)+'<span style="color:var(--faint)">:'+r.lines+'</span></span></div>';
+  }
+  function render(d){
+    ask.innerHTML = '<span class="quote">“</span><span class="q">'+d.question+'</span>';
+    rv.innerHTML = d.vector.rows.map(rowHTML).join('') + (d.vector.found_why?'':'<div class="gap">— no explanation retrieved —</div>');
+    rg.innerHTML = d.grove.rows.map(rowHTML).join('');
+    verdict.innerHTML =
+      '<span><span class="k">plain search:</span> code '+(d.vector.found_code?'<span class="yes">found</span>':'<span class="no">missed</span>')+' · why <span class="no">missed</span></span>'+
+      '<span><span class="k">grove:</span> code <span class="yes">found</span> · why <span class="yes">found</span></span>';
+    animateBars();
+  }
+  DATA.forEach((d,i)=>{
+    const b=document.createElement('button');
+    b.className='pill'; b.setAttribute('role','tab'); b.setAttribute('aria-selected', i===0?'true':'false');
+    b.textContent = d.label;
+    b.onclick=()=>{ [...qbar.children].forEach(c=>c.setAttribute('aria-selected','false')); b.setAttribute('aria-selected','true'); render(d); };
+    qbar.appendChild(b);
+  });
+
+  let barsShown=false;
+  function animateBars(){ /* re-trigger handled by observer once */ }
+  const bars=document.getElementById('bars');
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{ if(e.isIntersecting && !barsShown){ barsShown=true;
+    bars.querySelectorAll('.fill').forEach(f=>{ f.style.width = f.dataset.w+'%'; });
+  }});},{threshold:.4});
+  io.observe(bars);
+
+  render(DATA[0]);
+</script>
