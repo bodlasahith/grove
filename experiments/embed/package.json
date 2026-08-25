@@ -1,0 +1,7 @@
+{
+  "name": "grove-embed-experiment",
+  "private": true,
+  "type": "module",
+  "description": "Isolated dense-embedding baseline experiment (keeps grove core zero-dep).",
+  "dependencies": { "@huggingface/transformers": "^3.0.0" }
+}

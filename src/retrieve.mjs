@@ -123,10 +123,23 @@ function nodeChunk(ctx, node, { window = 45 } = {}) {
   return { file: rel, startLine: start + 1, endLine: end, text, tokens: estTokens(text) };
 }
 
+// All corpus chunks (45-line windows), cached on the ctx. Exposed so an alternate
+// retriever (e.g. a dense-embedding baseline) can score the *identical* chunks — the
+// only way a TF-IDF-vs-dense comparison is fair.
+export function corpusChunks(ctx) {
+  if (!ctx._chunks) {
+    const chunks = [];
+    for (const f of ctx.files) for (const c of chunkFile(ctx, f)) {
+      chunks.push({ file: c.file, startLine: c.startLine, endLine: c.endLine, text: c.text, tokens: c.tokens });
+    }
+    ctx._chunks = chunks;
+  }
+  return ctx._chunks;
+}
+
 // ---------- TF-IDF cosine (the shared seed signal + the vector baseline) ----------
 function buildIndex(ctx) {
-  const chunks = [];
-  for (const f of ctx.files) for (const c of chunkFile(ctx, f)) chunks.push(c);
+  const chunks = corpusChunks(ctx).map((c) => ({ ...c }));
   const df = new Map();
   for (const c of chunks) {
     c.tf = new Map();
@@ -185,13 +198,16 @@ const STRUCT = { contains: 0.6, calls: 0.7, imports_from: 0.5, method: 0.6, refe
 const EXPLAIN_REL = { mentions: 1.0, rationale_for: 0.9, cites: 0.7, references: 0.5, conceptually_related_to: 0.5 };
 const EXPLAINER = new Set(['note', 'document', 'rationale']);
 
-export function graphRetrieve(ctx, question, budget = 1800, { maxExplainers = 2 } = {}) {
+export function graphRetrieve(ctx, question, budget = 1800, { maxExplainers = 2, seedRanking = null } = {}) {
   const { byId, adj, nodesByFile } = ctx;
 
-  // seed: top lexically-relevant files by cosine (same signal as vector)
+  // seed: top relevant files. Default signal is TF-IDF cosine (same as the vector
+  // baseline); pass `seedRanking` (a [{file,score}] list sorted desc) to seed from a
+  // different signal — e.g. dense embeddings — isolating traversal as the only variable.
   const SEED_FILES = 8;
+  const ranking = seedRanking || scoredChunks(ctx, question);
   const seedFileScore = new Map();
-  for (const c of scoredChunks(ctx, question)) {
+  for (const c of ranking) {
     if (!seedFileScore.has(c.file)) seedFileScore.set(c.file, c.score * 10);
     if (seedFileScore.size >= SEED_FILES) break;
   }
