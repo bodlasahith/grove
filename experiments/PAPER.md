@@ -28,9 +28,12 @@ versus the baseline's **0%**, at equal token budget. Scaled to **22 open-source 
 of the notes and **stratified by question↔note vocabulary overlap**, grove beats the baseline
 on why-note retrieval **42% vs 24%** overall, with the advantage concentrated exactly where
 the thesis predicts — the **low-overlap** stratum, where the baseline is at floor (**2%**)
-and grove reaches the note by edge (**17%**). We also report two defects the study surfaced
-and fixed. The honest boundary is now narrow: the effect is strongest for rationale/design
-notes, which are common in internal repos (waft) but rarer than usage docs in OSS.
+and grove reaches the note by edge (**17%**). Swapping the lexical baseline for a **dense
+(semantic) embedding** retriever nearly doubles its code recall but leaves its why-note rate
+at **0%** — semantic similarity still cannot reach a rationale note — so grove's edge
+survives the stronger baseline. We also report two defects the study surfaced and fixed. The
+honest boundary is now narrow: the effect is strongest for rationale/design notes, common in
+internal repos (waft) but rarer than usage docs in OSS.
 
 ---
 
@@ -234,10 +237,24 @@ grove then led on Go (33→43%) and matched on Rust. *A benchmark caught a shipp
   understate the effect on rationale-doc-rich repos (cf. waft's 75%).
 - **Low absolute recall.** Broad multi-file gold + hard questions ⇒ 13–17% recall. Claims are
   strictly *relative* (grove vs. baseline at equal budget), never absolute.
-- **Lexical, not dense, baseline.** The baseline is TF-IDF, not a dense embedding model.
-  Dense embeddings would likely raise both sides on synonymy-heavy queries but do not provide
-  structural/edge reach; still, the comparison should be repeated against a dense retriever
-  before strong claims.
+- **Dense (semantic) baseline — tested; the why-note gap does not close.** The original
+  baseline was TF-IDF. Repeating Study A against a **dense-embedding** baseline
+  (`bge-small-en-v1.5`, local, embedding the *identical* chunks) gives, on waft (8 Q, 1800):
+
+  | method | code recall | why-note |
+  |---|---|---|
+  | tfidf | 44% | 0% |
+  | **dense** | **69%** | **0%** |
+  | grove·tfidf | 44% | 75% |
+  | grove·dense | **88%** | 50% |
+
+  Semantic search nearly doubles *code recall* (44→69%) — it is a genuinely stronger baseline
+  there — but it **still surfaces the rationale note 0% of the time**, because arguing *why*
+  a rule exists is semantically distant from asking *how the code behaves*. grove's edge
+  remains the only path to the note, even against embeddings; and dense-*seeded* grove gives
+  the best of both (88% recall + a note the baseline never finds). Residual: this is waft
+  (n=8, rich in rationale docs); a dense version of the at-scale stratified Study C is still
+  open (`experiments/embed/dense-strat.mjs` is ready; it needs the repo corpora re-embedded).
 - **Single configuration.** One budget family, top-8 seeds, fixed edge weights, ≤2 explainer
   slots. We report a budget sweep (§4) but not a full ablation of the constants.
 - **Coverage.** grove links **markdown only**; `.rst`/AsciiDoc/wiki notes are invisible (3 of
@@ -273,8 +290,10 @@ low overlap, 17% vs 2%. The remaining boundary is one of *degree*, not direction
 is strongest for rationale/design notes (common in internal repos, rarer in OSS libraries).
 
 **Future work, in priority order.**
-1. **Dense-embedding baseline** to complement TF-IDF and re-test both studies against a
-   non-lexical retriever.
+1. **Dense stratified test at scale.** The dense baseline is tested on waft (§8: semantic
+   search doubles recall but stays at 0% why-note); running the *stratified* Study C against
+   it across the 22 repos would confirm that at scale. The harness is ready
+   (`experiments/embed/dense-strat.mjs`); it needs the repo corpora re-embedded.
 2. **Beyond markdown.** Add `.rst`/AsciiDoc note extraction to close the coverage gap.
 3. **Rationale-note stratification.** Classify notes as rationale vs. usage and report the
    why-note effect on rationale notes specifically — where grove should help most.
