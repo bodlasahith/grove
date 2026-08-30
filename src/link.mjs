@@ -11,6 +11,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { buildCodeIndex, resolveMention } from './link-core.mjs';
 
 const [, , repoArg, graphArg, ...rest] = process.argv;
 if (!repoArg || !graphArg) {
@@ -22,29 +23,14 @@ const graphPath = path.resolve(graphArg);
 const outIdx = rest.indexOf('--out');
 const outPath = outIdx >= 0 ? path.resolve(rest[outIdx + 1]) : path.join(path.dirname(graphPath), 'grove.json');
 
-const CODE_EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.py', '.go', '.rs', '.java', '.sql', '.json']);
 const SKIP_DIRS = new Set(['node_modules', '.git', 'graphify-out', 'build', 'dist', '.next', 'ios', 'coverage']);
-// bare-symbol tokens too generic to trust as a code link on their own
-const STOP = new Set(['props','styles','state','type','types','data','name','id','value','index','config','error','result','key','item','list','node','edge','app','main','test','colors','color','theme']);
 
 // ---------- load code nodes from graphify graph.json ----------
 const graph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
 const codeNodes = graph.nodes.filter((n) => n.file_type === 'code');
 
-const bySymbol = new Map();   // normalized symbol -> [node]
-const byFileSuffix = [];      // { file, node } for endsWith matching (file-level nodes)
-const norm = (s) => s.toLowerCase().replace(/\(\)$/, '').replace(/[^a-z0-9_]/g, '');
-
-for (const n of codeNodes) {
-  const sym = norm(n.label || '');
-  if (sym) {
-    if (!bySymbol.has(sym)) bySymbol.set(sym, []);
-    bySymbol.get(sym).push(n);
-  }
-  if (n.source_file && (n.source_location === 'L1' || /\.[a-z]+$/i.test(n.label || ''))) {
-    byFileSuffix.push({ file: n.source_file.replace(/\\/g, '/'), node: n });
-  }
-}
+// resolution index (shared with the incremental write-back in note.mjs)
+const index = buildCodeIndex(codeNodes);
 const commOf = new Map(graph.nodes.map((n) => [n.id, n.community]));
 
 // ---------- collect markdown notes ----------
@@ -60,7 +46,7 @@ function walk(dir, acc = []) {
 }
 const notes = walk(repo);
 
-// ---------- mention extraction ----------
+// ---------- mention extraction (regexes live in link-core.mjs) ----------
 const RE_BACKTICK = /`([^`\n]{2,60})`/g;
 const RE_WIKILINK = /\[\[([^\]]{1,80})\]\]/g;
 const RE_PATH = /\b((?:[\w.-]+\/){1,}[\w.-]+\.[a-z]{1,5})(?::L?(\d+))?/gi;
@@ -69,6 +55,8 @@ const RE_PROSE = /\b([A-Za-z_][A-Za-z0-9_]{3,})\b/g;                            
 // a prose token is only trusted as a code mention if it's distinctive: has an internal
 // capital (camelCase/PascalCase) or is long-ish — never a plain short lowercase word.
 const distinctive = (t) => /[a-z][A-Z]/.test(t) || /^[A-Z][a-z]+[A-Z]/.test(t) || t.length >= 7;
+const bySymbol = index.bySymbol;
+const norm = (s) => s.toLowerCase().replace(/\(\)$/, '').replace(/[^a-z0-9_]/g, '');
 
 function relId(absFile) {
   return path.relative(repo, absFile).replace(/\\/g, '/');
@@ -81,27 +69,8 @@ function titleOf(text, absFile) {
   return m ? m[1].trim() : path.basename(absFile);
 }
 
-// resolve one raw mention string -> array of {node, rel, confidence, kind}
-function resolveMention(raw) {
-  const t = raw.trim();
-  // file / path mention
-  if (t.includes('/') || CODE_EXT.has(path.extname(t).toLowerCase())) {
-    const clean = t.replace(/^\.\//, '').split(/[)\s,]/)[0];
-    const hits = byFileSuffix.filter(({ file }) => file === clean || file.endsWith('/' + clean) || file.endsWith(clean));
-    // most specific (longest matching path) first, cap 2
-    hits.sort((a, b) => b.file.length - a.file.length);
-    return hits.slice(0, 2).map(({ node }) => ({ node, rel: 'mentions', confidence: 1.0, kind: 'file' }));
-  }
-  // symbol mention
-  const key = norm(t);
-  if (!key || key.length < 3 || STOP.has(key)) return [];
-  if (!/^[a-z_][a-z0-9_]*$/.test(key)) return []; // must look like an identifier
-  const hits = bySymbol.get(key);
-  if (!hits) return [];
-  // exact label match is confident; if many nodes share the symbol, keep the strongest few
-  const conf = hits.length === 1 ? 0.95 : 0.8;
-  return hits.slice(0, 3).map((node) => ({ node, rel: 'mentions', confidence: conf, kind: 'symbol' }));
-}
+// mention resolution (resolveMention) is imported from link-core.mjs, and takes the
+// index as its second arg — the batch loop below passes it in.
 
 // ---------- build the note layer ----------
 const noteNodes = [];
@@ -133,7 +102,7 @@ for (const abs of notes) {
 
   for (const c of candidates) {
     candidateCount++;
-    const res = resolveMention(c);
+    const res = resolveMention(c, index);
     if (res.length === 0) { unresolved++; continue; }
     for (const r of res) {
       const ekey = nid + '->' + r.node.id;

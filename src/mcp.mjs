@@ -8,6 +8,7 @@
 // Point it at a graph with the GROVE_GRAPH env var (or the tool's `graph` argument).
 
 import { loadContext, resolveGraphPath, graphRetrieve, vectorRetrieve, assemble } from './retrieve.mjs';
+import { appendNote } from './note.mjs';
 
 const PROTOCOL = '2024-11-05';
 
@@ -19,8 +20,14 @@ function ctxFor(graph, repoRoot) {
   if (!_ctx.has(key)) _ctx.set(key, loadContext({ graphPath, repoRoot }));
   return _ctx.get(key);
 }
+// a write-back mutates the graph on disk — drop any cached context for it so the next
+// grove_context read reflects the note we just captured.
+function invalidate(graph, repoRoot) {
+  const graphPath = resolveGraphPath(graph);
+  for (const k of [..._ctx.keys()]) if (k.startsWith(graphPath + '::')) _ctx.delete(k);
+}
 
-const TOOL = {
+const CONTEXT_TOOL = {
   name: 'grove_context',
   description: 'Fetch context for a question about the codebase by traversing grove\'s fused '
     + 'code+notes graph. Returns the answer code PLUS the design notes / rationale that explain '
@@ -39,7 +46,32 @@ const TOOL = {
   },
 };
 
-function callTool(args) {
+const NOTE_TOOL = {
+  name: 'grove_note',
+  description: 'Write back a design decision or rationale as a durable, graph-linked note. '
+    + 'Call this the moment you make or learn a NON-OBVIOUS choice — why an approach was taken, '
+    + 'why an alternative was rejected, a gotcha, a constraint — so grove_context can surface it '
+    + 'to your future self and the human. The note is linked to the exact code it is about via '
+    + '`files`/`symbols`, becomes retrievable immediately, and is a real markdown file in the repo. '
+    + 'Capture the WHY that is not evident from reading the code itself; do not log the obvious.',
+  inputSchema: {
+    type: 'object',
+    properties: {
+      title: { type: 'string', description: 'Short decision title, e.g. "Why retries use jittered backoff".' },
+      why: { type: 'string', description: 'The rationale — why this, why not the alternative, what breaks otherwise.' },
+      body: { type: 'string', description: 'Optional extra prose/context beyond the one-line why.' },
+      files: { type: 'array', items: { type: 'string' }, description: 'Repo-relative code files this decision is about (e.g. ["src/retry.ts"]). Used to link the note to code.' },
+      symbols: { type: 'array', items: { type: 'string' }, description: 'Function/class/symbol names this decision is about (e.g. ["backoff","withRetry"]).' },
+      graph: { type: 'string', description: 'Path to grove-graph.json (default: ./graphify-out/grove-graph.json, else $GROVE_GRAPH).' },
+      repo: { type: 'string', description: 'Repo root (default: inferred as parent of graphify-out/).' },
+    },
+    required: ['title', 'why'],
+  },
+};
+
+const TOOLS = [CONTEXT_TOOL, NOTE_TOOL];
+
+function callContext(args) {
   const question = (args.question || '').trim();
   if (!question) throw new Error('question is required');
   const ctx = ctxFor(args.graph, args.repo);
@@ -49,6 +81,25 @@ function callTool(args) {
     : graphRetrieve(ctx, question, budget);
   return assemble(result, { question });
 }
+
+function callNote(args) {
+  const title = (args.title || '').trim();
+  if (!title) throw new Error('title is required');
+  const refs = [...(args.files || []), ...(args.symbols || [])].map((s) => String(s).trim()).filter(Boolean);
+  let stamp; try { stamp = new Date().toISOString().slice(0, 10); } catch { stamp = null; }
+  const r = appendNote({ graphPath: args.graph, repoRoot: args.repo, title, why: args.why || '', body: args.body || '', refs, stamp });
+  invalidate(args.graph, args.repo); // next grove_context read sees the new note
+  if (!r.linked) {
+    return `Note written to ${r.file}, but NO code reference resolved, so it is not graph-linked yet. `
+      + `Re-capture with a \`files\` path or \`symbols\` name that exists in the code graph.`;
+  }
+  const lines = [`Captured "${title}" -> ${r.file}`, `Linked to ${r.edges} code node(s) (0 dangling):`];
+  for (const t of r.targets.slice(0, 8)) lines.push(`  · ${t.label}  [${t.file}]  (via \`${t.via}\`)`);
+  lines.push('It is retrievable now via grove_context.');
+  return lines.join('\n');
+}
+
+const HANDLERS = { grove_context: callContext, grove_note: callNote };
 
 // ---------- JSON-RPC dispatch ----------
 function handle(msg) {
@@ -60,11 +111,12 @@ function handle(msg) {
     case 'initialize':
       return reply({ protocolVersion: PROTOCOL, capabilities: { tools: {} }, serverInfo: { name: 'grove', version: '0.1.0' } });
     case 'tools/list':
-      return reply({ tools: [TOOL] });
+      return reply({ tools: TOOLS });
     case 'tools/call': {
-      if (params?.name !== TOOL.name) return fail(-32602, `unknown tool: ${params?.name}`);
+      const handler = HANDLERS[params?.name];
+      if (!handler) return fail(-32602, `unknown tool: ${params?.name}`);
       try {
-        return reply({ content: [{ type: 'text', text: callTool(params.arguments || {}) }] });
+        return reply({ content: [{ type: 'text', text: handler(params.arguments || {}) }] });
       } catch (e) {
         return reply({ content: [{ type: 'text', text: `grove error: ${e.message}` }], isError: true });
       }

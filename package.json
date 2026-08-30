@@ -9,6 +9,7 @@
     "grove-explain": "src/explain.mjs",
     "grove-query": "src/grove-query.mjs",
     "grove-context": "src/context.mjs",
+    "grove-note": "src/note.mjs",
     "grove-mcp": "src/mcp.mjs"
   },
   "scripts": {
@@ -17,6 +18,7 @@
     "explain": "node src/explain.mjs",
     "query": "node src/grove-query.mjs",
     "context": "node src/context.mjs",
+    "note": "node src/note.mjs",
     "mcp": "node src/mcp.mjs",
     "bench": "node experiments/bench.mjs"
   },

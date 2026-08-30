@@ -60,7 +60,7 @@ node src/grove-query.mjs search connection
 ```
 
 Installed as bins (`npm link` or global install): `grove-link`, `grove-merge`,
-`grove-explain`, `grove-query`.
+`grove-explain`, `grove-query`, `grove-context`, `grove-note`, `grove-mcp`.
 
 ## See it in 10 seconds
 
@@ -89,7 +89,7 @@ node src/context.mjs "how are QR codes generated" --budget 1200 --json
 Output is markdown: a **Code** section (the answer) and a **Why — notes & rationale**
 section (the design notes reached via grove's `mentions` edges).
 
-**MCP server — `grove_context` tool:** so an agent calls grove live, mid-session.
+**MCP server — `grove_context` + `grove_note` tools:** so an agent calls grove live, mid-session.
 
 ```bash
 claude mcp add grove -- node /Users/bsahith/Documents/grove/src/mcp.mjs
@@ -97,8 +97,35 @@ claude mcp add grove -- node /Users/bsahith/Documents/grove/src/mcp.mjs
 ```
 
 Zero dependencies — a minimal newline-delimited JSON-RPC loop (the MCP stdio transport).
-The tool takes `{ question, budget?, graph?, repo?, method? }` and returns the same
-assembled context the CLI prints.
+`grove_context` takes `{ question, budget?, graph?, repo?, method? }` and returns the same
+assembled context the CLI prints. `grove_note` (below) is the write-back tool.
+
+## Phase 3 — write-back: the agent grows the memory
+
+Retrieval only pays off if the *why* is written down. Phase 3 lets an agent (or you)
+**capture a decision the moment it's made**, so it's there for the next session:
+
+```bash
+node src/note.mjs "Why retries use jittered backoff" \
+  --why "Fixed-interval retries synchronized across clients and stampeded the DB; jitter spreads them out." \
+  --files src/retry.ts --symbols withRetry,backoff
+```
+
+This is the exact inverse of retrieval, and it reuses the **same deterministic resolver**
+as the batch linker (`src/link-core.mjs`), so a written-back note is linked by identical
+rules to a full rebuild — no drift. Concretely, `grove note`:
+
+1. writes a real markdown note to `.grove/notes/` (a file a human reads and git tracks),
+2. resolves its `--files`/`--symbols` to real code nodes — **only resolved mentions become
+   edges, 0 dangling** — and splices the note + edges straight into `grove-graph.json`,
+3. so it's retrievable in the **very next** `grove context` call, and picked up unchanged
+   on any future `link`/`merge` rebuild (it's just a `.md` file).
+
+As an MCP tool, `grove_note` takes `{ title, why, body?, files?, symbols?, graph?, repo? }`.
+Point an agent at it with a standing instruction like *"when you make a non-obvious
+decision, call grove_note to record the why"* — and grove stops being read-only memory and
+starts being a memory the agent **maintains**. See [`.grove/notes/`](.grove/notes/) for an
+example note this produced.
 
 ## Does the graph actually help? (the experiment)
 
@@ -128,5 +155,8 @@ graph ≥ vector on **124/125** questions (overall recall 13%→17%). See
 - **Phase 2** — `grove context` CLI + `grove_context` MCP tool over a shared retrieval core
   (`src/retrieve.mjs`); the experiment benchmarks that same core, so what we measure is
   what ships. Complete.
+- **Phase 3** — write-back: `grove note` CLI + `grove_note` MCP tool capture a decision as a
+  graph-linked note (via the shared `src/link-core.mjs` resolver, so incremental and full
+  rebuild stay identical). The agent maintains the memory, not just reads it. Complete.
 
 No runtime dependencies — plain Node ≥ 18.
