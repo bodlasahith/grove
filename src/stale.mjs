@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+// Grove — `grove stale`: audit which notes have drifted out of sync with the code they
+// explain. grove promises 0 dangling edges at build; this is the read-time companion —
+// it tells you which "why" notes may now be lying, before an agent trusts one.
+//
+//   grove stale                     # audit ./graphify-out/grove-graph.json (or $GROVE_GRAPH)
+//   grove stale --graph <g> --repo <dir> [--json] [--strict]
+//
+// --strict: exit 1 if any note is stale, 2 if any linked code is missing (for CI).
+
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { resolveGraphPath } from './retrieve.mjs';
+import { auditGraph } from './freshness.mjs';
+import path from 'node:path';
+
+function parseArgs(argv) {
+  const o = {};
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--graph') o.graph = argv[++i];
+    else if (a === '--repo') o.repo = argv[++i];
+    else if (a === '--json') o.json = true;
+    else if (a === '--strict') o.strict = true;
+  }
+  return o;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const opts = parseArgs(process.argv.slice(2));
+  let graphPath;
+  try { graphPath = resolveGraphPath(opts.graph); }
+  catch (e) { console.error('grove stale: ' + e.message); process.exit(1); }
+  const repoRoot = opts.repo ? path.resolve(opts.repo) : path.resolve(path.dirname(graphPath), '..');
+  const graph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
+
+  const { method, results } = auditGraph({ graph, repoRoot });
+  const missing = results.filter((r) => r.status === 'missing');
+  const stale = results.filter((r) => r.status === 'stale');
+  const unknown = results.filter((r) => r.status === 'unknown');
+  const fresh = results.filter((r) => r.status === 'fresh');
+
+  if (opts.json) {
+    console.log(JSON.stringify({ method, counts: { missing: missing.length, stale: stale.length, fresh: fresh.length, unknown: unknown.length }, results }, null, 2));
+  } else {
+    console.log(`\nGrove — note freshness   (${results.length} linked notes, via ${method})\n`);
+    if (missing.length) {
+      console.log(`✗ MISSING — linked code no longer exists (${missing.length}):`);
+      for (const r of missing) console.log(`    ${r.note}\n        gone: ${r.missing.join(', ')}`);
+      console.log('');
+    }
+    if (stale.length) {
+      console.log(`⚠ STALE — code changed since the note was written (${stale.length}):`);
+      for (const r of stale) console.log(`    ${r.note}\n        ${r.changed.map((c) => `${c.file} (${c.why})`).join('\n        ')}`);
+      console.log('');
+    }
+    if (unknown.length) console.log(`?  UNKNOWN — not in git, no reliable timestamp (${unknown.length})\n`);
+    console.log(`✓ FRESH — ${fresh.length} note${fresh.length === 1 ? '' : 's'} in sync with their linked code.`);
+    if (method === 'mtime') console.log(`\n  (no git repo detected — used file mtimes, which are less reliable. Commit for accurate results.)`);
+    if (stale.length || missing.length) console.log(`\n  Re-capture a stale note with \`grove note "<title>" --why "..." --files <file>\` to refresh it.`);
+  }
+
+  if (opts.strict) process.exit(missing.length ? 2 : stale.length ? 1 : 0);
+}

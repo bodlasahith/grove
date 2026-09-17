@@ -281,7 +281,10 @@ export function graphRetrieve(ctx, question, budget = 1800, { maxExplainers = 2,
 }
 
 // ---------- assemble retrieved chunks into agent-ready context ----------
-export function assemble(result, { question } = {}) {
+// `freshTags` (optional): Map<noteFile, string> of freshness annotations to append to a
+// note's heading (e.g. "⚠ may be stale …"). Computed by the caller (context.mjs / mcp.mjs)
+// so this core stays git-free and byte-identical for the benchmark, which never passes it.
+export function assemble(result, { question, freshTags = null } = {}) {
   const lines = [];
   if (question) lines.push(`# Context for: ${question}\n`);
   const notes = result.chunks.filter((c) => EXPLAINER.has(c.via));
@@ -290,8 +293,10 @@ export function assemble(result, { question } = {}) {
     if (!chunks.length) return;
     lines.push(`## ${title}`);
     for (const c of chunks) {
-      const tag = EXPLAINER.has(c.via) ? ` — ${c.via}${c.label ? `: ${c.label}` : ''}` : '';
-      lines.push(`\n### ${c.file}:${c.startLine}-${c.endLine}${tag}`);
+      const isNote = EXPLAINER.has(c.via);
+      const meta = isNote ? ` — ${c.via}${c.label ? `: ${c.label}` : ''}` : '';
+      const fresh = isNote && freshTags ? (freshTags.get(c.file) || '') : '';
+      lines.push(`\n### ${c.file}:${c.startLine}-${c.endLine}${meta}${fresh}`);
       lines.push('```');
       lines.push(c.text || '');
       lines.push('```');

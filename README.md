@@ -60,7 +60,7 @@ node src/grove-query.mjs search connection
 ```
 
 Installed as bins (`npm link` or global install): `grove-link`, `grove-merge`,
-`grove-explain`, `grove-query`, `grove-context`, `grove-note`, `grove-mcp`.
+`grove-explain`, `grove-query`, `grove-context`, `grove-note`, `grove-stale`, `grove-mcp`.
 
 ## See it in 10 seconds
 
@@ -158,5 +158,48 @@ graph ≥ vector on **124/125** questions (overall recall 13%→17%). See
 - **Phase 3** — write-back: `grove note` CLI + `grove_note` MCP tool capture a decision as a
   graph-linked note (via the shared `src/link-core.mjs` resolver, so incremental and full
   rebuild stay identical). The agent maintains the memory, not just reads it. Complete.
+- **Phase 4** — freshness: `grove stale` audit + inline staleness tags detect when a note's
+  linked code changed since the note was written, so stale rationale is flagged, not served
+  silently. Git-based (file-level last-commit time); falls back to mtime without git. Complete.
+
+## Phase 4 — Freshness: runtime staleness detection
+
+Grove guarantees 0 dangling edges at **build time** — a note only links to code that
+exists. But code evolves. Phase 4 extends that promise to **read time**: if a note's
+linked code changed since the note was written, the note may now explain code that no
+longer exists or has drifted. Serving stale rationale silently is worse than silence,
+so we detect it and flag it.
+
+**Staleness signal:** git. A note's *as-of* time is the last commit that touched the note
+file; a linked code file is "changed since" if its last commit is newer **or** it has
+uncommitted edits. File-level granularity (future versions can use git blame on a node's
+line range). Zero stored state — works on human-authored notes too. Falls back to mtime
+without git.
+
+**`grove stale` audit:**
+
+```bash
+node src/stale.mjs                  # audit all notes in the graph
+node src/stale.mjs --json           # machine-readable output
+node src/stale.mjs --strict         # exit 2 if any note is missing linked code,
+                                    # exit 1 if stale, 0 if fresh (for CI)
+```
+
+Output groups notes by freshness: fresh, stale (linked code changed), missing (linked
+code deleted), unknown (fallback to mtime, uncertain).
+
+**Inline freshness tags:** `grove context` and the MCP `grove_context` tool flag any
+surfaced note whose linked code drifted, so an agent doesn't trust stale rationale:
+
+```bash
+node src/context.mjs "why do connections require both people to have attended?"
+#
+# ### .grove/notes/why-connections-require-both.md:1-8 — note: Why connections require both
+# ⚠ may be stale — linked code changed since this note (src/connections.ts)
+#
+# Explanation text...
+```
+
+Use `--no-fresh` to disable the git check (useful in environments without git history).
 
 No runtime dependencies — plain Node ≥ 18.

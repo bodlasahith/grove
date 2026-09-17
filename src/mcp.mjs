@@ -9,6 +9,7 @@
 
 import { loadContext, resolveGraphPath, graphRetrieve, vectorRetrieve, assemble } from './retrieve.mjs';
 import { appendNote } from './note.mjs';
+import { freshnessFor, staleTag } from './freshness.mjs';
 
 const PROTOCOL = '2024-11-05';
 
@@ -79,7 +80,13 @@ function callContext(args) {
   const result = args.method === 'vector'
     ? vectorRetrieve(ctx, question, budget)
     : graphRetrieve(ctx, question, budget);
-  return assemble(result, { question });
+  // flag surfaced notes whose linked code has drifted, so the agent doesn't trust a stale "why"
+  let freshTags = null;
+  try {
+    const fresh = freshnessFor({ graph: ctx.graph, repoRoot: ctx.repoRoot, noteFiles: result.chunks.map((c) => c.file) });
+    if (fresh.size) freshTags = new Map([...fresh].map(([f, v]) => [f, staleTag(v)]));
+  } catch { /* no git / not resolvable — skip silently */ }
+  return assemble(result, { question, freshTags });
 }
 
 function callNote(args) {

@@ -13,11 +13,12 @@
 // --repo is inferred from the graph path (the parent of graphify-out/).
 
 import { loadContext, resolveGraphPath, graphRetrieve, vectorRetrieve, assemble } from './retrieve.mjs';
+import { freshnessFor, staleTag } from './freshness.mjs';
 
 // parse: value flags take the next arg; boolean flags stand alone; everything else is
 // part of the question (so an unquoted multi-word question still works).
 const VALUE_FLAGS = new Set(['--graph', '--repo', '--budget']);
-const BOOL_FLAGS = new Set(['--json', '--vector']);
+const BOOL_FLAGS = new Set(['--json', '--vector', '--no-fresh']);
 const opts = {}; const words = [];
 for (let i = 0; i < process.argv.length - 2; i++) {
   const a = process.argv[i + 2];
@@ -44,8 +45,22 @@ const result = has('vector')
   ? vectorRetrieve(ctx, question, budget)
   : graphRetrieve(ctx, question, budget);
 
+// freshness: flag any surfaced note whose linked code changed since the note was written
+// (default on; --no-fresh skips the git check). Only the notes actually returned are checked.
+let fresh = null;
+if (!has('no-fresh')) {
+  try {
+    fresh = freshnessFor({ graph: ctx.graph, repoRoot: ctx.repoRoot, noteFiles: result.chunks.map((c) => c.file) });
+  } catch { fresh = null; }
+}
+const freshTags = fresh && fresh.size ? new Map([...fresh].map(([f, v]) => [f, staleTag(v)])) : null;
+
 if (has('json')) {
-  console.log(JSON.stringify({ question, method: result.method, tokens: result.tokens, chunks: result.chunks }, null, 2));
+  const chunks = result.chunks.map((c) => {
+    const f = fresh && fresh.get(c.file);
+    return f && (f.status === 'stale' || f.status === 'missing') ? { ...c, freshness: f.status, changed: f.changed, missing: f.missing } : c;
+  });
+  console.log(JSON.stringify({ question, method: result.method, tokens: result.tokens, chunks }, null, 2));
 } else {
-  console.log(assemble(result, { question }));
+  console.log(assemble(result, { question, freshTags }));
 }
