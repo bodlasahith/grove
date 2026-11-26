@@ -3,11 +3,13 @@
 //   node grove-query.mjs neighbors <label>   -> code + NOTE neighbors of a node
 //   node grove-query.mjs explain   <substr>  -> notes that explain code matching substr
 //   node grove-query.mjs search    <term>    -> nodes whose label/file matches term
-// Graph path defaults to waft's grove-graph.json; override with GROVE_GRAPH env.
+// Graph path: ./graphify-out/grove-graph.json in the current repo, else $GROVE_GRAPH.
 
 import fs from 'node:fs';
+import { resolveGraphPath } from './retrieve.mjs';
 
-const GRAPH = process.env.GROVE_GRAPH || '/Users/bsahith/Documents/waft/graphify-out/grove-graph.json';
+let GRAPH;
+try { GRAPH = resolveGraphPath(); } catch (e) { console.error(`grove query: ${e.message}`); process.exit(1); }
 const [cmd, ...args] = process.argv.slice(2);
 const term = args.join(' ').toLowerCase();
 const g = JSON.parse(fs.readFileSync(GRAPH, 'utf8'));

@@ -4,7 +4,7 @@
 // notes/rationale that explain it. Zero dependencies — a minimal newline-delimited
 // JSON-RPC 2.0 loop over stdin/stdout, which is the MCP stdio transport.
 //
-// Register (Claude Code):  claude mcp add grove -- node /Users/bsahith/Documents/grove/src/mcp.mjs
+// Register (Claude Code), from the repo:  claude mcp add grove -- grove mcp
 // Point it at a graph with the GROVE_GRAPH env var (or the tool's `graph` argument).
 
 import { loadContext, resolveGraphPath, graphRetrieve, vectorRetrieve, assemble } from './retrieve.mjs';
