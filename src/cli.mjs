@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+// Grove — `grove <command>`: one entry point for every tool.
+//
+// Each subcommand runs the existing script unchanged (same args, same output), so the
+// per-tool bins (grove-context, grove-note, …) and `grove <cmd>` can't drift apart.
+// `grove build` is the only new behavior: graphify → link → merge in one step, which
+// is what a first-time user actually wants.
+//
+// Usage:
+//   grove build [repoDir]            build graphify-out/grove-graph.json for a repo
+//   grove context "<question>" ...   agent-ready context (code + the notes explaining it)
+//   grove note "<title>" --why ...   capture a decision as a graph-linked note
+//   grove stale [--strict]           flag notes whose linked code changed
+//   grove mcp                        stdio MCP server (grove_context, grove_note)
+//   grove link | merge | explain | query   lower-level pipeline + query tools
+
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SRC = path.dirname(fileURLToPath(import.meta.url));
+const COMMANDS = {
+  context: 'context.mjs', note: 'note.mjs', stale: 'stale.mjs', mcp: 'mcp.mjs',
+  link: 'link.mjs', merge: 'merge.mjs', explain: 'explain.mjs', query: 'grove-query.mjs',
+};
+
+const HELP = `grove — shared graph memory between you and your coding agent
+
+  grove build [repoDir]            build the graph for a repo (default: current dir)
+  grove context "<question>"       code + the design notes that explain it
+  grove note "<title>" --why "..." --files a.ts --symbols fn
+                                   record a decision as a graph-linked note
+  grove stale [--strict]           flag notes whose linked code changed since
+  grove mcp                        MCP server for Claude Code / other agents
+
+  lower level: grove link | merge | explain | query
+
+Requires graphify for 'build':  uv tool install graphifyy   (or: pipx install graphifyy)
+Docs: https://github.com/bodlasahith/grove`;
+
+function run(cmd, args, opts = {}) {
+  const r = spawnSync(cmd, args, { stdio: 'inherit', ...opts });
+  if (r.error) throw r.error;
+  return r.status ?? 1;
+}
+
+function build(repoArg = '.') {
+  const repo = path.resolve(repoArg);
+  if (!fs.existsSync(repo)) { console.error(`grove build: no such directory: ${repo}`); return 1; }
+  const out = path.join(repo, 'graphify-out');
+  const graph = path.join(out, 'graph.json');
+  const grove = path.join(out, 'grove.json');
+
+  console.error(`[grove build] 1/3 code graph (graphify --code-only, no LLM key needed)`);
+  let status;
+  try { status = run('graphify', [repo, '--code-only']); }
+  catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+    console.error('grove build: graphify not found. Install it with:\n'
+      + '  uv tool install graphifyy     (or: pipx install graphifyy)');
+    return 127;
+  }
+  if (status !== 0 || !fs.existsSync(graph)) { console.error('grove build: graphify failed'); return status || 1; }
+
+  console.error(`[grove build] 2/3 link notes to code (deterministic, 0 dangling)`);
+  status = run(process.execPath, [path.join(SRC, 'link.mjs'), repo, graph, '--out', grove], { stdio: ['inherit', 'ignore', 'inherit'] });
+  if (status !== 0) return status;
+
+  console.error(`[grove build] 3/3 fuse into one graph`);
+  status = run(process.execPath, [path.join(SRC, 'merge.mjs'), graph, grove]);
+  if (status !== 0) return status;
+
+  console.error(`\nready: ${path.join(out, 'grove-graph.json')}\ntry:   grove context "why does <something> work this way?"`);
+  return 0;
+}
+
+const [cmd, ...args] = process.argv.slice(2);
+if (!cmd || cmd === '-h' || cmd === '--help' || cmd === 'help') { console.log(HELP); process.exit(0); }
+if (cmd === '-v' || cmd === '--version') {
+  console.log(JSON.parse(fs.readFileSync(path.join(SRC, '..', 'package.json'), 'utf8')).version);
+  process.exit(0);
+}
+if (cmd === 'build') process.exit(build(args[0]));
+if (!COMMANDS[cmd]) { console.error(`grove: unknown command '${cmd}'\n\n${HELP}`); process.exit(1); }
+process.exit(run(process.execPath, [path.join(SRC, COMMANDS[cmd]), ...args]));

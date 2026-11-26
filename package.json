@@ -2,8 +2,25 @@
   "name": "grove",
   "version": "0.0.1",
   "type": "module",
-  "description": "Shared graph memory between a developer and their coding agent. Phase 1: deterministic note<->code linker.",
+  "description": "Shared graph memory between you and your coding agent: links your notes to the exact code they explain, so agents retrieve the why, not just the what.",
+  "license": "MIT",
+  "author": "Sahith Bodla",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bodlasahith/grove.git"
+  },
+  "keywords": [
+    "mcp",
+    "claude-code",
+    "coding-agent",
+    "knowledge-graph",
+    "agent-memory",
+    "context",
+    "rag",
+    "graphify"
+  ],
   "bin": {
+    "grove": "src/cli.mjs",
     "grove-link": "src/link.mjs",
     "grove-merge": "src/merge.mjs",
     "grove-explain": "src/explain.mjs",
@@ -13,6 +30,11 @@
     "grove-stale": "src/stale.mjs",
     "grove-mcp": "src/mcp.mjs"
   },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "link": "node src/link.mjs",
     "merge": "node src/merge.mjs",
@@ -24,5 +46,7 @@
     "mcp": "node src/mcp.mjs",
     "bench": "node experiments/bench.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

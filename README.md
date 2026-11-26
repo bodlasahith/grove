@@ -11,6 +11,39 @@ It sits on top of **graphify**, which already extracts a code graph (`graph.json
 real node ids, communities, and relations (`calls`, `contains`, `imports_from`,
 `rationale_for`, …). Grove adds the **note layer** and fuses it in.
 
+**Does it help?** On a pinned benchmark, plain vector search and grove find the answer
+code equally often (44% / 44%). But only grove surfaces the design note that explains
+*why* the code works that way: **0% → 75%**. That holds against dense embeddings too
+(semantic search: still 0%). [The experiment ↓](#does-the-graph-actually-help-the-experiment)
+
+## Quickstart
+
+Needs Node ≥ 18 and [graphify](https://pypi.org/project/graphifyy/) (builds the code
+graph; no LLM key needed for grove's use):
+
+```bash
+uv tool install graphifyy                    # or: pipx install graphifyy
+npm install -g github:bodlasahith/grove      # or prefix each command with: npx github:bodlasahith/grove
+
+cd your-repo
+grove build                                  # code graph + link your markdown notes → graphify-out/
+grove context "why do retries use jittered backoff?"
+```
+
+**Give it to Claude Code** (or any MCP client). From your repo:
+
+```bash
+claude mcp add grove -- grove mcp
+```
+
+The agent gets two tools: `grove_context` (code plus the notes that explain it) and
+`grove_note` (record a decision as a graph-linked note, so the next session knows *why*).
+Add a line to your `CLAUDE.md` like *"Call grove_note when you make a non-obvious
+decision."* With that, the agent keeps the memory up to date instead of only reading it.
+
+Other commands: `grove note`, `grove stale` (flags notes whose code changed since they were
+written), `grove --help`.
+
 ## The problem it fixes
 
 graphify's LLM pass links notes to code by *guessing* symbol ids. On the `waft` repo
@@ -39,9 +72,14 @@ repo markdown notes ──┘   (note layer)              ├─▶ merge.mjs �
 3. **`explain`** — reverse query: *"what notes explain this code?"*
 4. **`query`** — one-shot graph queries for an agent (via Bash): `neighbors` / `explain` / `search`.
 
-## Usage
+## Pipeline, step by step
+
+`grove build` runs these for you. Run them by hand to point at a graph somewhere else:
 
 ```bash
+# 0. code graph (graphify, no LLM key needed)
+graphify <repoDir> --code-only
+
 # 1. link notes to code (run from anywhere)
 node src/link.mjs <repoDir> <graph.json> [--out grove.json]
 #    e.g.
@@ -59,7 +97,7 @@ node src/grove-query.mjs explain graph.ts
 node src/grove-query.mjs search connection
 ```
 
-Installed as bins (`npm link` or global install): `grove-link`, `grove-merge`,
+Installed as bins: `grove` (dispatcher: `grove <cmd>`), plus `grove-link`, `grove-merge`,
 `grove-explain`, `grove-query`, `grove-context`, `grove-note`, `grove-stale`, `grove-mcp`.
 
 ## See it in 10 seconds
@@ -92,8 +130,8 @@ section (the design notes reached via grove's `mentions` edges).
 **MCP server — `grove_context` + `grove_note` tools:** so an agent calls grove live, mid-session.
 
 ```bash
-claude mcp add grove -- node /Users/bsahith/Documents/grove/src/mcp.mjs
-#   set GROVE_GRAPH, or pass `graph` in the tool call, to target a repo
+claude mcp add grove -- grove mcp      # run from the repo; or: -- node <path-to-grove>/src/mcp.mjs
+#   set GROVE_GRAPH, or pass `graph` in the tool call, to target a different repo
 ```
 
 Zero dependencies — a minimal newline-delimited JSON-RPC loop (the MCP stdio transport).

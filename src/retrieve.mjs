@@ -47,7 +47,7 @@ export function resolveGraphPath(explicit) {
   if (fs.existsSync(local)) return local;
   if (process.env.GROVE_GRAPH) return path.resolve(process.env.GROVE_GRAPH);
   throw new Error('no grove graph found. Pass --graph <grove-graph.json>, set $GROVE_GRAPH, '
-    + 'or run from a repo with graphify-out/grove-graph.json (build it: graphify . --code-only '
+    + 'or run from a repo with graphify-out/grove-graph.json (build it: grove build, or graphify . --code-only '
     + '&& grove-link . graphify-out/graph.json && grove-merge graphify-out/graph.json graphify-out/grove.json).');
 }
 
