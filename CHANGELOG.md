@@ -1,0 +1,19 @@
+# Changelog
+
+## 2026-12-06
+
+- Repo is public. Install from GitHub: `npx github:bodlasahith/grove --help`.
+
+## 2026-11-25
+
+- `grove` command: one entry point for every tool (`grove build`, `context`, `note`, `stale`, `mcp`, …).
+- `grove build`: graphify → link → merge in one step, with an install hint if graphify is missing.
+- README quickstart, including Claude Code MCP setup.
+- MIT license.
+- Fixed `grove query` defaulting to a hardcoded path.
+- `experiments/RESULTS.md` regenerated at the canonical 1800-token budget (recall 44/44, why-note 0% → 75%).
+
+## Earlier
+
+Phases 1–4 (linker, context CLI + MCP, write-back, freshness) and the benchmark studies:
+see the [README](README.md#status) and [`experiments/PAPER.md`](experiments/PAPER.md).

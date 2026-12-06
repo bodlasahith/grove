@@ -189,6 +189,8 @@ graph ≥ vector on **124/125** questions (overall recall 13%→17%). See
 
 ## Status
 
+What's next: [ROADMAP.md](ROADMAP.md). What shipped when: [CHANGELOG.md](CHANGELOG.md).
+
 - **Phase 1** — deterministic note↔code linker + merge + queries. Complete, validated on waft.
 - **Phase 2** — `grove context` CLI + `grove_context` MCP tool over a shared retrieval core
   (`src/retrieve.mjs`); the experiment benchmarks that same core, so what we measure is
