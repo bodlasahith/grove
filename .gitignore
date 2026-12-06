@@ -6,3 +6,4 @@ graphify-out/
 experiments/embed/.models/
 experiments/embed/.emb-cache/
 .claude/dashboard/
+.claude/loop.md
