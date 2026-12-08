@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07
+
+- `grove init`: one command to wire up your agent. It registers the MCP server in `.mcp.json` (other servers untouched) and adds a short `CLAUDE.md` block telling the agent to call `grove_context` first and `grove_note` on non-obvious decisions. Safe to re-run; `--dry-run` previews.
+
 ## 2026-12-06
 
 - Repo is public. Install from GitHub: `npx github:bodlasahith/grove --help`.

@@ -7,6 +7,7 @@
 // is what a first-time user actually wants.
 //
 // Usage:
+//   grove init [repoDir]             register the MCP server + CLAUDE.md snippet for agents
 //   grove build [repoDir]            build graphify-out/grove-graph.json for a repo
 //   grove context "<question>" ...   agent-ready context (code + the notes explaining it)
 //   grove note "<title>" --why ...   capture a decision as a graph-linked note
@@ -21,12 +22,13 @@ import { fileURLToPath } from 'node:url';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const COMMANDS = {
-  context: 'context.mjs', note: 'note.mjs', stale: 'stale.mjs', mcp: 'mcp.mjs',
+  init: 'init.mjs', context: 'context.mjs', note: 'note.mjs', stale: 'stale.mjs', mcp: 'mcp.mjs',
   link: 'link.mjs', merge: 'merge.mjs', explain: 'explain.mjs', query: 'grove-query.mjs',
 };
 
 const HELP = `grove — shared graph memory between you and your coding agent
 
+  grove init [repoDir]             set up agent access: .mcp.json + a CLAUDE.md snippet
   grove build [repoDir]            build the graph for a repo (default: current dir)
   grove context "<question>"       code + the design notes that explain it
   grove note "<title>" --why "..." --files a.ts --symbols fn

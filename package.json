@@ -28,6 +28,7 @@
     "grove-context": "src/context.mjs",
     "grove-note": "src/note.mjs",
     "grove-stale": "src/stale.mjs",
+    "grove-init": "src/init.mjs",
     "grove-mcp": "src/mcp.mjs"
   },
   "files": [

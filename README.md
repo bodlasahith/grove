@@ -33,13 +33,16 @@ grove context "why do retries use jittered backoff?"
 **Give it to Claude Code** (or any MCP client). From your repo:
 
 ```bash
-claude mcp add grove -- grove mcp
+grove init        # writes .mcp.json (registers the MCP server) + a CLAUDE.md snippet
 ```
+
+Or register by hand: `claude mcp add grove -- grove mcp`.
 
 The agent gets two tools: `grove_context` (code plus the notes that explain it) and
 `grove_note` (record a decision as a graph-linked note, so the next session knows *why*).
-Add a line to your `CLAUDE.md` like *"Call grove_note when you make a non-obvious
-decision."* With that, the agent keeps the memory up to date instead of only reading it.
+`grove init` also adds a short block to `CLAUDE.md` (between `<!-- grove:start/end -->` markers,
+safe to re-run) telling the agent to call `grove_context` first and `grove_note` on non-obvious
+decisions, so it keeps the memory up to date instead of only reading it. `--dry-run` previews.
 
 Other commands: `grove note`, `grove stale` (flags notes whose code changed since they were
 written), `grove --help`.
