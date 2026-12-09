@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08
+
+- `grove build --update`: after editing code, refresh the graph incrementally (graphify's no-LLM `update`) and re-link your notes, instead of a full rebuild. Falls back to a full build if there is no graph yet; add `--force` after deleting code.
+
 ## 2026-12-07
 
 - `grove init`: one command to wire up your agent. It registers the MCP server in `.mcp.json` (other servers untouched) and adds a short `CLAUDE.md` block telling the agent to call `grove_context` first and `grove_note` on non-obvious decisions. Safe to re-run; `--dry-run` previews.

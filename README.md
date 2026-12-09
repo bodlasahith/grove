@@ -27,6 +27,7 @@ npm install -g github:bodlasahith/grove      # or prefix each command with: npx 
 
 cd your-repo
 grove build                                  # code graph + link your markdown notes → graphify-out/
+grove build --update                         # after code changes: re-extract only what changed, re-link notes
 grove context "why do retries use jittered backoff?"
 ```
 

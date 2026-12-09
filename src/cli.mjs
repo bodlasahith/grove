@@ -8,7 +8,7 @@
 //
 // Usage:
 //   grove init [repoDir]             register the MCP server + CLAUDE.md snippet for agents
-//   grove build [repoDir]            build graphify-out/grove-graph.json for a repo
+//   grove build [repoDir] [--update] build graphify-out/grove-graph.json (--update = incremental)
 //   grove context "<question>" ...   agent-ready context (code + the notes explaining it)
 //   grove note "<title>" --why ...   capture a decision as a graph-linked note
 //   grove stale [--strict]           flag notes whose linked code changed
@@ -29,7 +29,8 @@ const COMMANDS = {
 const HELP = `grove — shared graph memory between you and your coding agent
 
   grove init [repoDir]             set up agent access: .mcp.json + a CLAUDE.md snippet
-  grove build [repoDir]            build the graph for a repo (default: current dir)
+  grove build [repoDir] [--update] build the graph for a repo (default: current dir);
+                                   --update re-extracts only changed code (add --force after deleting code)
   grove context "<question>"       code + the design notes that explain it
   grove note "<title>" --why "..." --files a.ts --symbols fn
                                    record a decision as a graph-linked note
@@ -47,16 +48,27 @@ function run(cmd, args, opts = {}) {
   return r.status ?? 1;
 }
 
-function build(repoArg = '.') {
+function build(argv = []) {
+  const update = argv.includes('--update');
+  const force = argv.includes('--force');
+  const repoArg = argv.find((a) => !a.startsWith('--')) || '.';
   const repo = path.resolve(repoArg);
   if (!fs.existsSync(repo)) { console.error(`grove build: no such directory: ${repo}`); return 1; }
   const out = path.join(repo, 'graphify-out');
   const graph = path.join(out, 'graph.json');
   const grove = path.join(out, 'grove.json');
 
-  console.error(`[grove build] 1/3 code graph (graphify --code-only, no LLM key needed)`);
+  // --update: re-extract only what changed via `graphify update` (no LLM). Needs an existing
+  // graph, so on a first build we fall back to the full run.
+  const incremental = update && fs.existsSync(graph);
+  if (update && !incremental) console.error('[grove build] no existing graph; doing a full build');
+  console.error(incremental
+    ? `[grove build] 1/3 code graph (graphify update, incremental, no LLM key needed)`
+    : `[grove build] 1/3 code graph (graphify --code-only, no LLM key needed)`);
   let status;
-  try { status = run('graphify', [repo, '--code-only']); }
+  try {
+    status = run('graphify', incremental ? ['update', repo, ...(force ? ['--force'] : [])] : [repo, '--code-only']);
+  }
   catch (e) {
     if (e.code !== 'ENOENT') throw e;
     console.error('grove build: graphify not found. Install it with:\n'
@@ -83,6 +95,6 @@ if (cmd === '-v' || cmd === '--version') {
   console.log(JSON.parse(fs.readFileSync(path.join(SRC, '..', 'package.json'), 'utf8')).version);
   process.exit(0);
 }
-if (cmd === 'build') process.exit(build(args[0]));
+if (cmd === 'build') process.exit(build(args));
 if (!COMMANDS[cmd]) { console.error(`grove: unknown command '${cmd}'\n\n${HELP}`); process.exit(1); }
 process.exit(run(process.execPath, [path.join(SRC, COMMANDS[cmd]), ...args]));
