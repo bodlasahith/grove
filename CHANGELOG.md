@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09
+
+- CI example: `examples/grove-stale.yml` is a ready-to-copy GitHub Action that builds the graph and runs `grove stale --strict`, so a PR fails when a design note has drifted from its code (exit 1 stale, 2 missing code).
+
 ## 2026-12-08
 
 - `grove build --update`: after editing code, refresh the graph incrementally (graphify's no-LLM `update`) and re-link your notes, instead of a full rebuild. Falls back to a full build if there is no graph yet; add `--force` after deleting code.

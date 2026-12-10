@@ -48,6 +48,10 @@ decisions, so it keeps the memory up to date instead of only reading it. `--dry-
 Other commands: `grove note`, `grove stale` (flags notes whose code changed since they were
 written), `grove --help`.
 
+**In CI:** `grove stale --strict` exits 1 if any note is stale and 2 if linked code is missing.
+Copy [`examples/grove-stale.yml`](examples/grove-stale.yml) to `.github/workflows/` to fail the
+build on drift (it needs `fetch-depth: 0`, since staleness is read from git history).
+
 ## The problem it fixes
 
 graphify's LLM pass links notes to code by *guessing* symbol ids. On the `waft` repo

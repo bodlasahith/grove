@@ -5,7 +5,6 @@ Have a use case that should jump the queue? [Open an issue](https://github.com/b
 
 ## Next
 
-- [ ] **CI example** — a GitHub Action that runs `grove stale --strict` so stale notes fail the build.
 - [ ] **`.rst` / `.txt` notes** — Python projects keep docs in reStructuredText; grove only links markdown today.
 - [ ] **Terminal demo** — a 30-second recording of `grove build` + `grove context` for the README.
 - [ ] **Dense baseline at scale** — run the stratified embedding comparison across the 22-repo set

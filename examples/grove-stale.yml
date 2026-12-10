@@ -1,0 +1,27 @@
+# Grove — CI example: fail the build when a "why" note has drifted from the code it explains.
+#
+# Copy to .github/workflows/grove-stale.yml in your repo.
+#   exit 1 = a note is stale (its linked code changed after the note)
+#   exit 2 = a note links to code that no longer exists
+name: grove-stale
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  stale-notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # staleness is read from git history; a shallow clone can't see it
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install graphifyy
+      - run: npx --yes github:bodlasahith/grove build
+      - run: npx --yes github:bodlasahith/grove stale --strict
