@@ -11,7 +11,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildCodeIndex, resolveMention } from './link-core.mjs';
+import { buildCodeIndex, resolveMention, isNoteFile } from './link-core.mjs';
 
 const [, , repoArg, graphArg, ...rest] = process.argv;
 if (!repoArg || !graphArg) {
@@ -38,7 +38,7 @@ function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.isDirectory()) {
       if (!SKIP_DIRS.has(e.name)) walk(path.join(dir, e.name), acc);
-    } else if (e.name.toLowerCase().endsWith('.md')) {
+    } else if (isNoteFile(e.name)) {
       acc.push(path.join(dir, e.name));
     }
   }
@@ -66,7 +66,10 @@ function noteId(absFile) {
 }
 function titleOf(text, absFile) {
   const m = text.match(/^#\s+(.+)$/m);
-  return m ? m[1].trim() : path.basename(absFile);
+  if (m) return m[1].trim();
+  // reStructuredText: a title is a line underlined (and optionally overlined) by punctuation
+  const r = text.match(/^([^\s=\-~^"'`#*+:.][^\n]{0,100})\n([=\-~^"'`#*+:.])\2{2,}\s*$/m);
+  return r ? r[1].trim() : path.basename(absFile);
 }
 
 // mention resolution (resolveMention) is imported from link-core.mjs, and takes the

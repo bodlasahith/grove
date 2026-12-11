@@ -15,6 +15,15 @@ export const CODE_EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.py', '.
 // bare-symbol tokens too generic to trust as a code link on their own
 export const STOP = new Set(['props', 'styles', 'state', 'type', 'types', 'data', 'name', 'id', 'value', 'index', 'config', 'error', 'result', 'key', 'item', 'list', 'node', 'edge', 'app', 'main', 'test', 'colors', 'color', 'theme']);
 
+// Which files count as notes: markdown, reStructuredText, plain text. A .txt is skipped
+// when it is clearly tooling, not prose (requirements.txt, CMakeLists.txt, robots.txt, ...).
+const NOISE_TXT = /^(requirements.*|constraints.*|cmakelists|robots|license.*|licence.*|copying|manifest|sources|dependency_links|top_level|entry_points|pip-.*)\.txt$/i;
+export function isNoteFile(name) {
+  const n = name.toLowerCase();
+  if (n.endsWith('.md') || n.endsWith('.rst')) return true;
+  return n.endsWith('.txt') && !NOISE_TXT.test(n);
+}
+
 export const norm = (s) => s.toLowerCase().replace(/\(\)$/, '').replace(/[^a-z0-9_]/g, '');
 
 // a prose token is only trusted as a code mention if it's distinctive: has an internal

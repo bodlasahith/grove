@@ -74,7 +74,7 @@ export function loadContext({ graphPath, repoRoot, corpus = null } = {}) {
   for (const n of graph.nodes) {
     // code + note extensions grove understands (kept in sync with link.mjs CODE_EXT;
     // chunking/tokenizing is language-agnostic, so widening this is safe)
-    if (n.source_file && /\.(ts|tsx|js|jsx|mjs|cjs|py|go|rs|java|rb|php|c|cc|cpp|h|hpp|cs|kt|swift|scala|sql|json|md)$/i.test(n.source_file)) {
+    if (n.source_file && /\.(ts|tsx|js|jsx|mjs|cjs|py|go|rs|java|rb|php|c|cc|cpp|h|hpp|cs|kt|swift|scala|sql|json|md|rst|txt)$/i.test(n.source_file)) {
       push(nodesByFile, n.source_file, n);
       files.add(n.source_file);
     }

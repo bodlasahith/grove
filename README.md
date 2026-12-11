@@ -2,7 +2,7 @@
 
 **Shared graph memory between a developer and their coding agent.**
 
-Grove turns your repo's markdown notes into first-class nodes in a code knowledge
+Grove turns your repo's markdown (and `.rst` / `.txt`) notes into first-class nodes in a code knowledge
 graph, linked to the exact code they talk about — so an agent fetching context gets the
 *why* (design notes, rationale, handoffs) alongside the *what* (the code), by following
 graph edges instead of hoping a vector search shares vocabulary with the question.

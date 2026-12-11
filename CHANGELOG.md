@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10
+
+- `.rst` and `.txt` notes: grove now links reStructuredText and plain-text docs (common in Python projects) to code the same way as markdown, with rst titles picked up. Tooling files like `requirements.txt` and `robots.txt` are ignored.
+
 ## 2026-12-09
 
 - CI example: `examples/grove-stale.yml` is a ready-to-copy GitHub Action that builds the graph and runs `grove stale --strict`, so a PR fails when a design note has drifted from its code (exit 1 stale, 2 missing code).
