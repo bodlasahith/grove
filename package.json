@@ -45,9 +45,15 @@
     "note": "node src/note.mjs",
     "stale": "node src/stale.mjs",
     "mcp": "node src/mcp.mjs",
-    "bench": "node experiments/bench.mjs"
+    "bench": "node experiments/bench.mjs",
+    "prepublishOnly": "node scripts/prepublish-check.mjs",
+    "check": "node scripts/prepublish-check.mjs"
   },
   "engines": {
     "node": ">=18"
+  },
+  "homepage": "https://github.com/bodlasahith/grove#readme",
+  "bugs": {
+    "url": "https://github.com/bodlasahith/grove/issues"
   }
 }

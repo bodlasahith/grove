@@ -9,6 +9,7 @@ Have a use case that should jump the queue? [Open an issue](https://github.com/b
 - [ ] **Dense baseline at scale** — run the stratified embedding comparison across the 22-repo set
       (`experiments/embed/dense-strat.mjs`).
 - [ ] **npm package** — publish under an available name (`grove` is taken) so `npx <name>` works.
+      Pre-publish checks are done (`npm run check`); remaining: pick a name and `npm publish` (needs the maintainer's npm login).
 
 ## Done
 

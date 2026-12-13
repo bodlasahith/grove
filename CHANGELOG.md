@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12
+
+- npm publish prep (first slice): `npm run check` / `prepublishOnly` verifies every `bin` exists, is executable and has a shebang, that every import in `src/` ships in the package, and that `grove --version` works, so a broken release can't go out. Added `homepage` and `bugs` to package.json. No change to CLI behavior.
+
 ## 2026-12-10
 
 - `.rst` and `.txt` notes: grove now links reStructuredText and plain-text docs (common in Python projects) to code the same way as markdown, with rst titles picked up. Tooling files like `requirements.txt` and `robots.txt` are ignored.
