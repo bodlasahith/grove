@@ -11,6 +11,11 @@ Have a use case that should jump the queue? [Open an issue](https://github.com/b
 - [ ] **npm package** — publish under an available name (`grove` is taken) so `npx <name>` works.
       Pre-publish checks are done (`npm run check`); remaining: pick a name and `npm publish` (needs the maintainer's npm login).
 
+## Blocked on the maintainer
+
+All three "Next" items need something an unattended run doesn't have (a screen recording, the 22-repo
+embedding workspace, an npm login). Until then the daily loop ships small, self-contained improvements.
+
 ## Done
 
 See [CHANGELOG.md](CHANGELOG.md).

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13
+
+- `grove doctor`: one command that checks your setup (Node version, graphify installed, graph built and not older than your last commit, agent wired up in `.mcp.json` and `CLAUDE.md`) and prints the exact fix for anything wrong. Read-only; exits 1 if something needs fixing.
+
 ## 2026-12-12
 
 - npm publish prep (first slice): `npm run check` / `prepublishOnly` verifies every `bin` exists, is executable and has a shebang, that every import in `src/` ships in the package, and that `grove --version` works, so a broken release can't go out. Added `homepage` and `bugs` to package.json. No change to CLI behavior.

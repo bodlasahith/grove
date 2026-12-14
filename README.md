@@ -48,6 +48,9 @@ decisions, so it keeps the memory up to date instead of only reading it. `--dry-
 Other commands: `grove note`, `grove stale` (flags notes whose code changed since they were
 written), `grove --help`.
 
+**Something not working?** `grove doctor` checks Node, graphify, the built graph, `.mcp.json` and
+the `CLAUDE.md` block, and prints the exact fix for each problem (read-only).
+
 **In CI:** `grove stale --strict` exits 1 if any note is stale and 2 if linked code is missing.
 Copy [`examples/grove-stale.yml`](examples/grove-stale.yml) to `.github/workflows/` to fail the
 build on drift (it needs `fetch-depth: 0`, since staleness is read from git history).
