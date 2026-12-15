@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14
+
+- New MCP tool `grove_stale`: an agent can now ask which design notes have drifted from the code they explain (code changed since the note was written, or the code is gone) before trusting an old "why", and is told to re-capture them with `grove_note`. Same check as `grove stale`, no CLI change.
+
 ## 2026-12-13
 
 - `grove doctor`: one command that checks your setup (Node version, graphify installed, graph built and not older than your last commit, agent wired up in `.mcp.json` and `CLAUDE.md`) and prints the exact fix for anything wrong. Read-only; exits 1 if something needs fixing.

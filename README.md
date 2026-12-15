@@ -39,8 +39,9 @@ grove init        # writes .mcp.json (registers the MCP server) + a CLAUDE.md sn
 
 Or register by hand: `claude mcp add grove -- grove mcp`.
 
-The agent gets two tools: `grove_context` (code plus the notes that explain it) and
-`grove_note` (record a decision as a graph-linked note, so the next session knows *why*).
+The agent gets three tools: `grove_context` (code plus the notes that explain it),
+`grove_note` (record a decision as a graph-linked note, so the next session knows *why*) and
+`grove_stale` (which notes have drifted from their code, so it doesn't trust an outdated *why*).
 `grove init` also adds a short block to `CLAUDE.md` (between `<!-- grove:start/end -->` markers,
 safe to re-run) telling the agent to call `grove_context` first and `grove_note` on non-obvious
 decisions, so it keeps the memory up to date instead of only reading it. `--dry-run` previews.
@@ -138,7 +139,7 @@ node src/context.mjs "how are QR codes generated" --budget 1200 --json
 Output is markdown: a **Code** section (the answer) and a **Why — notes & rationale**
 section (the design notes reached via grove's `mentions` edges).
 
-**MCP server — `grove_context` + `grove_note` tools:** so an agent calls grove live, mid-session.
+**MCP server — `grove_context`, `grove_note` + `grove_stale` tools:** so an agent calls grove live, mid-session.
 
 ```bash
 claude mcp add grove -- grove mcp      # run from the repo; or: -- node <path-to-grove>/src/mcp.mjs

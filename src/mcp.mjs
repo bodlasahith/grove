@@ -9,7 +9,9 @@
 
 import { loadContext, resolveGraphPath, graphRetrieve, vectorRetrieve, assemble } from './retrieve.mjs';
 import { appendNote } from './note.mjs';
-import { freshnessFor, staleTag } from './freshness.mjs';
+import { freshnessFor, staleTag, auditGraph } from './freshness.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const PROTOCOL = '2024-11-05';
 
@@ -70,7 +72,22 @@ const NOTE_TOOL = {
   },
 };
 
-const TOOLS = [CONTEXT_TOOL, NOTE_TOOL];
+const STALE_TOOL = {
+  name: 'grove_stale',
+  description: 'Audit which design notes have drifted out of sync with the code they explain '
+    + '(code changed since the note was written, or the linked code no longer exists). Call this '
+    + 'before trusting or building on an older "why" note, or after a refactor, to know which '
+    + 'notes to re-capture with grove_note. Same check as `grove stale`.',
+  inputSchema: {
+    type: 'object',
+    properties: {
+      graph: { type: 'string', description: 'Path to grove-graph.json (default: ./graphify-out/grove-graph.json, else $GROVE_GRAPH).' },
+      repo: { type: 'string', description: 'Repo root (default: inferred as parent of graphify-out/).' },
+    },
+  },
+};
+
+const TOOLS = [CONTEXT_TOOL, NOTE_TOOL, STALE_TOOL];
 
 function callContext(args) {
   const question = (args.question || '').trim();
@@ -106,7 +123,22 @@ function callNote(args) {
   return lines.join('\n');
 }
 
-const HANDLERS = { grove_context: callContext, grove_note: callNote };
+function callStale(args) {
+  const graphPath = resolveGraphPath(args.graph);
+  const repoRoot = args.repo ? path.resolve(args.repo) : path.resolve(path.dirname(graphPath), '..');
+  // read fresh from disk: notes may have been written since any cached context was loaded
+  const graph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
+  const { results } = auditGraph({ graph, repoRoot });
+  const by = (s) => results.filter((r) => r.status === s);
+  const missing = by('missing'), stale = by('stale'), fresh = by('fresh'), unknown = by('unknown');
+  const lines = [`${results.length} linked notes: ${fresh.length} fresh, ${stale.length} stale, ${missing.length} missing code, ${unknown.length} unknown.`];
+  for (const r of missing) lines.push(`MISSING  ${r.note} — gone: ${r.missing.join(', ')}`);
+  for (const r of stale) lines.push(`STALE    ${r.note} — ${r.changed.map((c) => `${c.file} (${c.why})`).join('; ')}`);
+  if (stale.length || missing.length) lines.push('Re-capture a drifted note with grove_note (same title, current rationale) to refresh it.');
+  return lines.join('\n');
+}
+
+const HANDLERS = { grove_context: callContext, grove_note: callNote, grove_stale: callStale };
 
 // ---------- JSON-RPC dispatch ----------
 function handle(msg) {
