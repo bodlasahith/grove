@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15
+
+- `grove stats`: a one-screen summary of your built graph (code nodes, notes, note→code edges) that also re-checks grove's 0-dangling-edges promise against the actual file, and lists any notes that link to no code (so won't show up in `grove context`). Exit 1 if an edge dangles; `--json` for scripts.
+
 ## 2026-12-14
 
 - New MCP tool `grove_stale`: an agent can now ask which design notes have drifted from the code they explain (code changed since the note was written, or the code is gone) before trusting an old "why", and is told to re-capture them with `grove_note`. Same check as `grove stale`, no CLI change.

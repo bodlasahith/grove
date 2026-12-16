@@ -12,6 +12,7 @@
 //   grove context "<question>" ...   agent-ready context (code + the notes explaining it)
 //   grove note "<title>" --why ...   capture a decision as a graph-linked note
 //   grove stale [--strict]           flag notes whose linked code changed
+//   grove stats [--json]             graph summary + live 0-dangling-edges check
 //   grove mcp                        stdio MCP server (grove_context, grove_note)
 //   grove doctor [repoDir]           diagnose setup problems and print the fix
 //   grove link | merge | explain | query   lower-level pipeline + query tools
@@ -23,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const COMMANDS = {
-  init: 'init.mjs', doctor: 'doctor.mjs', context: 'context.mjs', note: 'note.mjs', stale: 'stale.mjs', mcp: 'mcp.mjs',
+  init: 'init.mjs', doctor: 'doctor.mjs', context: 'context.mjs', note: 'note.mjs', stale: 'stale.mjs', stats: 'stats.mjs', mcp: 'mcp.mjs',
   link: 'link.mjs', merge: 'merge.mjs', explain: 'explain.mjs', query: 'grove-query.mjs',
 };
 
@@ -36,6 +37,7 @@ const HELP = `grove — shared graph memory between you and your coding agent
   grove note "<title>" --why "..." --files a.ts --symbols fn
                                    record a decision as a graph-linked note
   grove stale [--strict]           flag notes whose linked code changed since
+  grove stats [--json]             graph summary; re-checks 0 dangling edges
   grove mcp                        MCP server for Claude Code / other agents
   grove doctor [repoDir]           check your setup and print the fix for anything wrong
 

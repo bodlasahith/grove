@@ -49,6 +49,9 @@ decisions, so it keeps the memory up to date instead of only reading it. `--dry-
 Other commands: `grove note`, `grove stale` (flags notes whose code changed since they were
 written), `grove --help`.
 
+**How big is the graph, and is it still sound?** `grove stats` prints node/note/edge counts, lists notes that
+link to no code, and re-checks the 0-dangling-edges promise on your built graph (exit 1 if it fails; `--json` available).
+
 **Something not working?** `grove doctor` checks Node, graphify, the built graph, `.mcp.json` and
 the `CLAUDE.md` block, and prints the exact fix for each problem (read-only).
 
@@ -110,7 +113,7 @@ node src/grove-query.mjs search connection
 ```
 
 Installed as bins: `grove` (dispatcher: `grove <cmd>`), plus `grove-link`, `grove-merge`,
-`grove-explain`, `grove-query`, `grove-context`, `grove-note`, `grove-stale`, `grove-mcp`.
+`grove-explain`, `grove-query`, `grove-context`, `grove-note`, `grove-stale`, `grove-mcp` (and `grove stats`).
 
 ## See it in 10 seconds
 
