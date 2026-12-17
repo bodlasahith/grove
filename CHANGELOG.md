@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16
+
+- `grove <command> --help` now prints that command's usage and exits. Before, `grove init --help` treated `--help` as a directory and wrote `.mcp.json` and `CLAUDE.md` into your repo, and other commands failed with a "no graph" error. Also fixed the top-level help, which listed only two MCP tools (it now lists `grove_stale` too).
+
 ## 2026-12-15
 
 - `grove stats`: a one-screen summary of your built graph (code nodes, notes, note→code edges) that also re-checks grove's 0-dangling-edges promise against the actual file, and lists any notes that link to no code (so won't show up in `grove context`). Exit 1 if an edge dangles; `--json` for scripts.

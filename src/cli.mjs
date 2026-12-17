@@ -13,7 +13,7 @@
 //   grove note "<title>" --why ...   capture a decision as a graph-linked note
 //   grove stale [--strict]           flag notes whose linked code changed
 //   grove stats [--json]             graph summary + live 0-dangling-edges check
-//   grove mcp                        stdio MCP server (grove_context, grove_note)
+//   grove mcp                        stdio MCP server (grove_context, grove_note, grove_stale)
 //   grove doctor [repoDir]           diagnose setup problems and print the fix
 //   grove link | merge | explain | query   lower-level pipeline + query tools
 
@@ -93,7 +93,21 @@ function build(argv = []) {
   return 0;
 }
 
+// Per-command help: `grove <cmd> --help` prints that command's usage and exits, instead of
+// handing "--help" to the command (where `grove init --help` used to write files).
+const USAGE = {
+  init: 'grove init [repoDir]\n  Write .mcp.json and a CLAUDE.md snippet so agents use grove automatically.',
+  build: 'grove build [repoDir] [--update] [--force]\n  Build graphify-out/grove-graph.json. --update re-extracts only changed code.',
+  context: 'grove context "<question>" [--graph <g>]\n  Print code plus the design notes that explain it.',
+  note: 'grove note "<title>" --why "..." --files a.ts --symbols fn\n  Record a decision as a graph-linked note.',
+  stale: 'grove stale [--graph <g>] [--repo <dir>] [--json] [--strict]\n  Flag notes whose linked code changed. --strict: exit 1 stale, 2 missing.',
+  stats: 'grove stats [--graph <g>] [--json]\n  Graph summary; re-checks 0 dangling edges (exit 1 if any).',
+  mcp: 'grove mcp\n  Stdio MCP server (grove_context, grove_note, grove_stale).',
+  doctor: 'grove doctor [repoDir]\n  Check your setup and print the fix for anything wrong.',
+};
+
 const [cmd, ...args] = process.argv.slice(2);
+if (USAGE[cmd] && args.some((a) => a === '-h' || a === '--help')) { console.log(USAGE[cmd]); process.exit(0); }
 if (!cmd || cmd === '-h' || cmd === '--help' || cmd === 'help') { console.log(HELP); process.exit(0); }
 if (cmd === '-v' || cmd === '--version') {
   console.log(JSON.parse(fs.readFileSync(path.join(SRC, '..', 'package.json'), 'utf8')).version);
