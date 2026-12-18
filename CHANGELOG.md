@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17
+
+- Typo help: `grove statz` now says "Did you mean 'grove stats'?" instead of dumping the whole help text. Also added `grove help <command>` as a synonym for `grove <command> --help`.
+
 ## 2026-12-16
 
 - `grove <command> --help` now prints that command's usage and exits. Before, `grove init --help` treated `--help` as a directory and wrote `.mcp.json` and `CLAUDE.md` into your repo, and other commands failed with a "no graph" error. Also fixed the top-level help, which listed only two MCP tools (it now lists `grove_stale` too).

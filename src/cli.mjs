@@ -15,6 +15,7 @@
 //   grove stats [--json]             graph summary + live 0-dangling-edges check
 //   grove mcp                        stdio MCP server (grove_context, grove_note, grove_stale)
 //   grove doctor [repoDir]           diagnose setup problems and print the fix
+//   grove help <command>             same as grove <command> --help
 //   grove link | merge | explain | query   lower-level pipeline + query tools
 
 import { spawnSync } from 'node:child_process';
@@ -106,13 +107,34 @@ const USAGE = {
   doctor: 'grove doctor [repoDir]\n  Check your setup and print the fix for anything wrong.',
 };
 
+// Closest command within edit distance 2 (typo suggestions), or null.
+function closest(word, names) {
+  const dist = (a, b) => {
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  };
+  let best = null, bestD = 3;
+  for (const n of names) { const d = dist(word, n); if (d < bestD) { best = n; bestD = d; } }
+  return best;
+}
+
 const [cmd, ...args] = process.argv.slice(2);
 if (USAGE[cmd] && args.some((a) => a === '-h' || a === '--help')) { console.log(USAGE[cmd]); process.exit(0); }
+if (cmd === 'help' && USAGE[args[0]]) { console.log(USAGE[args[0]]); process.exit(0); }
 if (!cmd || cmd === '-h' || cmd === '--help' || cmd === 'help') { console.log(HELP); process.exit(0); }
 if (cmd === '-v' || cmd === '--version') {
   console.log(JSON.parse(fs.readFileSync(path.join(SRC, '..', 'package.json'), 'utf8')).version);
   process.exit(0);
 }
 if (cmd === 'build') process.exit(build(args));
-if (!COMMANDS[cmd]) { console.error(`grove: unknown command '${cmd}'\n\n${HELP}`); process.exit(1); }
+if (!COMMANDS[cmd]) {
+  const near = closest(cmd, ['build', ...Object.keys(COMMANDS)]);
+  console.error(`grove: unknown command '${cmd}'${near ? `\n\nDid you mean 'grove ${near}'?` : `\n\n${HELP}`}`);
+  process.exit(1);
+}
 process.exit(run(process.execPath, [path.join(SRC, COMMANDS[cmd]), ...args]));
