@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18
+
+- Empty answers are now explicit: when `grove context` (and the `grove_context` MCP tool) finds nothing for a question, it says so and suggests what to try (use identifiers instead of prose, or `grove build --update`), instead of printing a blank "0 sources" block that an agent could mistake for "no such code".
+
 ## 2026-12-17
 
 - Typo help: `grove statz` now says "Did you mean 'grove stats'?" instead of dumping the whole help text. Also added `grove help <command>` as a synonym for `grove <command> --help`.

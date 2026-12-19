@@ -302,6 +302,12 @@ export function assemble(result, { question, freshTags = null } = {}) {
       lines.push('```');
     }
   };
+  if (!result.chunks.length) {
+    // say so plainly instead of a blank block, so an agent doesn't read silence as "no such code"
+    lines.push('No matching code or notes found for this question.');
+    lines.push('Try identifiers or file names instead of prose (e.g. a function or module name), or fewer words.');
+    lines.push('If the repo changed recently, run `grove build --update` to refresh the graph.');
+  }
   section('Code', code);
   section('Why — notes & rationale', notes);
   lines.push(`\n_${result.chunks.length} sources, ~${result.tokens} tokens, via grove graph traversal._`);
