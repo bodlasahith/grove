@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19
+
+- `grove context` now rejects mistakes instead of guessing: a misspelled option (`--buget 500`) used to be silently added to your question and returned wrong results; it now errors with the usage line. `--budget` needs a positive number. `grove context --help` lists every option (`--budget`, `--json`, `--vector`, `--no-fresh`).
+
 ## 2026-12-18
 
 - Empty answers are now explicit: when `grove context` (and the `grove_context` MCP tool) finds nothing for a question, it says so and suggests what to try (use identifiers instead of prose, or `grove build --update`), instead of printing a blank "0 sources" block that an agent could mistake for "no such code".

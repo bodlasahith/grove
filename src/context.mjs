@@ -17,6 +17,7 @@ import { freshnessFor, staleTag } from './freshness.mjs';
 
 // parse: value flags take the next arg; boolean flags stand alone; everything else is
 // part of the question (so an unquoted multi-word question still works).
+const USAGE = 'usage: grove context "<question>" [--graph <path>] [--repo <dir>] [--budget N] [--json] [--vector] [--no-fresh]';
 const VALUE_FLAGS = new Set(['--graph', '--repo', '--budget']);
 const BOOL_FLAGS = new Set(['--json', '--vector', '--no-fresh']);
 const opts = {}; const words = [];
@@ -24,16 +25,25 @@ for (let i = 0; i < process.argv.length - 2; i++) {
   const a = process.argv[i + 2];
   if (VALUE_FLAGS.has(a)) { opts[a.slice(2)] = process.argv[++i + 2]; }
   else if (BOOL_FLAGS.has(a)) { opts[a.slice(2)] = true; }
+  else if (a.startsWith('--') && a.length > 2) {
+    // an unknown flag used to be silently folded into the question text
+    console.error(`grove context: unknown option '${a}'\n` + USAGE);
+    process.exit(1);
+  }
   else words.push(a);
 }
 const question = words.join(' ').trim();
 if (!question) {
-  console.error('usage: grove context "<question>" [--graph <path>] [--repo <dir>] [--budget N] [--json] [--vector]');
+  console.error(USAGE);
   process.exit(1);
 }
 
 const repoRoot = opts.repo;
-const budget = parseInt(opts.budget || '1800', 10);
+const budget = 'budget' in opts ? parseInt(opts.budget, 10) : 1800;
+if (!(budget > 0)) {
+  console.error(`grove context: --budget needs a positive number of tokens (got '${opts.budget ?? ''}')`);
+  process.exit(1);
+}
 const has = (name) => opts[name];
 
 let graphPath;
