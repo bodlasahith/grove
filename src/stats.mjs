@@ -32,6 +32,13 @@ export function graphStats(graph) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const argv = process.argv.slice(2);
+  const USAGE = 'usage: grove stats [--graph <path>] [--json]';
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--graph') {
+      if (!argv[i + 1] || argv[i + 1].startsWith('--')) { console.error(`grove stats: --graph needs a value\n${USAGE}`); process.exit(1); }
+      i++;
+    } else if (argv[i] !== '--json') { console.error(`grove stats: unknown option '${argv[i]}'\n${USAGE}`); process.exit(1); }
+  }
   const gi = argv.indexOf('--graph');
   let graphPath;
   try { graphPath = resolveGraphPath(gi >= 0 ? argv[gi + 1] : undefined); }

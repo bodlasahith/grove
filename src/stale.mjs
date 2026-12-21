@@ -14,14 +14,22 @@ import { resolveGraphPath } from './retrieve.mjs';
 import { auditGraph } from './freshness.mjs';
 import path from 'node:path';
 
+const USAGE = 'usage: grove stale [--graph <path>] [--repo <dir>] [--json] [--strict]';
+
+// Unknown options used to be ignored, so a typo like `--strcit` in CI exited 0 and
+// silently checked nothing. Reject them (and value flags missing their value) instead.
 function parseArgs(argv) {
   const o = {};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--graph') o.graph = argv[++i];
-    else if (a === '--repo') o.repo = argv[++i];
+    if (a === '--graph' || a === '--repo') {
+      const v = argv[++i];
+      if (!v || v.startsWith('--')) { console.error(`grove stale: ${a} needs a value\n${USAGE}`); process.exit(1); }
+      o[a.slice(2)] = v;
+    }
     else if (a === '--json') o.json = true;
     else if (a === '--strict') o.strict = true;
+    else { console.error(`grove stale: unknown ${a.startsWith('-') ? 'option' : 'argument'} '${a}'\n${USAGE}`); process.exit(1); }
   }
   return o;
 }

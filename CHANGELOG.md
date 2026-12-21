@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20
+
+- `grove stale` and `grove stats` now reject misspelled options instead of ignoring them. Before, `grove stale --strcit` in CI exited 0 and checked nothing, so a typo could silently disable your drift check. It now errors with the usage line (exit 1). A `--graph` / `--repo` with no value is also an error.
+
 ## 2026-12-19
 
 - `grove context` now rejects mistakes instead of guessing: a misspelled option (`--buget 500`) used to be silently added to your question and returned wrong results; it now errors with the usage line. `--budget` needs a positive number. `grove context --help` lists every option (`--budget`, `--json`, `--vector`, `--no-fresh`).
