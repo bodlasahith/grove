@@ -109,11 +109,18 @@ export function appendNote({ graphPath, repoRoot, title, body = '', why = '', re
 }
 
 // ---------- CLI ----------
+const USAGE = 'usage: grove note "<title>" --why "<rationale>" --files a.ts,b.ts --symbols fn1,fn2 [--body "..."] [--refs a,b] [--graph <g>] [--repo <dir>] [--dir <notes dir>] [--json]';
+const VALUE_OPTS = new Set(['--why', '--body', '--files', '--symbols', '--refs', '--graph', '--repo', '--dir']);
+
+// Mistakes must fail loudly: a misspelled option (`--whi "..."`) used to be folded into the
+// note's title, silently writing a note with no rationale.
 function parseArgs(argv) {
   const out = { refs: [] };
   const positional = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
+    if (a.startsWith('--') && a !== '--json' && !VALUE_OPTS.has(a)) { out.error = `unknown option '${a}'`; break; }
+    if (VALUE_OPTS.has(a) && (i + 1 >= argv.length || argv[i + 1].startsWith('--'))) { out.error = `option '${a}' needs a value`; break; }
     if (a === '--why') out.why = argv[++i];
     else if (a === '--body') out.body = argv[++i];
     else if (a === '--files' || a === '--symbols' || a === '--refs') out.refs.push(...(argv[++i] || '').split(',').map((s) => s.trim()).filter(Boolean));
@@ -129,10 +136,8 @@ function parseArgs(argv) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const opts = parseArgs(process.argv.slice(2));
-  if (!opts.title) {
-    console.error('usage: grove note "<title>" --why "<rationale>" --files a.ts,b.ts --symbols fn1,fn2 [--body "..."]');
-    process.exit(1);
-  }
+  if (opts.error) { console.error(`grove note: ${opts.error}\n${USAGE}`); process.exit(1); }
+  if (!opts.title) { console.error(USAGE); process.exit(1); }
   let stamp; try { stamp = new Date().toISOString().slice(0, 10); } catch { stamp = null; }
   let r;
   try { r = appendNote({ ...opts, stamp }); }

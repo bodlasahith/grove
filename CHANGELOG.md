@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21
+
+- `grove note` now rejects mistakes instead of writing a bad note. A misspelled option (`--whi "..."`) used to be folded into the note's title, so the rationale was silently lost; it now errors with the usage line (exit 1). An option with no value (`--why` at the end) is also an error. `grove note --help` lists every option.
+
 ## 2026-12-20
 
 - `grove stale` and `grove stats` now reject misspelled options instead of ignoring them. Before, `grove stale --strcit` in CI exited 0 and checked nothing, so a typo could silently disable your drift check. It now errors with the usage line (exit 1). A `--graph` / `--repo` with no value is also an error.
