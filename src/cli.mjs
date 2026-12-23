@@ -97,7 +97,7 @@ function build(argv = []) {
 // Per-command help: `grove <cmd> --help` prints that command's usage and exits, instead of
 // handing "--help" to the command (where `grove init --help` used to write files).
 const USAGE = {
-  init: 'grove init [repoDir]\n  Write .mcp.json and a CLAUDE.md snippet so agents use grove automatically.',
+  init: 'grove init [repoDir] [--dry-run]\n  Write .mcp.json and a CLAUDE.md snippet so agents use grove automatically.\n  --dry-run     print what would change, write nothing',
   build: 'grove build [repoDir] [--update] [--force]\n  Build graphify-out/grove-graph.json. --update re-extracts only changed code.',
   context: 'grove context "<question>" [--graph <g>] [--repo <dir>] [--budget N] [--json] [--vector] [--no-fresh]\n  Print code plus the design notes that explain it.\n  --budget N    approx token budget (default 1800)\n  --json        machine-readable output\n  --vector      plain keyword/vector baseline instead of graph traversal\n  --no-fresh    skip the git staleness check on returned notes',
   note: 'grove note "<title>" --why "..." --files a.ts --symbols fn [--body "..."] [--refs a,b] [--graph <g>] [--repo <dir>] [--dir <d>] [--json]\n  Record a decision as a graph-linked note. Misspelled options are rejected.',
@@ -106,6 +106,17 @@ const USAGE = {
   mcp: 'grove mcp\n  Stdio MCP server (grove_context, grove_note, grove_stale).',
   doctor: 'grove doctor [repoDir]\n  Check your setup and print the fix for anything wrong.',
 };
+
+// Options accepted by the commands that take only a directory. Anything else starting with '-'
+// is a typo (`grove build --updtae` used to silently do a full rebuild), so fail with the usage.
+const OPTS = { build: ['--update', '--force'], init: ['--dry-run'], doctor: [], mcp: [] };
+function badOption(c, a) {
+  const o = a.find((x) => x.startsWith('-') && !OPTS[c].includes(x));
+  if (!o) return false;
+  const near = closest(o, OPTS[c]);
+  console.error(`grove ${c}: unknown option '${o}'${near ? ` — did you mean '${near}'?` : ''}\n\n${USAGE[c]}`);
+  return true;
+}
 
 // Closest command within edit distance 2 (typo suggestions), or null.
 function closest(word, names) {
@@ -131,6 +142,7 @@ if (cmd === '-v' || cmd === '--version') {
   console.log(JSON.parse(fs.readFileSync(path.join(SRC, '..', 'package.json'), 'utf8')).version);
   process.exit(0);
 }
+if (OPTS[cmd] && badOption(cmd, args)) process.exit(1);
 if (cmd === 'build') process.exit(build(args));
 if (!COMMANDS[cmd]) {
   const near = closest(cmd, ['build', ...Object.keys(COMMANDS)]);

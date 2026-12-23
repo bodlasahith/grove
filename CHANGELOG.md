@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22
+
+- `grove build`, `grove init`, `grove doctor` and `grove mcp` now reject misspelled options. Before, `grove build --updtae` silently did a slow full rebuild and `grove init --dry-rn` wrote files instead of previewing; now they error with a "did you mean '--update'?" hint and the usage line (exit 1). `grove init --help` also documents `--dry-run`.
+
 ## 2026-12-21
 
 - `grove note` now rejects mistakes instead of writing a bad note. A misspelled option (`--whi "..."`) used to be folded into the note's title, so the rationale was silently lost; it now errors with the usage line (exit 1). An option with no value (`--why` at the end) is also an error. `grove note --help` lists every option.
