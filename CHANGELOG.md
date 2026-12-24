@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23
+
+- `grove link`, `grove merge`, `grove explain` and `grove query` now answer `--help` and `grove help <command>` with their own usage line. Before, `grove query --help` failed with a misleading "no grove graph found" error and `grove help link` just reprinted the general help.
+
 ## 2026-12-22
 
 - `grove build`, `grove init`, `grove doctor` and `grove mcp` now reject misspelled options. Before, `grove build --updtae` silently did a slow full rebuild and `grove init --dry-rn` wrote files instead of previewing; now they error with a "did you mean '--update'?" hint and the usage line (exit 1). `grove init --help` also documents `--dry-run`.

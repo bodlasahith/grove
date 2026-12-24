@@ -105,6 +105,10 @@ const USAGE = {
   stats: 'grove stats [--graph <g>] [--json]\n  Graph summary; re-checks 0 dangling edges (exit 1 if any).',
   mcp: 'grove mcp\n  Stdio MCP server (grove_context, grove_note, grove_stale).',
   doctor: 'grove doctor [repoDir]\n  Check your setup and print the fix for anything wrong.',
+  link: 'grove link <repoDir> <graph.json> [--out grove.json]\n  Lower level: resolve note mentions to real code nodes (no dangling edges). `grove build` runs this for you.',
+  merge: 'grove merge <graph.json> <grove.json> [--out grove-graph.json]\n  Lower level: fold the note layer into a graphify-schema graph. `grove build` runs this for you.',
+  explain: 'grove explain <grove.json> <file-or-symbol-substring>\n  Lower level: which notes explain code matching the substring?',
+  query: 'grove query neighbors|explain|search <term>\n  Lower level: one-shot graph query. Graph: ./graphify-out/grove-graph.json or $GROVE_GRAPH.',
 };
 
 // Options accepted by the commands that take only a directory. Anything else starting with '-'
