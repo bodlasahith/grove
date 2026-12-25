@@ -10,7 +10,9 @@ if (!groveArg || !needle) {
   console.error('usage: node src/explain.mjs <grove.json> <file-or-symbol-substring>');
   process.exit(1);
 }
-const g = JSON.parse(fs.readFileSync(path.resolve(groveArg), 'utf8'));
+let g;
+try { g = JSON.parse(fs.readFileSync(path.resolve(groveArg), 'utf8')); }
+catch (e) { console.error(`grove explain: can't read ${groveArg}: ${e.code === 'ENOENT' ? 'no such file (run `grove build` first)' : e.message}`); process.exit(1); }
 const q = needle.toLowerCase();
 
 const hits = g.edges.filter(

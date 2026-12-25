@@ -8,6 +8,19 @@
 import fs from 'node:fs';
 import { resolveGraphPath } from './retrieve.mjs';
 
+const USAGE = 'usage: grove query neighbors|explain|search <term>';
+const SUBS = ['neighbors', 'explain', 'search'];
+{
+  // Validate before touching the graph: a missing term used to match the first node/every note,
+  // and an unknown subcommand printed usage with exit 0, so scripts couldn't tell it failed.
+  const [c, ...a] = process.argv.slice(2);
+  if (!SUBS.includes(c)) {
+    const near = c && SUBS.find((s) => s[0] === c[0] && (s.startsWith(c) || c.startsWith(s) || [...c].filter((ch) => s.includes(ch)).length >= s.length - 2));
+    console.error(`grove query: ${c ? `unknown subcommand '${c}'${near ? ` — did you mean '${near}'?` : ''}` : 'missing subcommand'}\n${USAGE}`);
+    process.exit(1);
+  }
+  if (!a.join(' ').trim()) { console.error(`grove query: '${c}' needs a term\n${USAGE}`); process.exit(1); }
+}
 let GRAPH;
 try { GRAPH = resolveGraphPath(); } catch (e) { console.error(`grove query: ${e.message}`); process.exit(1); }
 const [cmd, ...args] = process.argv.slice(2);
@@ -61,6 +74,4 @@ if (cmd === 'neighbors') {
   const hits = g.nodes.filter((n) => (n.label || '').toLowerCase().includes(term) || (n.source_file || '').toLowerCase().includes(term));
   console.log(`${hits.length} nodes matching "${term}":`);
   for (const n of hits.slice(0, 30)) console.log(`  ${n.label} [${n.file_type}${n.source_file ? ' · ' + n.source_file : ''}]`);
-} else {
-  console.log('usage: grove-query.mjs neighbors|explain|search <term>');
 }

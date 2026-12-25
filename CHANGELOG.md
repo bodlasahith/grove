@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24
+
+- `grove query` now fails loudly on mistakes. A missing term (`grove query search`) used to match everything or the first node; an unknown subcommand (`grove query serch foo`) printed usage but exited 0. Both now exit 1 with a "did you mean 'search'?" hint. `grove explain` with a missing graph file prints a one-line "run `grove build` first" instead of a stack trace.
+
 ## 2026-12-23
 
 - `grove link`, `grove merge`, `grove explain` and `grove query` now answer `--help` and `grove help <command>` with their own usage line. Before, `grove query --help` failed with a misleading "no grove graph found" error and `grove help link` just reprinted the general help.
