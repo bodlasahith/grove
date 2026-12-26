@@ -5,9 +5,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [, , groveArg, needle] = process.argv;
-if (!groveArg || !needle) {
-  console.error('usage: node src/explain.mjs <grove.json> <file-or-symbol-substring>');
+const [, , groveArg, needle, ...extra] = process.argv;
+if (!groveArg || !needle || extra.length) {
+  console.error('usage: grove explain <grove.json> <file-or-symbol-substring>');
   process.exit(1);
 }
 let g;

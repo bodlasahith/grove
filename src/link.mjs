@@ -11,22 +11,24 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseOut, readJson } from './pipeline-args.mjs';
 import { buildCodeIndex, resolveMention, isNoteFile } from './link-core.mjs';
 
+const USAGE = 'usage: grove link <repoDir> <graph.json> [--out grove.json]';
 const [, , repoArg, graphArg, ...rest] = process.argv;
-if (!repoArg || !graphArg) {
-  console.error('usage: node src/link.mjs <repoDir> <graph.json> [--out grove.json]');
+if (!repoArg || !graphArg || repoArg.startsWith('--') || graphArg.startsWith('--')) {
+  console.error(USAGE);
   process.exit(1);
 }
 const repo = path.resolve(repoArg);
 const graphPath = path.resolve(graphArg);
-const outIdx = rest.indexOf('--out');
-const outPath = outIdx >= 0 ? path.resolve(rest[outIdx + 1]) : path.join(path.dirname(graphPath), 'grove.json');
+const outPath = parseOut('link', USAGE, rest) || path.join(path.dirname(graphPath), 'grove.json');
+if (!fs.existsSync(repo)) { console.error(`grove link: no such directory: ${repo}`); process.exit(1); }
 
 const SKIP_DIRS = new Set(['node_modules', '.git', 'graphify-out', 'build', 'dist', '.next', 'ios', 'coverage']);
 
 // ---------- load code nodes from graphify graph.json ----------
-const graph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
+const graph = readJson('link', graphPath);
 const codeNodes = graph.nodes.filter((n) => n.file_type === 'code');
 
 // resolution index (shared with the incremental write-back in note.mjs)

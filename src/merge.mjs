@@ -6,19 +6,20 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseOut, readJson } from './pipeline-args.mjs';
 
+const USAGE = 'usage: grove merge <graph.json> <grove.json> [--out grove-graph.json]';
 const [, , graphArg, groveArg, ...rest] = process.argv;
-if (!graphArg || !groveArg) {
-  console.error('usage: node src/merge.mjs <graph.json> <grove.json> [--out grove-graph.json]');
+if (!graphArg || !groveArg || graphArg.startsWith('--') || groveArg.startsWith('--')) {
+  console.error(USAGE);
   process.exit(1);
 }
 const graphPath = path.resolve(graphArg);
 const grovePath = path.resolve(groveArg);
-const outIdx = rest.indexOf('--out');
-const outPath = outIdx >= 0 ? path.resolve(rest[outIdx + 1]) : path.join(path.dirname(graphPath), 'grove-graph.json');
+const outPath = parseOut('merge', USAGE, rest) || path.join(path.dirname(graphPath), 'grove-graph.json');
 
-const graph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
-const grove = JSON.parse(fs.readFileSync(grovePath, 'utf8'));
+const graph = readJson('merge', graphPath);
+const grove = readJson('merge', grovePath);
 
 const existing = new Set(graph.nodes.map((n) => n.id));
 

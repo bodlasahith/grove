@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25
+
+- `grove link`, `grove merge` and `grove explain` no longer crash with a stack trace on a typo or a wrong path. A misspelled option (`grove merge --outt x`) or a missing `--out` value prints the usage line (exit 1); a missing or corrupt graph file prints one line ("can't read …: no such file (run `grove build` first)"); a nonexistent repo dir is named in the error.
+
 ## 2026-12-24
 
 - `grove query` now fails loudly on mistakes. A missing term (`grove query search`) used to match everything or the first node; an unknown subcommand (`grove query serch foo`) printed usage but exited 0. Both now exit 1 with a "did you mean 'search'?" hint. `grove explain` with a missing graph file prints a one-line "run `grove build` first" instead of a stack trace.
