@@ -41,6 +41,7 @@ const HELP = `grove — shared graph memory between you and your coding agent
   grove stats [--json]             graph summary; re-checks 0 dangling edges
   grove mcp                        MCP server for Claude Code / other agents
   grove doctor [repoDir]           check your setup and print the fix for anything wrong
+  grove --version                  print the installed version
 
   lower level: grove link | merge | explain | query
 
@@ -142,7 +143,7 @@ const [cmd, ...args] = process.argv.slice(2);
 if (USAGE[cmd] && args.some((a) => a === '-h' || a === '--help')) { console.log(USAGE[cmd]); process.exit(0); }
 if (cmd === 'help' && USAGE[args[0]]) { console.log(USAGE[args[0]]); process.exit(0); }
 if (!cmd || cmd === '-h' || cmd === '--help' || cmd === 'help') { console.log(HELP); process.exit(0); }
-if (cmd === '-v' || cmd === '--version') {
+if (cmd === '-v' || cmd === '-V' || cmd === '--version' || cmd === 'version') {
   console.log(JSON.parse(fs.readFileSync(path.join(SRC, '..', 'package.json'), 'utf8')).version);
   process.exit(0);
 }

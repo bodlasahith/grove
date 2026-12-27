@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26
+
+- `grove version` now works alongside `grove --version` / `-v` / `-V`, and `grove help` lists it. The MCP server also reports the real package version to clients; it was hardcoded as 0.1.0 and disagreed with the CLI's 0.0.1.
+
 ## 2026-12-25
 
 - `grove link`, `grove merge` and `grove explain` no longer crash with a stack trace on a typo or a wrong path. A misspelled option (`grove merge --outt x`) or a missing `--out` value prints the usage line (exit 1); a missing or corrupt graph file prints one line ("can't read …: no such file (run `grove build` first)"); a nonexistent repo dir is named in the error.

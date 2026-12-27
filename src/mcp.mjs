@@ -14,6 +14,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const PROTOCOL = '2024-11-05';
+// Report the real package version (it used to be a hardcoded '0.1.0' that disagreed with `grove --version`).
+const VERSION = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 
 // cache loaded repo contexts by graph path — the graph is large, parse once
 const _ctx = new Map();
@@ -148,7 +150,7 @@ function handle(msg) {
 
   switch (method) {
     case 'initialize':
-      return reply({ protocolVersion: PROTOCOL, capabilities: { tools: {} }, serverInfo: { name: 'grove', version: '0.1.0' } });
+      return reply({ protocolVersion: PROTOCOL, capabilities: { tools: {} }, serverInfo: { name: 'grove', version: VERSION } });
     case 'tools/list':
       return reply({ tools: TOOLS });
     case 'tools/call': {
