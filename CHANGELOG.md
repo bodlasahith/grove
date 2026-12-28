@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-27
+
+- `grove mcp` no longer dies on malformed input. A stray `null` (or any non-object) line used to crash the server with a stack trace, ending the agent's session; unparseable lines were silently dropped, leaving the client waiting forever. They now get proper JSON-RPC errors (-32600 invalid request, -32700 parse error) and the server keeps running.
+
 ## 2026-12-26
 
 - `grove version` now works alongside `grove --version` / `-v` / `-V`, and `grove help` lists it. The MCP server also reports the real package version to clients; it was hardcoded as 0.1.0 and disagreed with the CLI's 0.0.1.

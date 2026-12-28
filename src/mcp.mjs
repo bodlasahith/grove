@@ -144,6 +144,10 @@ const HANDLERS = { grove_context: callContext, grove_note: callNote, grove_stale
 
 // ---------- JSON-RPC dispatch ----------
 function handle(msg) {
+  // a valid request is a JSON object; anything else (null, a number, an array) is -32600, never a crash
+  if (!msg || typeof msg !== 'object' || Array.isArray(msg)) {
+    return { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'invalid request: expected a JSON-RPC object' } };
+  }
   const { id, method, params } = msg;
   const reply = (result) => ({ jsonrpc: '2.0', id, result });
   const fail = (code, message) => ({ jsonrpc: '2.0', id, error: { code, message } });
@@ -181,8 +185,15 @@ process.stdin.on('data', (chunk) => {
     buf = buf.slice(nl + 1);
     if (!line) continue;
     let msg;
-    try { msg = JSON.parse(line); } catch { continue; }
-    const res = handle(msg);
+    try { msg = JSON.parse(line); } catch {
+      // JSON-RPC: unparseable input gets a parse error (id null) instead of being dropped silently
+      process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'parse error: line is not valid JSON' } }) + '\n');
+      continue;
+    }
+    let res;
+    try { res = handle(msg); } catch (e) {
+      res = { jsonrpc: '2.0', id: msg?.id ?? null, error: { code: -32603, message: `internal error: ${e.message}` } };
+    }
     if (res) process.stdout.write(JSON.stringify(res) + '\n');
   }
 });
