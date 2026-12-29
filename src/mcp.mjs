@@ -91,8 +91,18 @@ const STALE_TOOL = {
 
 const TOOLS = [CONTEXT_TOOL, NOTE_TOOL, STALE_TOOL];
 
+// Agents sometimes send a single string where the schema says array (files: "src/a.ts"), or a
+// number/null where it says string. Spreading a string made one "file" per character and
+// wrote an unlinked note; .trim() on a number threw an opaque TypeError. Normalize instead.
+const asText = (v) => (typeof v === 'string' ? v : v == null ? '' : String(v));
+function asList(v) {
+  if (v == null) return [];
+  const items = Array.isArray(v) ? v : String(v).split(',');
+  return items.map((s) => String(s).trim()).filter(Boolean);
+}
+
 function callContext(args) {
-  const question = (args.question || '').trim();
+  const question = asText(args.question).trim();
   if (!question) throw new Error('question is required');
   const ctx = ctxFor(args.graph, args.repo);
   const budget = Number(args.budget) || 1800;
@@ -109,11 +119,11 @@ function callContext(args) {
 }
 
 function callNote(args) {
-  const title = (args.title || '').trim();
+  const title = asText(args.title).trim();
   if (!title) throw new Error('title is required');
-  const refs = [...(args.files || []), ...(args.symbols || [])].map((s) => String(s).trim()).filter(Boolean);
+  const refs = [...asList(args.files), ...asList(args.symbols)];
   let stamp; try { stamp = new Date().toISOString().slice(0, 10); } catch { stamp = null; }
-  const r = appendNote({ graphPath: args.graph, repoRoot: args.repo, title, why: args.why || '', body: args.body || '', refs, stamp });
+  const r = appendNote({ graphPath: args.graph, repoRoot: args.repo, title, why: asText(args.why), body: asText(args.body), refs, stamp });
   invalidate(args.graph, args.repo); // next grove_context read sees the new note
   if (!r.linked) {
     return `Note written to ${r.file}, but NO code reference resolved, so it is not graph-linked yet. `
@@ -161,7 +171,8 @@ function handle(msg) {
       const handler = HANDLERS[params?.name];
       if (!handler) return fail(-32602, `unknown tool: ${params?.name}`);
       try {
-        return reply({ content: [{ type: 'text', text: handler(params.arguments || {}) }] });
+        const a = params.arguments;
+        return reply({ content: [{ type: 'text', text: handler(a && typeof a === 'object' && !Array.isArray(a) ? a : {}) }] });
       } catch (e) {
         return reply({ content: [{ type: 'text', text: `grove error: ${e.message}` }], isError: true });
       }

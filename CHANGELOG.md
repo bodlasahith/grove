@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28
+
+- The MCP tools now tolerate sloppy arguments from agents. `grove_note` with `files: "src/retry.ts"` (a string instead of an array) used to split it into one "file" per character, so the note was written but linked to nothing; a string is now treated as one path (comma-separated works too). A non-string `question`/`title`, or non-object `arguments`, no longer produces an opaque `TypeError`.
+
 ## 2026-12-27
 
 - `grove mcp` no longer dies on malformed input. A stray `null` (or any non-object) line used to crash the server with a stack trace, ending the agent's session; unparseable lines were silently dropped, leaving the client waiting forever. They now get proper JSON-RPC errors (-32600 invalid request, -32700 parse error) and the server keeps running.
