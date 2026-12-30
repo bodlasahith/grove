@@ -56,6 +56,7 @@ link to no code, and re-checks the 0-dangling-edges promise on your built graph 
 the `CLAUDE.md` block, and prints the exact fix for each problem (read-only).
 
 **In CI:** `grove stale --strict` exits 1 if any note is stale and 2 if linked code is missing.
+`grove stale --brief` prints one line per note when the full list is long.
 Copy [`examples/grove-stale.yml`](examples/grove-stale.yml) to `.github/workflows/` to fail the
 build on drift (it needs `fetch-depth: 0`, since staleness is read from git history).
 

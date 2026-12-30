@@ -102,7 +102,7 @@ const USAGE = {
   build: 'grove build [repoDir] [--update] [--force]\n  Build graphify-out/grove-graph.json. --update re-extracts only changed code.',
   context: 'grove context "<question>" [--graph <g>] [--repo <dir>] [--budget N] [--json] [--vector] [--no-fresh]\n  Print code plus the design notes that explain it.\n  --budget N    approx token budget (default 1800)\n  --json        machine-readable output\n  --vector      plain keyword/vector baseline instead of graph traversal\n  --no-fresh    skip the git staleness check on returned notes',
   note: 'grove note "<title>" --why "..." --files a.ts --symbols fn [--body "..."] [--refs a,b] [--graph <g>] [--repo <dir>] [--dir <d>] [--json]\n  Record a decision as a graph-linked note. Misspelled options are rejected.',
-  stale: 'grove stale [--graph <g>] [--repo <dir>] [--json] [--strict]\n  Flag notes whose linked code changed. --strict: exit 1 stale, 2 missing.',
+  stale: 'grove stale [--graph <g>] [--repo <dir>] [--json] [--strict] [--brief]\n  Flag notes whose linked code changed. --strict: exit 1 stale, 2 missing.\n  --brief       one line per note instead of every changed file',
   stats: 'grove stats [--graph <g>] [--json]\n  Graph summary; re-checks 0 dangling edges (exit 1 if any).',
   mcp: 'grove mcp\n  Stdio MCP server (grove_context, grove_note, grove_stale).',
   doctor: 'grove doctor [repoDir]\n  Check your setup and print the fix for anything wrong.',

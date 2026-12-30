@@ -4,8 +4,9 @@
 // it tells you which "why" notes may now be lying, before an agent trusts one.
 //
 //   grove stale                     # audit ./graphify-out/grove-graph.json (or $GROVE_GRAPH)
-//   grove stale --graph <g> --repo <dir> [--json] [--strict]
+//   grove stale --graph <g> --repo <dir> [--json] [--strict] [--brief]
 //
+// --brief: one line per note (`stale  <note>  <first file> +N more`) instead of every file.
 // --strict: exit 1 if any note is stale, 2 if any linked code is missing (for CI).
 
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ import { resolveGraphPath } from './retrieve.mjs';
 import { auditGraph } from './freshness.mjs';
 import path from 'node:path';
 
-const USAGE = 'usage: grove stale [--graph <path>] [--repo <dir>] [--json] [--strict]';
+const USAGE = 'usage: grove stale [--graph <path>] [--repo <dir>] [--json] [--strict] [--brief]';
 
 // Unknown options used to be ignored, so a typo like `--strcit` in CI exited 0 and
 // silently checked nothing. Reject them (and value flags missing their value) instead.
@@ -29,6 +30,7 @@ function parseArgs(argv) {
     }
     else if (a === '--json') o.json = true;
     else if (a === '--strict') o.strict = true;
+    else if (a === '--brief') o.brief = true;
     else { console.error(`grove stale: unknown ${a.startsWith('-') ? 'option' : 'argument'} '${a}'\n${USAGE}`); process.exit(1); }
   }
   return o;
@@ -50,6 +52,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 
   if (opts.json) {
     console.log(JSON.stringify({ method, counts: { missing: missing.length, stale: stale.length, fresh: fresh.length, unknown: unknown.length }, results }, null, 2));
+  } else if (opts.brief) {
+    // Compact audit: one line per problem note, so a long list stays scannable.
+    const more = (n) => (n > 1 ? ` +${n - 1} more` : '');
+    for (const r of missing) console.log(`missing  ${r.note}  ${r.missing[0]}${more(r.missing.length)}`);
+    for (const r of stale) console.log(`stale    ${r.note}  ${r.changed[0].file}${more(r.changed.length)}`);
+    console.log(`${missing.length} missing, ${stale.length} stale, ${unknown.length} unknown, ${fresh.length} fresh (${results.length} linked notes, via ${method})`);
   } else {
     console.log(`\nGrove — note freshness   (${results.length} linked notes, via ${method})\n`);
     if (missing.length) {

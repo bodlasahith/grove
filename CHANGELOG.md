@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29
+
+- `grove stale --brief` prints one line per drifted note (`stale  README.md  src/link.mjs +9 more`) plus a one-line summary, instead of listing every changed file. Handy when many notes are stale. `--strict` exit codes are unchanged; `--json` ignores it.
+
 ## 2026-12-28
 
 - The MCP tools now tolerate sloppy arguments from agents. `grove_note` with `files: "src/retry.ts"` (a string instead of an array) used to split it into one "file" per character, so the note was written but linked to nothing; a string is now treated as one path (comma-separated works too). A non-string `question`/`title`, or non-object `arguments`, no longer produces an opaque `TypeError`.
