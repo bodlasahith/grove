@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30
+
+- `grove help` now lists what was missing: `grove stale --brief`, the `grove version` command, and the fact that every command answers `--help`. The top-level help had drifted behind the commands.
+
 ## 2026-12-29
 
 - `grove stale --brief` prints one line per drifted note (`stale  README.md  src/link.mjs +9 more`) plus a one-line summary, instead of listing every changed file. Handy when many notes are stale. `--strict` exit codes are unchanged; `--json` ignores it.

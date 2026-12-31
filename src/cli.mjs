@@ -37,11 +37,14 @@ const HELP = `grove — shared graph memory between you and your coding agent
   grove context "<question>"       code + the design notes that explain it
   grove note "<title>" --why "..." --files a.ts --symbols fn
                                    record a decision as a graph-linked note
-  grove stale [--strict]           flag notes whose linked code changed since
+  grove stale [--strict] [--brief] flag notes whose linked code changed since
+                                   (--brief: one line per note)
   grove stats [--json]             graph summary; re-checks 0 dangling edges
   grove mcp                        MCP server for Claude Code / other agents
   grove doctor [repoDir]           check your setup and print the fix for anything wrong
-  grove --version                  print the installed version
+  grove version                    print the installed version (also --version, -v)
+
+  grove <command> --help           usage for one command
 
   lower level: grove link | merge | explain | query
 
