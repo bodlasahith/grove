@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildCodeIndex, resolveNote } from './link-core.mjs';
-import { resolveGraphPath } from './retrieve.mjs';
+import { resolveGraphPath, readGraph } from './retrieve.mjs';
 
 const slugify = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'note';
 
@@ -46,7 +46,7 @@ export function appendNote({ graphPath, repoRoot, title, body = '', why = '', re
   graphPath = resolveGraphPath(graphPath);
   repoRoot = repoRoot ? path.resolve(repoRoot) : path.resolve(path.dirname(graphPath), '..');
 
-  const graph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
+  const graph = readGraph(graphPath);
   const codeNodes = graph.nodes.filter((n) => n.file_type === 'code');
   const index = buildCodeIndex(codeNodes);
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));

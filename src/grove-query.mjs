@@ -6,7 +6,7 @@
 // Graph path: ./graphify-out/grove-graph.json in the current repo, else $GROVE_GRAPH.
 
 import fs from 'node:fs';
-import { resolveGraphPath } from './retrieve.mjs';
+import { resolveGraphPath, readGraph } from './retrieve.mjs';
 
 const USAGE = 'usage: grove query neighbors|explain|search <term>';
 const SUBS = ['neighbors', 'explain', 'search'];
@@ -25,7 +25,8 @@ let GRAPH;
 try { GRAPH = resolveGraphPath(); } catch (e) { console.error(`grove query: ${e.message}`); process.exit(1); }
 const [cmd, ...args] = process.argv.slice(2);
 const term = args.join(' ').toLowerCase();
-const g = JSON.parse(fs.readFileSync(GRAPH, 'utf8'));
+let g;
+try { g = readGraph(GRAPH); } catch (e) { console.error(`grove query: ${e.message}`); process.exit(1); }
 const byId = new Map(g.nodes.map((n) => [n.id, n]));
 const links = g.links;
 

@@ -7,7 +7,7 @@
 // Register (Claude Code), from the repo:  claude mcp add grove -- grove mcp
 // Point it at a graph with the GROVE_GRAPH env var (or the tool's `graph` argument).
 
-import { loadContext, resolveGraphPath, graphRetrieve, vectorRetrieve, assemble } from './retrieve.mjs';
+import { loadContext, resolveGraphPath, readGraph, graphRetrieve, vectorRetrieve, assemble } from './retrieve.mjs';
 import { appendNote } from './note.mjs';
 import { freshnessFor, staleTag, auditGraph } from './freshness.mjs';
 import fs from 'node:fs';
@@ -139,7 +139,7 @@ function callStale(args) {
   const graphPath = resolveGraphPath(args.graph);
   const repoRoot = args.repo ? path.resolve(args.repo) : path.resolve(path.dirname(graphPath), '..');
   // read fresh from disk: notes may have been written since any cached context was loaded
-  const graph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
+  const graph = readGraph(graphPath);
   const { results } = auditGraph({ graph, repoRoot });
   const by = (s) => results.filter((r) => r.status === s);
   const missing = by('missing'), stale = by('stale'), fresh = by('fresh'), unknown = by('unknown');

@@ -8,7 +8,7 @@
 
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { resolveGraphPath } from './retrieve.mjs';
+import { resolveGraphPath, readGraph } from './retrieve.mjs';
 
 export function graphStats(graph) {
   const nodes = graph.nodes || [];
@@ -43,7 +43,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let graphPath;
   try { graphPath = resolveGraphPath(gi >= 0 ? argv[gi + 1] : undefined); }
   catch (e) { console.error('grove stats: ' + e.message); process.exit(1); }
-  const s = graphStats(JSON.parse(fs.readFileSync(graphPath, 'utf8')));
+  let s;
+  try { s = graphStats(readGraph(graphPath)); }
+  catch (e) { console.error('grove stats: ' + e.message); process.exit(1); }
   if (argv.includes('--json')) console.log(JSON.stringify(s, null, 2));
   else {
     console.log(`\nGrove — graph stats   (${graphPath})\n`);

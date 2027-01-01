@@ -51,6 +51,21 @@ export function resolveGraphPath(explicit) {
     + '&& grove-link . graphify-out/graph.json && grove-merge graphify-out/graph.json graphify-out/grove.json).');
 }
 
+// Read + parse a grove graph file, turning ENOENT / bad JSON into a one-line error
+// (callers print e.message) instead of a raw stack trace.
+export function readGraph(graphPath) {
+  let text;
+  try { text = fs.readFileSync(graphPath, 'utf8'); }
+  catch (e) { throw new Error(`can't read graph ${graphPath}: ${e.code === 'ENOENT' ? 'no such file' : e.message} (build it with: grove build)`); }
+  let graph;
+  try { graph = JSON.parse(text); }
+  catch { throw new Error(`graph ${graphPath} is not valid JSON (rebuild it with: grove build)`); }
+  if (!graph || !Array.isArray(graph.nodes) || !Array.isArray(graph.links || graph.edges)) {
+    throw new Error(`graph ${graphPath} has no nodes/links (rebuild it with: grove build)`);
+  }
+  return graph;
+}
+
 // ---------- repo context: load graph + corpus once, cache derived structures ----------
 // `corpus` (optional): a { relPath: fileContents } map. When given, file text is read
 // from it instead of disk — used by the benchmark to pin a frozen snapshot so results
@@ -60,7 +75,7 @@ export function loadContext({ graphPath, repoRoot, corpus = null } = {}) {
   graphPath = path.resolve(graphPath);
   // graphify-out/ conventionally sits at the repo root
   repoRoot = repoRoot ? path.resolve(repoRoot) : path.resolve(path.dirname(graphPath), '..');
-  const graph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
+  const graph = readGraph(graphPath);
 
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const adj = new Map();

@@ -50,7 +50,9 @@ let graphPath;
 try { graphPath = resolveGraphPath(opts.graph); }
 catch (e) { console.error(e.message); process.exit(1); }
 
-const ctx = loadContext({ graphPath, repoRoot });
+let ctx;
+try { ctx = loadContext({ graphPath, repoRoot }); }
+catch (e) { console.error('grove context: ' + e.message); process.exit(1); }
 const result = has('vector')
   ? vectorRetrieve(ctx, question, budget)
   : graphRetrieve(ctx, question, budget);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31
+
+- A missing or corrupt graph file no longer dumps a Node stack trace. `grove stats`, `stale`, `context`, `note`, `query` (and the MCP tools) now print one line, e.g. `grove stats: graph .../grove-graph.json is not valid JSON (rebuild it with: grove build)`, and exit 1. Typically hit after an interrupted build or a typo in `--graph`.
+
 ## 2026-12-30
 
 - `grove help` now lists what was missing: `grove stale --brief`, the `grove version` command, and the fact that every command answers `--help`. The top-level help had drifted behind the commands.

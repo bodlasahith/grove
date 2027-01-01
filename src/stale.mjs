@@ -11,7 +11,7 @@
 
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { resolveGraphPath } from './retrieve.mjs';
+import { resolveGraphPath, readGraph } from './retrieve.mjs';
 import { auditGraph } from './freshness.mjs';
 import path from 'node:path';
 
@@ -42,7 +42,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try { graphPath = resolveGraphPath(opts.graph); }
   catch (e) { console.error('grove stale: ' + e.message); process.exit(1); }
   const repoRoot = opts.repo ? path.resolve(opts.repo) : path.resolve(path.dirname(graphPath), '..');
-  const graph = JSON.parse(fs.readFileSync(graphPath, 'utf8'));
+  let graph;
+  try { graph = readGraph(graphPath); }
+  catch (e) { console.error('grove stale: ' + e.message); process.exit(1); }
 
   const { method, results } = auditGraph({ graph, repoRoot });
   const missing = results.filter((r) => r.status === 'missing');
