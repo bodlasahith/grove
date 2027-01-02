@@ -138,6 +138,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.error) { console.error(`grove note: ${opts.error}\n${USAGE}`); process.exit(1); }
   if (!opts.title) { console.error(USAGE); process.exit(1); }
+  // A note with no rationale and no body is just a title: it would be written, but give a future agent nothing.
+  if (!(opts.why || '').trim() && !(opts.body || '').trim()) {
+    console.error(`grove note: nothing to record — add --why "<rationale>" (or --body "...")\n${USAGE}`); process.exit(1);
+  }
   let stamp; try { stamp = new Date().toISOString().slice(0, 10); } catch { stamp = null; }
   let r;
   try { r = appendNote({ ...opts, stamp }); }

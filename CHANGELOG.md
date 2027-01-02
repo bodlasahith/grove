@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01
+
+- `grove note "title"` with neither `--why` nor `--body` now exits 1 with a one-line hint instead of silently writing a note that contains only its title (useless to a future agent). Notes with a rationale are unaffected.
+
 ## 2026-12-31
 
 - A missing or corrupt graph file no longer dumps a Node stack trace. `grove stats`, `stale`, `context`, `note`, `query` (and the MCP tools) now print one line, e.g. `grove stats: graph .../grove-graph.json is not valid JSON (rebuild it with: grove build)`, and exit 1. Typically hit after an interrupted build or a typo in `--graph`.
